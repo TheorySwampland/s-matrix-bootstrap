@@ -2,6 +2,8 @@
 
 Date: 2026-11-15. Status: conditional low-spin and far-tail margin bounds, together with exact coefficient estimates. The intermediate spin range remains unresolved. These results apply to the proposed construction, not to an established amplitude in the target class, and await separate independent review.
 
+Continuation: [the integrated upper bound](intermediate-spin-upper.md) and [the uniform lower bound](intermediate-spin-lower.md) close the intermediate rate gap. Their application to the coupled fixed point, including the finite-energy bridge, is in [the assembled existence proof](../output/existence-proof.md). The derivations in this note remain the low-spin and far-tail components of that proof.
+
 The reconstruction is [the six-term twice-subtracted amplitude](filtered-reconstruction.md), with filtered rows $E_y$, positive extended light density, and signed compensator on $[R_1,R_2]$. The phase mechanism is [the positive-buffer construction](elastic-phase.md). Write
 
 $$
@@ -58,14 +60,14 @@ Consequently $|a_0|^2/\operatorname{Im}a_0\gtrsim s^{d_*}/\log s\to\infty$. This
 
 ## A lower profile forced by the seed
 
-Suppose the reconstructed elastic-bank input is in the first quadrant and its real part is at least $\varepsilon B_t(x,y)$, where the delayed seed is real and nonnegative on this strip. Then
+Suppose the reconstructed elastic-bank input is in the first quadrant at every transfer and its real part is at least $\varepsilon B_t(x,y)$ at all sufficiently large transfers, where the delayed seed is real and nonnegative on this strip. For two such large input transfers,
 
 $$
 \operatorname{Re}\bigl(F_x(y_1)\overline{F_x(y_2)}\bigr)
 \ge\varepsilon^2B_t(x,y_1)B_t(x,y_2).
 $$
 
-On any fixed interval $I=[a,b]\Subset(4,16)$, the seed's nonnegative absorptive partial waves and analyticity past transfer 16 give $B_t(x,y)\ge B_t(0,y)\ge cy\log^2y$ at sufficiently large $y$: the continued Legendre polynomials satisfy $P_\ell(1+2x/(y-4))\ge1$. The product-region estimate in [the classical note](classical-construction.md#growth-generated-by-the-mandelstam-map) therefore gives a lower bound of order $s\log^5s$, and in particular
+On any fixed interval $I=[a,b]\Subset(4,16)$, the seed's nonnegative absorptive partial waves and analyticity past transfer 16 give $B_t(x,y)\ge B_t(0,y)\ge cy\log^2y$ at sufficiently large $y$: the continued Legendre polynomials satisfy $P_\ell(1+2x/(y-4))\ge1$. Restrict the kernel to the product region in [the classical note](classical-construction.md#growth-generated-by-the-mandelstam-map), where both input transfers tend to infinity. The phase condition makes the omitted contributions nonnegative. This gives a lower bound of order $s\log^5s$, and in particular
 
 $$
 \sigma_s(x)\ge c\varepsilon^2s^{a_*},\qquad x\in I,
