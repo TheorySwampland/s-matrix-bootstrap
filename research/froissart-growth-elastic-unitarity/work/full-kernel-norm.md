@@ -2,6 +2,8 @@
 
 Date: 2026-11-15. Status: complete conditional size estimate; no full amplitude construction. This note extends the product-region result in [elastic-kernel-scaling.md](elastic-kernel-scaling.md) to the entire physical Mandelstam kernel. It gives a bilinear weighted norm bound, including the elastic threshold. The bound applies to complex input after taking absolute values and therefore does not require positivity of double spectral data. Dispersive reconstruction, crossing, Hölder control in the elastic variable, and physical inelastic unitarity remain separate requirements.
 
+Continuation: [weighted-regularity.md](weighted-regularity.md) supplies the variable-exponent Hölder and mixed-increment estimate; [filtered-reconstruction.md](filtered-reconstruction.md) supplies an explicit crossing reconstruction under compatible input hypotheses. The full coupled amplitude and its inelastic margins are still unresolved.
+
 The starting operator is [Kupsch's supplied source](../input/arxiv-0801.4871v3/source/main.tex), equations `el-4`–`el-6`. Fix $4<x\le16$, set $a=x-4$, and write
 
 $$

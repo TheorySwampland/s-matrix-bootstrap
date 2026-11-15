@@ -2,6 +2,8 @@
 
 Date: 2026-11-15. Status: complete rowwise construction with an unresolved full-amplitude completion. A signed spectral contribution above the elastic threshold can suppress a positive light-strip Cauchy transform on the entire physical transfer half-line, preserve its light discontinuity, and leave every absorptive partial-wave coefficient nonnegative. Its norm grows faster than the light input, as required by the obstruction in [spectral-cancellation.md](spectral-cancellation.md). The construction does not yet control the real partial waves after crossing and dispersion.
 
+Continuation: the reconstruction now uses smaller exponents in [filtered-reconstruction.md](filtered-reconstruction.md), and the regularity estimate is in [weighted-regularity.md](weighted-regularity.md). For an actual elastic correction, extend the light profile smoothly past 16 to some $L<R_1$ before cutting it off; none of the filter arguments requires $L\le16$. The [phase-buffer construction](elastic-phase.md) uses this extension to control elastic-bank phases.
+
 ## Light and heavy interval
 
 Fix

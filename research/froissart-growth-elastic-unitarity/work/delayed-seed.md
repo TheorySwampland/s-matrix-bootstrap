@@ -2,6 +2,8 @@
 
 Date: 2026-11-15. Status: a construction of a seed, not a solution of the research problem. The seed is crossing symmetric, has no cut below a freely chosen $T>16$, has forward $s\log^2s$ absorption, and, after one common rescaling, obeys every partial-wave unitarity inequality at all sufficiently high energies. It is real in the elastic region, as required of a first-order term in a weak-coupling elastic completion. Exact elastic unitarity and the intervening finite energy interval remain unsolved. The derivation has not received a separate independent review.
 
+Continuation: [seed-finite-energy.md](seed-finite-energy.md) proves absorptive partial-wave positivity at every $s>T$ after enlarging the same background coefficient. Quadratic inequalities near the delayed threshold and the nonlinear elastic completion remain separate.
+
 The construction modifies [Kupsch's formulas `f1`–`f13`](../input/arxiv-0801.4871v3/source/main.tex) directly at unchanged kinematics $s+t+u=4$. An intercept derivative makes its absorption positivity particularly transparent. No affine rescaling of the Mandelstam variables is used.
 
 ## Parameter and formula
