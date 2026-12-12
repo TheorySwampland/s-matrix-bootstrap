@@ -29,7 +29,7 @@
 \end{equation}
 \bi{The integral has $C^\mu$ norm $O(R\varepsilon^2)$ by the integrable majorant $y^{3/2-3}$ in \eqref{eq:filter-global}. This proves \eqref{eq:scalar-size} even at $4$. Differences in $X_q,d_q$ are bounded by a constant times $\|q-q'\|_{\mathcal{X}}$.}{由 \eqref{eq:filter-global} 中的可积控制函数 $y^{3/2-3}$，积分的 $C^\mu$ 范数为 $O(R\varepsilon^2)$。故 \eqref{eq:scalar-size} 在 $4$ 处也成立。$X_q,d_q$ 的差均可由 $\|q-q'\|_{\mathcal{X}}$ 的常数倍控制。}
 
-\bi{For real $Z\in C^\mu([4,H])$ let $\mathcal{E} Z$ equal $Z$ on $[4,H]$ and extend it by $Z(H)$ times a fixed smooth cutoff equal to one at $H$ and zero near $L$. Define the single spectral term}{对实函数 $Z\in C^\mu([4,H])$，令 $\mathcal{E} Z$ 在 $[4,H]$ 上等于 $Z$，其后用 $Z(H)$ 乘上固定光滑截断函数延拓，该函数在 $H$ 处为一，在 $L$ 附近为零。定义单谱项}
+\bi{For real $Z\in C^\mu([4,H])$ use the extension $\mathcal{E} Z=Z$ on $[4,H]$ and $(\mathcal{E} Z)(x)=Z(H)(71-4x)_+$ on $H<x\le L$. It is continuous at $H$ and vanishes from $71/4$ onward. Define the single spectral term}{对实函数 $Z\in C^\mu([4,H])$，取延拓 $\mathcal{E} Z=Z$ 于 $[4,H]$，在 $H<x\le L$ 上则取 $(\mathcal{E} Z)(x)=Z(H)(71-4x)_+$。它在 $H$ 处连续，从 $71/4$ 起恒为零。定义单谱项}
 \begin{equation}\label{eq:lift}
  f_Z(w)=\frac{2}{\pi}\int_4^L\frac{v(x)(\mathcal{E} Z)(x)}{x-w}\,\dd x,\qquad
  U_Z(s,t)=f_Z(s)+f_Z(t)+f_Z(u).
@@ -73,35 +73,70 @@
  \|F_q\|_{\mathcal{B}}\le B_1\varepsilon+D_R\varepsilon^2,\qquad
  \|F_q-F_{q'}\|_{\mathcal{B}}\le L_R\|q-q'\|_{\mathcal{X}}.
 \end{equation*}
-\bi{Take $B_1$ to dominate the norm of the seed jump. Choose $R\ge8C_Q B_1^2$ once and for all. The constants in the extension and the buffer of Section~\ref{sec:filter} are fixed independently of $q$. Reduce the preliminary coupling bound so that the scalar equation is solvable, $D_R\varepsilon\le B_1$ and $4C_Q B_1 L_R\varepsilon<1/2$. Bilinearity then gives}{取 $B_1$ 控制种子跳跃的范数。一次选定 $R\ge8C_Q B_1^2$。第~\ref{sec:filter} 节延拓与缓冲项中的常数均与 $q$ 无关。缩小初步的耦合上限，使标量方程可解，且 $D_R\varepsilon\le B_1$、$4C_Q B_1 L_R\varepsilon<1/2$。于是由双线性得到}
+\bi{Take $B_1$ to be one plus the norm of the seed jump. Fix $R=8(1+C_Q)B_1^2$. Both the extension and the buffer in Section~\ref{sec:filter} use this single radius coefficient. Reduce the preliminary coupling bound so that the scalar equation is solvable, $D_R\varepsilon\le B_1$ and $4C_Q B_1 L_R\varepsilon<1/2$. Bilinearity gives}{取 $B_1$ 为种子跳跃的范数加一。固定 $R=8(1+C_Q)B_1^2$。第~\ref{sec:filter} 节的延拓与缓冲项共用这个半径系数。缩小初步的耦合上限，使标量方程可解，且 $D_R\varepsilon\le B_1$、$4C_Q B_1 L_R\varepsilon<1/2$。于是由双线性得到}
 \begin{align*}
  \|\mathcal{M}_\varepsilon q\|_{\mathcal{X}}
  &\le4 C_Q B_1^2\varepsilon^2\le R\varepsilon^2/2,\\
  \|\mathcal{M}_\varepsilon q-\mathcal{M}_\varepsilon q'\|_{\mathcal{X}}
  &\le4C_Q B_1 L_R\varepsilon\|q-q'\|_{\mathcal{X}}.
 \end{align*}
-\bi{This gives a fixed point in the closed ball. The reality and support in \eqref{eq:support} are consequences of the kernel itself. To extract lower bounds we must place this fixed point in a cone. We next prove invariance for the iteration starting at zero, without using any equation that holds only at its limit.}{这给出了闭球中的不动点。实性和 \eqref{eq:support} 中的支撑限制由核本身保证。为得到下界，还需将不动点置于一个锥中。下面证明从零开始的迭代保持这个锥，全程不使用仅在极限处才成立的方程。}
+\bi{The kernel ensures reality and the support \eqref{eq:support}. We shall apply the contraction theorem on the intersection of the ball with the closed cone $q(x,y)\ge0$ for $4\le x\le T$. It contains zero. To establish invariance we need estimates on every trial state in this intersection, before imposing the spectral fixed point equation.}{核自动保证实值性与支撑条件 \eqref{eq:support}。我们将在球与闭锥的交集上应用压缩映射定理。这个锥要求 $4\le x\le T$ 时 $q(x,y)\ge0$，交集包含零元。为证不变性，必须在施加谱不动点方程之前，对交集中的每个试探状态作估计。}
 
-\subsection{\bi{Positivity before the fixed point}{取不动点之前的正性}}
+\subsection{\bi{The quadrant of the transfer jump}{转移跳跃所在的象限}}
 
-\bi{Take $q$ in the ball with $q(x,y)\ge0$ for $4\le x\le T$. For $4<s\le H$, all imaginary partial waves of $A_q$ are nonnegative. This follows from \eqref{eq:scalar-margin} in degree zero, from \eqref{eq:filter-wave} and the seed sign in higher even degrees, and from crossing in odd degrees. For $s\ge Y$, \eqref{eq:filter-abs} and \eqref{eq:filter-order} give the same assertion, since $U_{Z_q}$ has no absorption there.}{取球中满足 $q(x,y)\ge0$（$4\le x\le T$）的 $q$。当 $4<s\le H$ 时，$A_q$ 所有偏波的虚部都非负。零阶用 \eqref{eq:scalar-margin}，更高的偶数阶用 \eqref{eq:filter-wave} 及种子的正性，奇数阶用交叉对称性。当 $s\ge Y$ 时，由 \eqref{eq:filter-abs} 和 \eqref{eq:filter-order} 得到同一结论，因为此时 $U_{Z_q}$ 没有吸收部。}
+\bi{Fix such a state and $4\le x\le T$. For $4<y\le H$ the jump of $C(q)$ in the variable $y$ is real by \eqref{eq:filter-feedback} and \eqref{eq:lift}. We compare it with the S wave of the correction. If $\xi\ge S_c$, write $R_\xi(t)=D_2(\xi;t)$. The identity}{固定上述试探状态及 $4\le x\le T$。当 $4<y\le H$ 时，由 \eqref{eq:filter-feedback} 和 \eqref{eq:lift}，修正 $C(q)$ 关于 $y$ 的跳跃为实数。下面将它与修正项的 S 波比较。若 $\xi\ge S_c$，记 $R_\xi(t)=D_2(\xi;t)$。利用恒等式}
+\begin{equation*}
+ R_\xi(t)+R_\xi(4-y-t)
+ =\frac{2\xi-4+y}{(\xi-t)(\xi-4+y+t)}
+ -\frac{2}{\xi}-\frac{4-y}{\xi^2}
+\end{equation*}
+\bi{shows that this sum at $t=x$ dominates its values on $4-y\le t\le0$. The denominator is $\xi(\xi+y-4)-t(t+y-4)$, larger on the physical segment, and both factors stay positive. Multiply by $\eta_\xi(y)=\sigma_\xi(y)\ge0$ and integrate, keeping the two subtractions together. The single spectral jump is independent of $t$. Averaging the physical segment therefore gives}{可见该和在 $t=x$ 处的值不小于它在 $4-y\le t\le0$ 上的值。分母为 $\xi(\xi+y-4)-t(t+y-4)$，在物理段上较大，且两个因子均保持正值。乘以 $\eta_\xi(y)=\sigma_\xi(y)\ge0$ 再积分，始终保留两次减除的组合。单谱跳跃与 $t$ 无关。故在物理段上取平均得到}
+\begin{equation*}
+ \Abs_y C(q)(x+i0,y)\ge \frac{2}{v(y)}\Im a_0[C(q)](y)
+ =\frac{2}{v(y)}|a_0[A_q](y)|^2 ,
+\end{equation*}
+\bi{where the equality is the scalar defect \eqref{eq:scalar-margin}. Adding the nonnegative seed jump from \eqref{eq:seed-transfer} yields}{其中等号来自标量缺陷公式 \eqref{eq:scalar-margin}。再加入 \eqref{eq:seed-transfer} 中非负的种子跳跃，得到}
+\begin{equation}\label{eq:low-continuation}
+ F_q(x,y)\ge\frac{2}{v(y)}|a_0[A_q](y)|^2\ge0
+ \qquad(4\le x\le T,\ 4<y\le H).
+\end{equation}
+\bi{At $y=4$ the jump vanishes. For $H\le y\le20$ the correction jump remains real and is $O(\varepsilon^2)$ uniformly. The forward seed absorption has a positive minimum there by continuity and the strict S-wave sign in Lemma~\ref{lem:seed}. Its Legendre sum at zero transfer is at least $2\Im b_0(y)/v(y)$. Thus \eqref{eq:seed-transfer} gives $F_q(x,y)\ge0$ on this whole compact interval after one reduction of the coupling bound.}{在 $y=4$ 处跳跃消失。对 $H\le y\le20$，修正项的跳跃仍取实值且一致为 $O(\varepsilon^2)$。由连续性和引理~\ref{lem:seed} 中 S 波吸收部的严格正性，种子的前向吸收部在这个区间有正的最小值。它在零转移处的 Legendre 和至少为 $2\Im b_0(y)/v(y)$。因此由 \eqref{eq:seed-transfer}，只需统一缩小一次耦合上限，整个紧区间上就有 $F_q(x,y)\ge0$。}
+
+\bi{For $y>20$ the signed transfer density and the scalar lift have no cut at $y$. Thus}{当 $y>20$ 时，带符号的转移密度及单谱项均不在 $y$ 处产生跳跃，故}
+\begin{equation}\label{eq:high-feedback}
+ F_q(x,y)=\varepsilon\Abs_y B(x+i0,y)+E_y(x+i0)+E_y(4-x-y).
+\end{equation}
+\bi{For $20<y<Y$ both rows on the right vanish. Otherwise the first and last terms are real and nonnegative by \eqref{eq:seed-transfer} and \eqref{eq:filter-factor}, and the middle one lies in the first quadrant by \eqref{eq:filter-sector}. Consequently the entire jump lies in that quadrant and}{对 $20<y<Y$，右端两项谱行均消失。其余情形下，由 \eqref{eq:seed-transfer} 和 \eqref{eq:filter-factor}，首项与末项都是非负实数，由 \eqref{eq:filter-sector}，中间一项位于第一象限。因而整个跳跃位于这个闭象限内，并且}
+\begin{align}
+ \Re F_q(x,y)&\ge\varepsilon\Im B(y+i0,0) &&(y>20),\label{eq:high-floor}\\
+ \Re\big(F_q(x,y_1)\overline{F_q(x,y_2)}\big)&\ge0 &&(y_1,y_2\ge4).\label{eq:phase}
+\end{align}
+
+\bi{By \eqref{eq:kernel-def} the iteration preserves the cone. It therefore has a unique fixed point $q_\varepsilon$ in the specified ball and cone with the small scalar solution of Lemma~\ref{lem:scalar}. This uniqueness is local to those choices. Write $A=A_{q_\varepsilon}$, $C=C(q_\varepsilon)$ and $F=F_{q_\varepsilon}$. In particular $q_\varepsilon=\mathcal{Q}[F,\overline{F}]$ uses the jump of the same $A$.}{由 \eqref{eq:kernel-def} 可知迭代保持这个锥。因此采用引理~\ref{lem:scalar} 的标量小解，在指定的球与锥的交集内有唯一不动点 $q_\varepsilon$。唯一性只针对这些选择。记 $A=A_{q_\varepsilon}$、$C=C(q_\varepsilon)$ 及 $F=F_{q_\varepsilon}$。特别地，$q_\varepsilon=\mathcal{Q}[F,\overline{F}]$ 使用的正是同一个 $A$ 的跳跃。}
+
+\subsection{\bi{Crossing the signed interval}{越过带符号的谱区间}}
 
 \begin{lemma}\label{lem:bridge-first}
-\bi{For all sufficiently small positive couplings, uniformly over these trial densities, every even wave satisfies}{对充分小的正耦合，一致地对上述所有试探密度，每个偶偏波均满足}
+\bi{For all sufficiently small positive couplings, every even wave of the corrected amplitude satisfies}{对所有充分小的正耦合参数，修正后振幅的每个偶偏波都满足}
 \begin{equation}\label{eq:bridge-first}
- \Im a_\ell[A_q](s)-|a_\ell[A_q](s)|^2
+ \Im a_\ell[A](s)-|a_\ell[A](s)|^2
  \ge\frac{\varepsilon}{2}\Im b_\ell(s)>0\qquad(H\le s\le22).
 \end{equation}
 \end{lemma}
 \begin{proof}
-\bi{On $[H,Y]$ the absorptive correction, as a function of the angle, extends through the ellipse with right transfer vertex $18$. Indeed, the first line of \eqref{eq:filter-abs} has denominators with $y\ge S_c>18$ wherever the density is nonzero. Its integral there is $O(\varepsilon^2)$ by \eqref{eq:filter-global}. The single spectral contribution is constant in angle and of the same order. Thus \eqref{eq:cheb} gives}{在 $[H,Y]$ 上，修正项的吸收部作为角变量的函数可全纯延拓至右侧转移顶点为 $18$ 的闭椭圆的邻域。事实上，在 \eqref{eq:filter-abs} 首行中，在密度非零处有 $y\ge S_c>18$。由 \eqref{eq:filter-global}，该椭圆上的积分为 $O(\varepsilon^2)$。单谱贡献与角度无关，且具有相同量级。于是 \eqref{eq:cheb} 给出}
+\bi{First take $H\le s\le20$. By the extension of \eqref{eq:filter-feedback} to $x\le20$, the jump of $C$ with respect to a transfer $y\in(4,18]$ is real, since the other two energy arguments are below $S_c$. For $y>18$ its imaginary part is bounded below by $-C_1\varepsilon^2 y^{3/2}$ by Lemma~\ref{lem:filter} and the lift estimate. For even $\ell\ge2$ apply \eqref{eq:kernel-fg} to the correction. On this energy interval, \eqref{eq:heine} gives uniformly for $y>18$}{先取 $H\le s\le20$。由 \eqref{eq:filter-feedback} 在 $x\le20$ 上的延拓，修正 $C$ 关于转移变量 $y\in(4,18]$ 的跳跃取实值，因为另两个能量自变量都低于 $S_c$。当 $y>18$ 时，由引理~\ref{lem:filter} 和单谱项的估计，其虚部有下界 $-C_1\varepsilon^2 y^{3/2}$。对偶数 $\ell\ge2$，将 \eqref{eq:kernel-fg} 用于修正项。在这个能量区间内，由 \eqref{eq:heine} 对 $y>18$ 一致得到}
 \begin{equation*}
- |\Im a_\ell[C(q)](s)|\lesssim\varepsilon^2 e^{-\ell\alpha_s(18)}
- \qquad(H\le s\le Y).
+ Q_\ell(1+y/m_s)\le e^{-(\ell-2)\alpha_s(18)} Q_2(1+y/m_s)
+ \lesssim e^{-\ell\alpha_s(18)}y^{-3}.
 \end{equation*}
-\bi{On $[Y,22]$ this imaginary part is already nonnegative. On all of $[H,22]$, the full amplitude has a bound $O(\varepsilon)$ on the smaller ellipse with vertex $h_1=18/5<4$. Hence}{在 $[Y,22]$ 上，该虚部已非负。在整个 $[H,22]$ 上，完整振幅在顶点为 $h_1=18/5<4$ 的较小椭圆上为 $O(\varepsilon)$。因此}
+\bi{Here $Q_2(X)=O(X^{-3})$ follows by subtracting $1/X+z/X^2$ in its defining integral. The remaining power $y^{-3/2}$ is integrable. For $\ell=0$ the compact bank bound alone suffices. Thus}{其中 $Q_2(X)=O(X^{-3})$ 由在定义积分中减去 $1/X+z/X^2$ 得到。余下的幂 $y^{-3/2}$ 可积。对 $\ell=0$ 只需紧区间上的边值界。故}
 \begin{equation*}
- |a_\ell[A_q](s)|^2\lesssim\varepsilon^2 e^{-2\ell\alpha_s(h_1)} .
+ \Im a_\ell[C](s)\ge-C_2'\varepsilon^2e^{-\ell\alpha_s(18)}
+ \qquad(H\le s\le20).
+\end{equation*}
+\bi{An alternative estimate follows directly by extending the first line of \eqref{eq:filter-abs} through the ellipse of vertex $18$, since the denominators start at $S_c>18$. For $20<s\le22$ the imaginary part is nonnegative by \eqref{eq:filter-abs} and \eqref{eq:filter-order}. On all of $[H,22]$ the full amplitude is $O(\varepsilon)$ on the smaller ellipse with vertex $h_1=18/5<4$. Hence}{还可以将 \eqref{eq:filter-abs} 第一行直接延拓到顶点为 $18$ 的闭椭圆来估计，因为分母的奇点从 $S_c>18$ 才开始。若 $20<s\le22$，则由 \eqref{eq:filter-abs} 和 \eqref{eq:filter-order}，虚部非负。在整个 $[H,22]$ 上，完整振幅在顶点为 $h_1=18/5<4$ 的较小椭圆上为 $O(\varepsilon)$，因而}
+\begin{equation*}
+ |a_\ell[A](s)|^2\lesssim\varepsilon^2 e^{-2\ell\alpha_s(h_1)} .
 \end{equation*}
 \bi{The relevant comparison follows by doubling the hyperbolic angle,}{由双曲余弦的倍角公式得到所需的比较}
 \begin{equation}\label{eq:double-alpha}
@@ -109,31 +144,12 @@
  \quad\Longleftrightarrow\quad
  4h+\frac{4h^2}{s-4}>b\qquad(h,b>0).
 \end{equation}
-\bi{At $s=22$ the left expression in the last inequality for $h=h_1$ is $17.28>T$. The gaps $2\alpha_s(h_1)-\alpha_s(T)$ and $\alpha_s(18)-\alpha_s(T)$ thus have positive minima on the compact intervals in question. Also $H-T\ge1/2$. The exponent gaps absorb the factor $(\ell+1)^2$ in the comparison with \eqref{eq:seed-floor}. Both possible losses together are at most $C\varepsilon^2\Im b_\ell(s)$, proving the lemma after a single reduction of the coupling bound.}{当 $s=22$、$h=h_1$ 时，右侧不等式的左端为 $17.28>T$。故在所取紧区间上，$2\alpha_s(h_1)-\alpha_s(T)$ 和 $\alpha_s(18)-\alpha_s(T)$ 的最小值均为正。又有 $H-T\ge1/2$。与 \eqref{eq:seed-floor} 比较时，指数差足以吸收因子 $(\ell+1)^2$。两项可能的损失之和至多为 $C\varepsilon^2\Im b_\ell(s)$，统一缩小一次耦合上限便得引理。}
+\bi{At $s=22$ the last comparison uses $17.28>17.1$. Both $2\alpha_s(h_1)$ and $\alpha_s(18)$ exceed $\alpha_s(17.1)$ throughout the needed ranges. The background bound \eqref{eq:seed-floor} shows that the loss from either term is at most a constant times $\varepsilon^2\Im b_\ell$. Reducing the coupling once proves \eqref{eq:bridge-first}.}{在 $s=22$ 时，最后的比较用到 $17.28>17.1$。在所需区间上，$2\alpha_s(h_1)$ 与 $\alpha_s(18)$ 均大于 $\alpha_s(17.1)$。由背景下界 \eqref{eq:seed-floor}，两项各自带来的损失都至多为常数乘以 $\varepsilon^2\Im b_\ell$。统一缩小一次耦合上限即得 \eqref{eq:bridge-first}。}
 \end{proof}
-
-\bi{It follows that every physical absorptive coefficient is nonnegative, for every trial density in the cone. To continue this information to $4\le x\le T$, first take $4<y<Y$. For the absorption in the variable $y$, the only angular singularities from $C_2$ require transfer at least $S_c$ in one of the other two channels. The jump of $U_{Z_q}$ is independent of angle. The seed is analytic in both transfers below $T$. Thus the real angular absorptive function continues at least to every ellipse of transfer vertex less than $T$. Its Legendre series and $P_\ell(z)\ge1$ for real $z\ge1$ give}{所以对锥中的每个试探密度，所有物理吸收部系数均非负。为了将这一性质延拓到 $4\le x\le T$，先取 $4<y<Y$。对变量 $y$ 的吸收部，$C_2$ 所带来的角变量奇点要求另一个通道的转移变量至少为 $S_c$。$U_{Z_q}$ 的跳跃与角度无关。种子在两个转移变量小于 $T$ 时均解析。因此这个实值的角吸收函数至少能延拓到转移顶点小于 $T$ 的每个椭圆。由 Legendre 级数及实数 $z\ge1$ 时的 $P_\ell(z)\ge1$ 可知}
-\begin{equation}\label{eq:low-continuation}
- F_q(x,y)\ge\Im A_q(y+i0,0)
- \ge\frac{2}{v(y)}\Im a_0[A_q](y)\ge0
- \qquad(4\le x\le T,\ 4<y<Y).
-\end{equation}
-\bi{Here we used crossing to identify the continued jump with \eqref{eq:feedback}. For $x<T$ take a slightly larger ellipse, then pass to $T$ by the joint bank limits. Both lips in $x$ agree for this jump. At $y=4$ it vanishes by the endpoint conditions of the densities and the delay of the seed.}{这里用交叉对称性将延拓后的跳跃与 \eqref{eq:feedback} 识别。对 $x<T$ 取略大的椭圆，再由联合边值极限过渡到 $T$。这一跳跃在 $x$ 的两岸取值相同。在 $y=4$ 处，由密度的端点条件和种子延迟起割可知跳跃为零。}
-
-\bi{For $y\ge Y$ the formula is instead}{对 $y\ge Y$，则有}
-\begin{equation}\label{eq:high-feedback}
- F_q(x,y)=\varepsilon\Abs_y B(x+i0,y)+E_y(x+i0)+E_y(4-x-y).
-\end{equation}
-\bi{The first and last terms are real and nonnegative by \eqref{eq:seed-transfer} and \eqref{eq:filter-factor}. By \eqref{eq:filter-sector} the middle term has nonnegative imaginary part and real part at least twice that imaginary part. In particular, throughout $4\le x\le T$,}{首尾两项由 \eqref{eq:seed-transfer} 和 \eqref{eq:filter-factor} 知为非负实数。由 \eqref{eq:filter-sector} 及锥条件，中间项的虚部非负，实部至少为虚部的两倍。特别地，在整个 $4\le x\le T$ 上，}
-\begin{align}
- \Re F_q(x,y)&\ge\varepsilon\Im B(y+i0,0) &&(y\ge Y),\label{eq:high-floor}\\
- \Re\big(F_q(x,y_1)\overline{F_q(x,y_2)}\big)&\ge0 &&(y_1,y_2\ge4).\label{eq:phase}
-\end{align}
-\bi{By \eqref{eq:kernel-def}, $\mathcal{M}_\varepsilon q$ belongs to the cone. The cone is closed, so the iterates from zero converge to a fixed point $q_\varepsilon$ in it. The buffer used in this argument is fixed on the ball. A coefficient chosen from the norm of the current row would require an extra Lipschitz estimate in the energy Hölder norm.}{由 \eqref{eq:kernel-def}，$\mathcal{M}_\varepsilon q$ 仍属于该锥。由于锥闭，从零开始的迭代收敛到锥中的不动点 $q_\varepsilon$。此论证中缓冲项在球上固定。若改用当前行的范数来确定系数，还需证明关于能量 Hölder 范数的额外 Lipschitz 估计。}
 
 \subsection{\bi{Exact equality and the first strict inequality}{精确等式与阈值上方的严格不等式}}
 
-\bi{From now on use this fixed point and write $A=A_{q_\varepsilon}$, $C=C(q_\varepsilon)$ and $F=F_{q_\varepsilon}$. The analytic estimates give the global exponent $3/2$ and compact bank exponent $1/8$ for $A$. For $4<s\le H$, apply \eqref{eq:kernel-square} to this same $A$ and subtract it from \eqref{eq:filter-wave} plus the seed contribution. For every even $\ell\ge2$ this yields}{以下取此不动点，记 $A=A_{q_\varepsilon}$、$C=C(q_\varepsilon)$、$F=F_{q_\varepsilon}$。解析估计给出 $A$ 的全局增长指数 $3/2$ 和岸上紧集指数 $1/8$。对 $4<s\le H$，将 \eqref{eq:kernel-square} 用于同一个 $A$，再从 \eqref{eq:filter-wave} 加上种子的贡献中减去所得等式。对每个偶数 $\ell\ge2$ 得}
+\bi{At the fixed point Lemma~\ref{lem:kernel} and $\|F\|_{\mathcal{B}}\le2B_1\varepsilon$ give $\|\widehat{q}_\varepsilon\|_{C^\mu_z(C^\mu_x)}\lesssim R\varepsilon^2$. We can therefore take $\rho=\mu$ in \eqref{eq:filter-profile}--\eqref{eq:filter-global} and Lemma~\ref{lem:filter}. This proves the additional compact bank exponent $1/8$ for the written construction. For $4<s\le H$ apply \eqref{eq:kernel-square} to $A$ and subtract it from \eqref{eq:filter-wave} plus the seed contribution. The scalar lift has zero absorption in every higher wave. For even $\ell\ge2$ this gives}{在不动点处，由引理~\ref{lem:kernel} 和 $\|F\|_{\mathcal{B}}\le2B_1\varepsilon$ 可得 $\|\widehat{q}_\varepsilon\|_{C^\mu_z(C^\mu_x)}\lesssim R\varepsilon^2$。因此在 \eqref{eq:filter-profile} 至 \eqref{eq:filter-global} 和引理~\ref{lem:filter} 中可取 $\rho=\mu$。这就对纸面构造证明了紧岸片上的加强指数 $1/8$。对 $4<s\le H$，将 \eqref{eq:kernel-square} 用于 $A$，再从 \eqref{eq:filter-wave} 加上种子项所得的式子中减去它。单谱项在所有高阶偏波的吸收部均为零。对偶数 $\ell\ge2$ 得到}
 \begin{equation}\label{eq:exact-margin}
 \begin{aligned}
  \Im a_\ell[A](s)-|a_\ell[A](s)|^2

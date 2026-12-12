@@ -1,234 +1,203 @@
-\section{\bi{A seed with a delayed threshold}{阈值延迟的种子振幅}}\label{sec:seed}
+\section{\bi{An optical term and a positive background}{光学项与正背景}}\label{sec:seed}
 
-\bi{The term of first order in the coupling must be real throughout the elastic interval. We move the first cut of a growing amplitude to $T$, keeping $s+t+u=4$. The construction uses the conjugate trajectories and the average over their scale in \cite[\S\S\,5.1, 5.3]{Kupsch}. Differentiating a common shift of their intercepts gives the second forward logarithm and permits a direct comparison of the real and imaginary parts of each partial wave.}{耦合常数的一阶项在整个弹性区间上必须为实数。保持 $s+t+u=4$，将一个随能量增长的振幅的首条割线推迟到 $T$。构造沿用文献 \cite[第 5.1、5.3 节]{Kupsch} 中的共轭轨迹及其尺度平均。对两条轨迹的截距作共同平移并求导，既得到前向振幅中的第二个对数因子，又能直接比较各偏波的实部和虚部。}
+\bi{We separate the singularity that fixes the optical coefficient from the first singularity that controls the sign of the waves. The optical term starts at $19$. A positive background starts at $T$, where $16\le T\le17$. This gap permits an estimate of the optical term on an uncut ellipse whose transfer vertex is strictly beyond $T$. The elastic correction will later introduce the cut at $4$.}{决定光学系数的奇点与决定偏波符号的首个奇点可以分开。光学项从 $19$ 起割，正背景从 $T$ 起割，其中 $16\le T\le17$。利用这段间隔，可以在转移顶点严格超过 $T$ 的完整椭圆上估计光学项。稍后加入的弹性修正才会在 $4$ 处引入割线。}
 
-\subsection{\bi{Definition and boundary estimate}{定义与边界估计}}
+\subsection{\bi{The three orientations}{三个通道的求和}}
 
-\bi{Fix $16\le T\le17$. Let $\omega$ and $\rho$ be nonnegative smooth probability densities on the real line, supported in $[L,L+1]$ and $[1,2]$, respectively. Write $\bar{\lambda}=\int\lambda\rho(\lambda)\,\dd\lambda$, $a=\sqrt{T}$ and $g=1/2000$. Use branches real below each right cut, with positive square roots there. Set}{固定 $16\le T\le17$。取实轴上的非负光滑概率密度 $\omega$ 和 $\rho$，其支集分别包含于 $[L,L+1]$ 和 $[1,2]$。记 $\bar{\lambda}=\int\lambda\rho(\lambda)\,\dd\lambda$，$a=\sqrt{T}$，$g=1/2000$。各函数在相应右割线左方的实轴上取实值，平方根在该处取正值。令}
+\bi{Choose independent uniform random variables $U_1,U_2$ on $[0,1]$. Let $\nu$ be the law of $\lambda=1+(U_1+U_2)/2$, so $1\le\lambda\le2$ and $\bar{\lambda}=3/2$. For the optical term put}{取两个相互独立且在 $[0,1]$ 上均匀分布的随机变量 $U_1,U_2$。以 $\nu$ 表示 $\lambda=1+(U_1+U_2)/2$ 的分布，则 $1\le\lambda\le2$、$\bar{\lambda}=3/2$。光学项使用以下函数与常数}
 \begin{align*}
-L_B(z)&=\int\omega(\xi)\log(\xi-z)\,\dd\xi,
-&\gamma(\xi)&=g\frac{\sqrt{a}-\sqrt{a-\xi}}{\sqrt{a}+\sqrt{a-\xi}},\\
-f(z)&=\frac{1}{a+\sqrt{T-z}},
-&\beta(z)&=(2af(z))^{8}.
+ a&=\sqrt{19},\quad g=10^{-6},&
+ \mathcal{L}(z)&=2\log\frac{\sqrt{21-z}+\sqrt{20-z}}{2},\\
+ V(\xi)&=e^{-\sqrt{a-\xi}},\quad b_{\gamma}=V(0),&
+ \gamma(\xi)&=g(V(\xi)-b_{\gamma}),\quad d_{\gamma}=\gamma'(0)=\frac{g b_{\gamma}}{2\sqrt{a}},\\
+ \beta(w)&=\left(\frac{2a}{a+\sqrt{19-w}}\right)^{16},&
+ H_w&=\mathcal{L}(x)+\mathcal{L}(y)-\mathcal{L}(w),\quad x+y+w=4 .
 \end{align*}
-\bi{For $w=4-x-y$ and a shift $|\delta|\le 1/2$ define}{对 $w=4-x-y$ 和平移量 $|\delta|\le 1/2$，定义}
-\begin{align*}
-\mathcal{H}_w&=L_B(x)+L_B(y)-L_B(w+1),\\
-\Gamma_{\delta}(\mathcal{H},z)&=-\exp\!\left(\frac{1+\delta+z}{2}\mathcal{H}\right)\sec\!\left(\frac{\pi}{2}(\delta+z)\right),\\
-\Phi_{\delta}(\mathcal{H},w,\lambda)&=\frac{\Gamma_{\delta}(\mathcal{H},\lambda\gamma(\sqrt{w}))-\Gamma_{\delta}(\mathcal{H},\lambda\gamma(-\sqrt{w}))}{\sqrt{w}},\\
-F_w(x,y)&=2\beta(w)\int\rho(\lambda)\left.\partial_{\delta}\Phi_{\delta}(\mathcal{H}_w,w,\lambda)\right|_{\delta=0}\,\dd\lambda .
-\end{align*}
-\bi{At $w=0$ take the removable value. With a positive constant $K_B$ to be chosen, put}{在 $w=0$ 处取可去奇点的极限值。引入待定正常数 $K_B$，令}
+\bi{Use the roots positive below their right cuts and the logarithm real on the positive axis. For $q^2=w$ define}{各平方根在相应右割线左侧的实轴上取正值，对数在正实轴上取实值。对 $q^2=w$ 定义}
+\begin{equation}\label{eq:optical-piece}
+ F_w(x,y)=-\beta(w)H_w e^{H_w/2}
+ \int\frac{e^{\lambda H_w\gamma(q)/2}-e^{\lambda H_w\gamma(-q)/2}}{q}\,\dd\nu(\lambda).
+\end{equation}
+\bi{The quotient is even in $q$ and takes its removable value at zero. To specify the two boundary roots in $V(\pm q)$ without an ambiguity at negative real arguments, use}{这个商是 $q$ 的偶函数，在零点取可去值。为了在负实自变量上也能无歧义地确定 $V(\pm q)$ 内的两个边值平方根，取}
+\begin{equation*}
+ S=\sqrt{\frac{a+\sqrt{19-w}}{2}},\qquad
+ R_\pm=S\mp\frac{q}{2S},\qquad V(\pm q)=e^{-R_\pm}.
+\end{equation*}
+\bi{Indeed $R_\pm^2=a\mp q$, $R_+R_-=\sqrt{19-w}$ and $\Re S\ge\sqrt{a/2}>1$. Off the cut these are the principal inner roots by continuation from $q=0$, since $a\mp q$ can meet the nonpositive axis only for real $w\ge19$. On either bank $\Re R_\pm\ge0$. In particular on the upper bank $w>19$ with $q=\sqrt{w}$ we have $R_+=-i\sqrt{q-a}$. Changing the sign of $q$ just interchanges the two roots.}{事实上 $R_\pm^2=a\mp q$、$R_+R_-=\sqrt{19-w}$ 且 $\Re S\ge\sqrt{a/2}>1$。只有当 $w\ge19$ 为实数时，$a\mp q$ 才可能落在非正实轴上。因此由 $q=0$ 处延拓可知，在割线外这两个根都是主根。两岸均有 $\Re R_\pm\ge0$。特别地，取 $w>19$ 的上岸且令 $q=\sqrt{w}$，则 $R_+=-i\sqrt{q-a}$。改变 $q$ 的符号只会交换两个根。}
+
+\bi{Define $f(z)=(\sqrt{T}+\sqrt{T-z})^{-1}$ and take a constant $K_B>0$ to be fixed below. The unscaled seed is}{定义 $f(z)=(\sqrt{T}+\sqrt{T-z})^{-1}$，取待定常数 $K_B>0$。未缩放的种子振幅为}
 \begin{equation}\label{eq:seed-definition}
 \begin{aligned}
-G(s,t)&=f(s)f(t)+f(t)f(u)+f(u)f(s),\\
-B(s,t)&=F_t(s,u)+F_u(s,t)+F_s(t,u)+K_B G(s,t).
+ \mathcal{O}(s,t)&=F_t(s,u)+F_u(s,t)+F_s(t,u),\\
+ G(s,t)&=f(s)f(t)+f(t)f(u)+f(u)f(s),\\
+ B(s,t)&=\mathcal{O}(s,t)+K_B G(s,t).
 \end{aligned}
 \end{equation}
 
 \begin{lemma}\label{lem:seed-bank}
-\bi{For each fixed $K_B$, the seed $B$ is crossing symmetric, Hermitian analytic and holomorphic with all three cuts delayed to $[T,\infty)$. It is locally $1/2$-Hölder on the closed banks. With $N=1+|s|+|t|$,}{对任意固定的 $K_B$，种子振幅 $B$ 具有交叉对称性和厄米解析性，在三条割线均延迟至 $[T,\infty)$ 的域上全纯，在各闭岸上局部满足 $1/2$ 阶 Hölder 条件。记 $N=1+|s|+|t|$，则}
+\bi{The functions $\mathcal{O}$ and $B$ are crossing symmetric, Hermitian analytic and holomorphic with the three cuts delayed to $19$ and $T$, respectively. Their traces are locally $1/2$-Hölder on each closed bank piece. For $N=1+|s|+|t|$ we have}{函数 $\mathcal{O}$ 和 $B$ 均具有交叉对称性及厄米解析性，其全纯域中的三条割线分别推迟到 $19$ 与 $T$。在每个闭岸片上，边值局部满足 $1/2$ 阶 Hölder 条件。令 $N=1+|s|+|t|$，则}
 \begin{equation*}
-|B(s,t)|\lesssim N^{1+2g}(1+\log N)^2,\qquad
-(x,y)\longmapsto\Abs_y B(x+i0,y)\ \in\mathcal{B} .
+ |\mathcal{O}(s,t)|+|B(s,t)|\lesssim N^{1+6g}(1+\log N)^2,\qquad
+ (x,y)\longmapsto\Abs_y B(x+i0,y)\ \in\mathcal{B} .
 \end{equation*}
-\bi{Its forward coefficient is}{其前向系数为}
+\bi{The optical coefficient of either function is}{二者具有相同的光学系数}
 \begin{equation}\label{eq:seed-limit}
-c_B=\lim_{s\to\infty}\frac{\sigma_B(s)}{(\log s)^2}
-=32\pi\gamma'(0)\bar{\lambda}\exp\!\left(-\frac{L_B(1)}{2}\right)>0 .
+ c_B=\lim_{s\to\infty}\frac{\sigma_B(s)}{(\log s)^2}
+ =32\pi d_{\gamma}\bar{\lambda} e^{-\mathcal{L}(0)/2}
+ =32\pi d_{\gamma}\frac{3}{2}\,\frac{2}{\sqrt{21}+\sqrt{20}}>0 .
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-\bi{The image of the slit plane under $\gamma$ lies in $|z|<g$, since $\Re\sqrt{a-\xi}>0$. In particular the secant has no pole even on the closed banks. The divided difference is invariant under $\sqrt{w}\mapsto-\sqrt{w}$ and its power series at zero contains only powers of $w$. The trajectory cuts thus start at $w=a^2=T$. The shifted logarithm is analytic off $[L-1,\infty)$, where $L-1=17\ge T$. Symmetry and the reality condition follow from the formula.}{由于 $\Re\sqrt{a-\xi}>0$，$\gamma$ 将割平面映入 $|z|<g$，故正割函数即使在闭岸上也无极点。差商在 $\sqrt{w}\mapsto-\sqrt{w}$ 下不变，在零点附近的展开式只含 $w$ 的整数次幂。因此轨迹的割线从 $w=a^2=T$ 开始。平移后的对数在 $[L-1,\infty)$ 之外解析，其中 $L-1=17\ge T$。对称性和实解析条件直接来自定义。}
+\bi{The two roots in the numerator of the logarithm are in the same closed quadrant and their squares differ by one. Their sum has modulus at least one, and is comparable to $(1+|z|)^{1/2}$ by compactness and the estimate at infinity. It follows that $\Re\mathcal{L}(z)=\log(1+|z|)+O(1)$ and $|\Im\mathcal{L}(z)|\le\pi$. The divided difference in \eqref{eq:optical-piece} is analytic in $(w,H_w)$ near $w=0$ by its even power series in $q$, locally uniformly in $\lambda$. Elsewhere either local root of $w$ may be used. All compositions have the claimed closed-bank regularity, since the only local loss away from zero comes from square roots on a fixed side. The sum and the real probability measure give crossing and reflection.}{对数分子中的两个根处在同一闭象限内，平方之差为一。两根之和的模至少为一，由紧性和无穷远处的估计可知它与 $(1+|z|)^{1/2}$ 同阶。因此 $\Re\mathcal{L}(z)=\log(1+|z|)+O(1)$ 且 $|\Im\mathcal{L}(z)|\le\pi$。由关于 $q$ 的偶次幂级数，\eqref{eq:optical-piece} 的差商在 $w=0$ 附近关于 $(w,H_w)$ 解析，且对 $\lambda$ 局部一致。在其他点可任取 $w$ 的一个局部平方根。离开零点后，局部正则性的损失只来自固定侧别的平方根，故各复合函数都具有所述的闭岸正则性。求和方式与实概率测度保证交叉对称及共轭反射。}
 
-\bi{On compact sets the logarithmic singularity is uniformly integrable in $\xi$, while for $|z|\ge40$ one has $|\xi-z|\asymp|z|$ on the support of $\omega$. Thus}{在紧集上，对数奇点关于 $\xi$ 一致可积。当 $|z|\ge40$ 时，在 $\omega$ 的支集上有 $|\xi-z|\asymp|z|$。故}
+\bi{We have $|\gamma(\pm q)|\le2g$ and $|\gamma(q)-\gamma(-q)|\le g|q|$, the latter by integrating the exponential along the segment between $R_+$ and $R_-$. Applying the same segment estimate to the outer exponential gives}{有 $|\gamma(\pm q)|\le2g$ 及 $|\gamma(q)-\gamma(-q)|\le g|q|$，后者沿 $R_+$ 与 $R_-$ 之间的线段积分指数函数即可得到。对外层指数函数再作同样的线段估计，得}
 \begin{equation*}
-|\Im L_B(z)|\le\pi,\qquad
-\Re L_B(z)=\log(1+|z|)+O(1),\qquad
-L_B'(z)=\int\omega'(\xi)\log(\xi-z)\,\dd\xi .
+ |F_w(x,y)|\le 2g|\beta(w)|\,|H_w|^2
+ \exp\big(\Re H_w/2+2g|H_w|\big).
 \end{equation*}
-\bi{The derivative identity follows by parts. It gives a locally bounded derivative in each half-plane up to the real axis, hence locally Lipschitz extensions. The remaining elementary functions have at worst square-root singularities at finite thresholds. The analytic extension of the divided difference near $w=0$ is joint in $(\mathcal{H},w)$. This proves the asserted boundary regularity, including where two cuts meet.}{导数公式由分部积分得到，说明导数在每个半平面内直至实轴均局部有界，因而存在局部 Lipschitz 延拓。其余初等函数在有限阈值处至多具有平方根型奇性。差商在 $w=0$ 附近关于 $(\mathcal{H},w)$ 联合解析。这就证明了所述边界正则性，也包括两条割线相交的情形。}
+\bi{Here $\Re H_w\le 2\log N+C$, $|H_w|\le3\log N+C$ and $\beta$ is bounded. This proves the growth bound.}{这里 $\Re H_w\le 2\log N+C$、$|H_w|\le3\log N+C$ 且 $\beta$ 有界，故得增长估计。}
 
-\bi{We have $|\Im\mathcal{H}_w|\le 3\pi$ and $-C-\log N\le\Re\mathcal{H}_w\le C+2\log N$. At $\delta=0$ and $|z|\le2g$ the exponential in $\Gamma_\delta$ is bounded by $C N^{1+2g}$. Each derivative in $z$ or $\delta$ costs at most $C(1+\log N)$. For $|w|\le1$ integrate the $z$ derivative along the segment between the two arguments, whose length is $O(\sqrt{|w|})$. Outside this disk the denominator already has modulus at least one. This gives the growth estimate.}{有 $|\Im\mathcal{H}_w|\le 3\pi$ 以及 $-C-\log N\le\Re\mathcal{H}_w\le C+2\log N$。当 $\delta=0$ 且 $|z|\le2g$ 时，$\Gamma_\delta$ 中指数函数的模至多为 $C N^{1+2g}$。每对 $z$ 或 $\delta$ 求一次导数，估计中至多增加因子 $C(1+\log N)$。在 $|w|\le1$ 时，沿两个自变量之间的线段积分 $z$ 导数，线段长度为 $O(\sqrt{|w|})$。在此圆盘外，分母的模已不小于一。增长估计即得。}
+\bi{For the transfer profile write $4\le x\le H$, $y=4e^z$, $u=4-x-y$. Fix either lip of $y$. On bounded $z$ intervals use the preceding bank estimate. For large $z$, $H_x=2\log y+O(1)$ and $H_y,H_u=O(1)$, with bounded first derivatives in $x,z$ since $\mathcal{L}'(v)=-1/(\sqrt{21-v}\sqrt{20-v})$. The argument $x$ stays separated from $19$ and from zero. Hence $F_x$ and its first derivatives are $O(y^{1+4g}(1+\log y)^2)$. For $w=y,u$ the factor $\beta(w)/q$ and its first derivatives are $O(y^{-17/2})$, whereas differentiating the inner exponential costs at most $O(y^{1/4})$ by $R_\pm^2=a\mp q$ and $\Re R_\pm\ge0$. In particular there is no need for bounded derivatives of the oscillatory boundary roots themselves.}{对转移跳跃，令 $4\le x\le H$、$y=4e^z$、$u=4-x-y$，固定 $y$ 的任一岸。在有界的 $z$ 区间上用前述边值估计。当 $z$ 很大时，$H_x=2\log y+O(1)$ 且 $H_y,H_u=O(1)$。由 $\mathcal{L}'(v)=-1/(\sqrt{21-v}\sqrt{20-v})$，它们关于 $x,z$ 的一阶导数均有界。自变量 $x$ 与 $19$ 及零点均有正距离，因而 $F_x$ 及其一阶导数为 $O(y^{1+4g}(1+\log y)^2)$。对 $w=y,u$，因子 $\beta(w)/q$ 及其一阶导数均为 $O(y^{-17/2})$。由 $R_\pm^2=a\mp q$ 和 $\Re R_\pm\ge0$，对内层指数函数求导至多引入 $O(y^{1/4})$ 的代价。振荡的边值平方根本身无需具有有界导数。}
 
-\bi{For the mixed norm, take $x\in[4,H]$ and $z=\log(y/4)\in[j,j+1]$ with any real $j\ge0$. On each of the two $y$ banks the joint $C^{1/2}_{x,z}$ norm of $B(x+i0,y\pm i0)$ is at most}{为估计混合范数，令 $x\in[4,H]$，$z=\log(y/4)\in[j,j+1]$，其中 $j\ge0$ 为任意实数。在 $y$ 的两岸，$B(x+i0,y\pm i0)$ 的联合 $C^{1/2}_{x,z}$ 范数均至多为}
+\bi{Thus division by $y^{2001/2000}$ gives uniformly bounded, jointly half-Hölder optical traces on this strip. The jump of $G$ is}{因此除以 $y^{2001/2000}$ 后，光学项在半条带上的边值一致有界且联合满足半阶 Hölder 条件。$G$ 的跳跃为}
 \begin{equation*}
-C e^{(1+2g)j}(1+j)^3 .
+ \Abs_yG(x+i0,y)=\big[f(x+i0)+f(4-x-y)\big]\frac{\sqrt{(y-T)_+}}{y}.
 \end{equation*}
-\bi{Indeed, only large $j$ need consideration. The three arguments $w=x,y,4-x-y$ stay away from zero. For $w=y,4-x-y$ the functions $f(w),\beta(w),w^{-1/2},\gamma(\pm\sqrt{w}),L_B(w),L_B(w+1)$ have bounded first derivatives in $x,z$, since their $w$ derivatives are $O(|w|^{-1})$ on these rays. For $w=x$ the compact $1/2$-Hölder bounds suffice. Thus the exponents have $1/2$-Hölder seminorm $O(1+j)$, and $|e^b-e^{b'}|\le |b-b'|\max(e^{\Re b},e^{\Re b'})$ gives the claim, including the factor from $\partial_\delta$.}{事实上只须考察较大的 $j$。三个自变量 $w=x,y,4-x-y$ 都远离零。对 $w=y,4-x-y$，函数 $f(w),\beta(w),w^{-1/2},\gamma(\pm\sqrt{w}),L_B(w),L_B(w+1)$ 关于 $x,z$ 的一阶导数有界，因为沿这些射线其关于 $w$ 的导数均为 $O(|w|^{-1})$。对 $w=x$，用紧集上的 $1/2$ 阶 Hölder 界即可。因此指数的 $1/2$ 阶 Hölder 半范数为 $O(1+j)$，再用 $|e^b-e^{b'}|\le |b-b'|\max(e^{\Re b},e^{\Re b'})$，计入 $\partial_\delta$ 产生的因子，即得所述估计。}
+\bi{It has the same regularity after division, including when $x$ crosses $T$. The multiplier $(1+z)^2 y^{2001/2000-p(x)}$ is bounded and Lipschitz by \eqref{eq:power}. This proves the assertion in $\mathcal{B}$ for the actual jump.}{它除以同一幂后具有相同的正则性，包括 $x$ 越过 $T$ 时。由 \eqref{eq:power}，乘子 $(1+z)^2 y^{2001/2000-p(x)}$ 有界且 Lipschitz 连续。这就对实际跳跃证明了 $\mathcal{B}$ 中的断言。}
 
-\bi{On the same rectangle $1/W$ has $C^1$ norm at most $C e^{-p(4)j}(1+j)^3$. Since $p(4)>1+2g$, the jump divided by $W$ has uniformly bounded joint $1/2$-Hölder norm. Its rectangular increment is bounded by}{在同一矩形上，$1/W$ 的 $C^1$ 范数至多为 $C e^{-p(4)j}(1+j)^3$。由于 $p(4)>1+2g$，跳跃除以 $W$ 后的联合 $1/2$ 阶 Hölder 范数一致有界，其矩形增量至多为}
-\begin{equation*}
-C\min\{|x-x'|^{1/2},|z-z'|^{1/2}\}
-\le C|x-x'|^{1/4}|z-z'|^{1/4}.
-\end{equation*}
-\bi{This proves the mixed estimate for $\mu=1/8$.}{由此得到 $\mu=1/8$ 的混合估计。}
-
-\bi{Finally $\gamma'(0)=g/(4a)$ and $\beta(0)=1$. Taking the removable limit and differentiating twice in the shifted argument of $\Gamma$ gives}{最后，$\gamma'(0)=g/(4a)$，$\beta(0)=1$。取可去奇点的极限并对 $\Gamma$ 中平移后的自变量求二阶导数，得到}
-\begin{equation*}
-F_0(s,4-s)=-\gamma'(0)\bar{\lambda} e^{\mathcal{H}_0/2}(\mathcal{H}_0^2+\pi^2).
-\end{equation*}
-\bi{On the upper bank for $s>L+1$ write $\mathcal{H}_0=J_0-i\pi$. Then $J_0=2\log s-L_B(1)+O(s^{-1})$ and $\Im F_0=\gamma'(0)\bar{\lambda} e^{J_0/2}J_0^2$. Both $\mathcal{H}_s$ and $\mathcal{H}_u$ remain bounded at $t=0$, so the other two $F$ terms are $O(s^{-9/2})$ and $\Im G(s,0)=O(s^{-1/2})$. The optical normalization yields \eqref{eq:seed-limit}.}{当 $s>L+1$ 时，在上岸写成 $\mathcal{H}_0=J_0-i\pi$。于是 $J_0=2\log s-L_B(1)+O(s^{-1})$，且 $\Im F_0=\gamma'(0)\bar{\lambda} e^{J_0/2}J_0^2$。在 $t=0$ 时 $\mathcal{H}_s$ 和 $\mathcal{H}_u$ 均保持有界，故其余两个 $F$ 项为 $O(s^{-9/2})$，而 $\Im G(s,0)=O(s^{-1/2})$。由光学定理的归一化得到 \eqref{eq:seed-limit}。}
-\end{proof}
-
-\subsection{\bi{A positive measure for the trajectory}{轨迹函数的正测度表示}}
-
-\bi{At fixed physical energy write $V\preceq W$ for real angular functions if $\Pi_\ell V\le\Pi_\ell W$ for every $\ell$. This order is preserved under multiplication by functions with nonnegative Legendre coefficients, as in Section~\ref{sec:setting}. We shall represent angular functions by measures in a way that sends positive measures to positive elements of this order.}{固定物理能量。对实值角函数，若每个 $\ell$ 均有 $\Pi_\ell V\le\Pi_\ell W$，就记作 $V\preceq W$。由第~\ref{sec:setting} 节，乘以 Legendre 系数非负的函数保持这一偏序。下面给出角函数的测度表示，使正测度对应于该偏序下的非负元。}
-
-\bi{We use the Stieltjes formula}{先写出 Stieltjes 表示}
-\begin{equation}\label{eq:seed-stieltjes}
-f(z)=\int_T^\infty\frac{w_f(x)}{x-z}\,\dd x,\qquad
-w_f(x)=\frac{\sqrt{x-T}}{\pi x}.
+\bi{At $w=0$ the removable quotient is $\lambda H_0d_{\gamma}$. On the upper energy lip for $s>21$, $H_0=h_0-i\pi$ with $h_0=2\log s-\mathcal{L}(0)+O(s^{-1})$. Consequently}{在 $w=0$ 处，商的可去值为 $\lambda H_0d_{\gamma}$。当 $s>21$ 时，能量上岸满足 $H_0=h_0-i\pi$，其中 $h_0=2\log s-\mathcal{L}(0)+O(s^{-1})$。于是}
+\begin{equation}\label{eq:removed}
+ F_0=-d_{\gamma}\bar{\lambda} e^{H_0/2}H_0^2,\qquad
+ \Im F_0=d_{\gamma}\bar{\lambda} e^{h_0/2}(h_0^2-\pi^2).
 \end{equation}
-\bi{For $z<T$ this follows by setting $x=T+r^2$ and using partial fractions. Analytic continuation gives the formula off the cut. Apply it with $T$ replaced by $a$ to $\gamma(\xi)+g=2g\sqrt{a}/(\sqrt{a}+\sqrt{a-\xi})$ and expand the resolvent as a Laplace integral. For $\Re\xi<a$ we obtain}{当 $z<T$ 时，令 $x=T+r^2$ 并作部分分式分解即可验证，随后解析延拓到割线外。将其中的 $T$ 换成 $a$，对 $\gamma(\xi)+g=2g\sqrt{a}/(\sqrt{a}+\sqrt{a-\xi})$ 应用此式，并将分母的倒数写成 Laplace 积分。对 $\Re\xi<a$ 得到}
-\begin{align*}
-\gamma(\xi)&=-g+\widehat{\nu}(\xi),\qquad
-\widehat{\nu}(\xi)=\int_0^\infty e^{\xi r}\,\nu(\dd r),\\
-\nu(\dd r)&=\frac{2g\sqrt{a}}{\pi}
-\left(\int_a^\infty\frac{\sqrt{x-a}}{x}e^{-xr}\,\dd x\right)\dd r .
-\end{align*}
-\bi{This positive measure has mass $g$ and first moment $\gamma'(0)$. For a real signed measure $\theta$ on $[0,\infty)$ with finite mass and first absolute moment define, on $t\le0$,}{这个正测度的总质量为 $g$，一阶矩为 $\gamma'(0)$。对 $[0,\infty)$ 上总变差和一阶绝对矩均有限的实值带符号测度 $\theta$，在 $t\le0$ 上定义}
-\begin{equation*}
-\mathfrak{D}\theta(t)=
-\frac{\widehat{\theta}(\sqrt{t})-\widehat{\theta}(-\sqrt{t})}{\sqrt{t}}
-=2\int_0^\infty r\frac{\sin(r\sqrt{-t})}{r\sqrt{-t}}\,\theta(\dd r),
-\end{equation*}
-\bi{using continuity at zero. If $\theta\ge0$ then $0\preceq\mathfrak{D}\theta$. Indeed, for $k=\sqrt{s-4}/2$ let $p,p'$ be unit vectors with $p\cdot p'=z$. Then $\sqrt{-t}=k|p-p'|$ and}{在零点取连续延拓。若 $\theta\ge0$，则 $0\preceq\mathfrak{D}\theta$。事实上，取 $k=\sqrt{s-4}/2$ 和满足 $p\cdot p'=z$ 的单位向量 $p,p'$，则 $\sqrt{-t}=k|p-p'|$，且}
-\begin{equation*}
-\Pi_\ell\!\left(\frac{\sin(r\sqrt{-t})}{r\sqrt{-t}}\right)
-=\left|\frac{1}{2}\int_{-1}^{1}e^{ikrv}P_\ell(v)\,\dd v\right|^2 .
-\end{equation*}
-\bi{To see this, write the sine quotient as the normalized spherical average of $e^{ikr(p-p')\cdot n}$ over $n$. The projection is the average against $P_\ell(p\cdot p')$ over independent uniform $p,p'$. With polar axis $n$ the azimuthal average of this polynomial is $P_\ell(p\cdot n)P_\ell(p'\cdot n)$ by the spherical harmonic addition formula. This proves the identity and hence positivity by integration in $r$.}{为验证此式，将正弦商写成 $e^{ikr(p-p')\cdot n}$ 关于 $n$ 的归一化球面平均。投影等于乘以 $P_\ell(p\cdot p')$ 后对独立均匀分布的 $p,p'$ 取平均。以 $n$ 为极轴，由球谐加法公式，此多项式的方位角平均为 $P_\ell(p\cdot n)P_\ell(p'\cdot n)$。于是得到上式，再对 $r$ 积分即得正性。}
-
-\begin{lemma}\label{lem:seed-convolution}
-\bi{Under additive convolution on the half-line,}{对半轴上的加法卷积，有}
-\begin{equation*}
-\nu*\nu\le C_*g\,\nu,\qquad C_*=\frac{36\sqrt{2}\pi}{e^{-1}-e^{-2}}<800 .
-\end{equation*}
-\end{lemma}
-
-\begin{proof}
-\bi{Scale the variable by writing $\nu(\dd r)=ga\,w(ar)\,\dd r$. Substituting $u=(x-a)r$ gives}{作尺度变换 $\nu(\dd r)=ga\,w(ar)\,\dd r$。令 $u=(x-a)r$ 得到}
-\begin{equation*}
-w(v)=\frac{2e^{-v}}{\pi\sqrt{v}}\int_0^\infty\frac{u^{1/2}e^{-u}}{v+u}\,\dd u,\qquad
-V(v)=\frac{e^{-v}}{\sqrt{v}(1+v)} .
-\end{equation*}
-\bi{Restricting to $1\le u\le2$ for the lower bound and using $(1+v)/(v+u)\le1+1/u$ for the upper bound gives}{下界只取 $1\le u\le2$，上界利用 $(1+v)/(v+u)\le1+1/u$，得到}
-\begin{equation*}
-\frac{e^{-1}-e^{-2}}{\pi}V\le w\le\frac{3}{\sqrt{\pi}}V .
-\end{equation*}
-\bi{For $0<u\le v/2$, $V(v-u)\le 2\sqrt{2}e^u V(v)$. Splitting the convolution at $v/2$ and integrating $e^u V(u)$ over the half-line gives $V*V\le4\sqrt{2}\pi V$. The two comparisons and rescaling prove the claim.}{当 $0<u\le v/2$ 时有 $V(v-u)\le 2\sqrt{2}e^u V(v)$。将卷积在 $v/2$ 处分开，再将 $e^u V(u)$ 在整个半轴上积分，得到 $V*V\le4\sqrt{2}\pi V$。代入上述两个比较式并恢复原尺度即得结论。}
+\bi{The other two orientations have bounded $H_w$ at zero transfer and $G$ is bounded there. Substitution in \eqref{eq:optical} proves \eqref{eq:seed-limit}.}{在零转移处，其余两个取向的 $H_w$ 以及 $G$ 均有界。代入 \eqref{eq:optical} 即得 \eqref{eq:seed-limit}。}
 \end{proof}
 
-\subsection{\bi{The direct term at high energy}{高能区的直接项}}
+\subsection{\bi{Order of the angular modes}{角投影的偏序}}
+
+\bi{At fixed energy we write $P\preceq Q$ when all Legendre projections of $Q-P$ are nonnegative. For complex functions we apply this order to the real and imaginary parts separately. Products of nonnegative elements preserve the order by Section~\ref{sec:setting}. Put $w=\sqrt{-t}$ on the physical segment and define}{在固定能量上，若 $Q-P$ 的所有 Legendre 投影非负，记作 $P\preceq Q$。对复函数分别在实部和虚部上使用这一偏序。由第~\ref{sec:setting} 节，非负元素相乘仍非负。在物理线段上令 $w=\sqrt{-t}$，定义}
+\begin{equation*}
+ D_n(z)=\frac{V(iw)^n-V(-iw)^n}{iw},\qquad
+ t=m_s(z-1),\qquad D_0=0 .
+\end{equation*}
+
+\begin{lemma}\label{lem:levy}
+\bi{For integers $n\ge1$, $j\ge0$ one has}{对整数 $n\ge1$、$j\ge0$ 有}
+\begin{equation}\label{eq:mode-order}
+ 0\preceq D_{n+j}\preceq(1+j/n)D_n,\qquad
+ |D_n(z)|\le D_n(1)=n(b_{\gamma})^n/\sqrt{a} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{The Laplace representation of the $n$th power is}{第 $n$ 次幂的 Laplace 表示为}
+\begin{equation*}
+ V(\xi)^n=\int_0^\infty e^{\xi r}\,\dd\mu_n(r),\qquad
+ \dd\mu_n(r)=\frac{n}{2\sqrt\pi}\,r^{-3/2}
+ e^{-ar-n^2/(4r)}\,\dd r\qquad(\Re\xi<a).
+\end{equation*}
+\bi{For real $\xi<a$ substitute $v=n/(2\sqrt{r})$. The resulting integral is $2I(n\sqrt{a-\xi}/2)/\sqrt\pi$, where $I(b)=\int_0^\infty e^{-v^2-b^2/v^2}\,\dd v$. For $b>0$ differentiation followed by $v=b/u$ gives $I'(b)=-2I(b)$, and $I(0)=\sqrt\pi/2$ by dominated convergence and the Gaussian integral. Local domination extends the identity to the indicated half-plane. Taking the difference and using the first moment gives}{对实数 $\xi<a$，代入 $v=n/(2\sqrt{r})$，积分变成 $2I(n\sqrt{a-\xi}/2)/\sqrt\pi$，其中 $I(b)=\int_0^\infty e^{-v^2-b^2/v^2}\,\dd v$。当 $b>0$ 时，求导后作代换 $v=b/u$ 得到 $I'(b)=-2I(b)$。由支配收敛与高斯积分有 $I(0)=\sqrt\pi/2$。利用局部可积控制，恒等式延拓到所示的半平面。取差再用一阶矩得}
+\begin{equation*}
+ D_n(z)=2\int_0^\infty r\,\frac{\sin(rw)}{rw}\,\dd\mu_n(r).
+\end{equation*}
+
+\bi{Let $k=\sqrt{s-4}/2$ and let $p,p'$ be unit vectors with $p\cdot p'=z$. Then $w=k|p-p'|$. The sine quotient is the probability average of $e^{ikr(p-p')\cdot e}$ over unit vectors $e$. Taking independent uniform $p,p'$ makes their inner product uniform on the segment. With polar axis $e$, the azimuthal average of $P_\ell(p\cdot p')$ is $P_\ell(p\cdot e)P_\ell(p'\cdot e)$ by the addition theorem \cite[\S\,14.30]{DLMF}. It follows that}{取 $k=\sqrt{s-4}/2$，令 $p,p'$ 为满足 $p\cdot p'=z$ 的单位向量，则 $w=k|p-p'|$。上式正弦商等于 $e^{ikr(p-p')\cdot e}$ 关于单位向量 $e$ 的球面概率平均。独立均匀地取 $p,p'$，内积即在线段上均匀分布。以 $e$ 为极轴，由加法定理 \cite[第 14.30 节]{DLMF}，$P_\ell(p\cdot p')$ 的方位角平均为 $P_\ell(p\cdot e)P_\ell(p'\cdot e)$。因此}
+\begin{equation}\label{eq:sine-square}
+ \Pi_\ell\!\left(\frac{\sin(rw)}{rw}\right)=
+ \left|\frac{1}{2}\int_{-1}^1 e^{ikrv}P_\ell(v)\,\dd v\right|^2 .
+\end{equation}
+\bi{This holds also at zero frequency. The measure inequality $\mu_{n+j}\le(1+j/n)\mu_n$ now proves the projection comparison. The bound at $z=1$ follows by differentiating the Laplace transform at zero.}{零频时该式也成立。测度不等式 $\mu_{n+j}\le(1+j/n)\mu_n$ 立即给出投影比较。在零点对 Laplace 变换求导，得到 $z=1$ 处的界。}
+\end{proof}
+
+\subsection{\bi{The sector and the size of the direct waves}{直接项的扇形估计与大小}}
 
 \begin{lemma}\label{lem:seed-direct}
-\bi{For $s\ge Y$ the upper bank of $F_t(s,u)$ satisfies}{对 $s\ge Y$，$F_t(s,u)$ 的上岸值满足}
-\begin{equation*}
-0\preceq\Im F_t,\qquad
-\pm\Re F_t\preceq C\Im F_t,\qquad
-\int_{4-s}^{0}|F_t(s,u)|\,\dd t\le Cs .
-\end{equation*}
+\bi{Put $S_o=e^{16}+100$. For $s\ge S_o$ the direct term on the upper energy bank satisfies}{取 $S_o=e^{16}+100$。对 $s\ge S_o$，能量上岸的直接项满足}
+\begin{equation}\label{eq:direct}
+ 0\preceq\Im F_t,\qquad
+ \pm\Re F_t\preceq100\Im F_t,\qquad
+ \int_{4-s}^0|F_t(s,u)|\,\dd t\lesssim s .
+\end{equation}
 \end{lemma}
 
 \begin{proof}
-\bi{On this bank write $\mathcal{H}_t=J-i\pi$. Expand $J$ in $X=t+m_s=m_sz$. Its constant coefficient is at least $\log(s-L-1)\ge\log(11/7)$ because $\xi+m_s>\xi-1+m_s$. The other coefficients are}{在此岸上写成 $\mathcal{H}_t=J-i\pi$。将 $J$ 按 $X=t+m_s=m_sz$ 展开。由于 $\xi+m_s>\xi-1+m_s$，常数项至少为 $\log(s-L-1)\ge\log(11/7)$。其余系数为}
+\bi{Write $H_t=h-i\pi$, $H_*=8-i\pi$, $X=h-8$. For $s>21$ each root in $\mathcal{L}(s+i0)$ is negative imaginary. Thus $h=\Re\mathcal{L}(s+i0)+\mathcal{L}(u)-\mathcal{L}(t)$. In the range of the lemma, $\Re\mathcal{L}(s+i0)\ge\log(s-21)\ge8$. We claim}{记 $H_t=h-i\pi$、$H_*=8-i\pi$、$X=h-8$。当 $s>21$ 时，$\mathcal{L}(s+i0)$ 中的两个根均为负虚数，所以 $h=\Re\mathcal{L}(s+i0)+\mathcal{L}(u)-\mathcal{L}(t)$。在引理的范围内，$\Re\mathcal{L}(s+i0)\ge\log(s-21)\ge8$。下面证明}
 \begin{equation*}
-[X^n]J=\frac{1}{n}\int\omega(\xi)
-\left((\xi-1+m_s)^{-n}+(-1)^{n+1}(\xi+m_s)^{-n}\right)\dd\xi\ge0
-\quad(n\ge1).
+ 0\preceq X,\qquad 0\preceq\beta(t).
 \end{equation*}
-\bi{The series converges absolutely for $|X|\le m_s$. Since $z=P_1(z)$, this proves $J_*\preceq J$ with $J_*=\tfrac{1}{2}\log(11/7)>0$. This is an order on coefficients. Also $0\preceq\beta(t)$ by \eqref{eq:seed-stieltjes} and positivity of the resolvent coefficients.}{级数在 $|X|\le m_s$ 上绝对收敛。由 $z=P_1(z)$ 可知 $J_*\preceq J$，其中 $J_*=\tfrac{1}{2}\log(11/7)>0$。这是系数意义下的偏序。由 \eqref{eq:seed-stieltjes} 以及预解核系数的正性还有 $0\preceq\beta(t)$。}
+\bi{Expand $-\mathcal{L}'(-m_s+\zeta)$ as the product of the two binomial series with denominators $\sqrt{20+m_s-\zeta}$ and $\sqrt{21+m_s-\zeta}$. All Taylor coefficients are nonnegative. Integration from $-m_sz$ to $m_sz$ gives $\mathcal{L}(u)-\mathcal{L}(t)$ as a sum of odd powers of $z$ with nonnegative coefficients, absolutely convergent for $|z|\le1$. For $\beta(t)$ use that $\sqrt{19+m_s}-\sqrt{19+m_s-m_sz}$ has a series of positive powers with nonnegative coefficients and maximum modulus less than $\sqrt{19+m_s}$. The negative sixteenth power of the denominator then has the desired expansion. The order comparison for $X$ allows negative values. Indeed at $t=4-s$ we have $h\to\mathcal{L}(0)<8$.}{将 $-\mathcal{L}'(-m_s+\zeta)$ 写成分母分别为 $\sqrt{20+m_s-\zeta}$ 和 $\sqrt{21+m_s-\zeta}$ 的两个二项级数的乘积，所有 Taylor 系数均非负。从 $-m_sz$ 到 $m_sz$ 积分，就把 $\mathcal{L}(u)-\mathcal{L}(t)$ 表成 $z$ 的非负系数奇次幂级数，在 $|z|\le1$ 上绝对收敛。对 $\beta(t)$，注意 $\sqrt{19+m_s}-\sqrt{19+m_s-m_sz}$ 的正次幂级数系数非负，最大模小于 $\sqrt{19+m_s}$，因而分母的负十六次幂也具有所需的展开。$X$ 在系数偏序下非负，仍可在某些角度取负值。事实上在 $t=4-s$ 处有 $h\to\mathcal{L}(0)<8$。}
 
-\bi{Fix $\lambda\in[1,2]$ and put $d_\lambda=\lambda g$, $\nu_\lambda=\lambda\nu$, $c_\lambda=C_*d_\lambda$. By Lemma~\ref{lem:seed-convolution}, $\nu_\lambda^{*n}\le c_\lambda^{n-1}\nu_\lambda$ for $n\ge1$. Use $\nu_\lambda^{*0}=\delta_0$, the unit point mass at zero. In each Taylor series at $b=0$ of}{固定 $\lambda\in[1,2]$，记 $d_\lambda=\lambda g$，$\nu_\lambda=\lambda\nu$，$c_\lambda=C_*d_\lambda$。由引理~\ref{lem:seed-convolution}，当 $n\ge1$ 时有 $\nu_\lambda^{*n}\le c_\lambda^{n-1}\nu_\lambda$。约定 $\nu_\lambda^{*0}=\delta_0$ 为零点的单位点质量。在以下两个函数关于 $b=0$ 的 Taylor 级数中，}
+\bi{Fix $\lambda\in[1,2]$. Write $\delta=\lambda g$, $\omega=\delta H_*/2$, $E=e^{-b_{\gamma}\omega}$. For $A=1,H_*$ put}{固定 $\lambda\in[1,2]$。记 $\delta=\lambda g$、$\omega=\delta H_*/2$、$E=e^{-b_{\gamma}\omega}$。对 $A=1,H_*$ 令}
 \begin{equation*}
-\tan\!\left(\frac{\pi}{2}(b-d_\lambda)\right),\qquad
-\sec^2\!\left(\frac{\pi}{2}(b-d_\lambda)\right),
+ R_{A,n}=EA\sum_{j=0}^\infty\frac{\omega^j}{j!}D_{n+j}.
 \end{equation*}
-\bi{replace $b^n$ by $\nu_\lambda^{*n}$, obtaining real signed measures $\Theta_\lambda,\Xi_\lambda$, respectively. The circle $|b|=9/10$ is uniformly inside both disks of analyticity, while $c_\lambda<4/5$. Cauchy's coefficient estimate and the convolution bound give}{将 $b^n$ 换成 $\nu_\lambda^{*n}$，分别得到实值带符号测度 $\Theta_\lambda,\Xi_\lambda$。圆周 $|b|=9/10$ 一致地位于两个解析圆盘内部，且 $c_\lambda<4/5$。由 Cauchy 系数估计和卷积界得到}
+\bi{For $\xi=0,\pm1/100$ let $T_\xi(z)=\Re z+\xi\Im z$. We show $0\preceq T_\xi(R_{A,n})$. For $A'\in\{1,H_*,H_*^2\}$ and $l=0,1$, define}{对 $\xi=0,\pm1/100$ 置 $T_\xi(z)=\Re z+\xi\Im z$。要证 $0\preceq T_\xi(R_{A,n})$。对 $A'\in\{1,H_*,H_*^2\}$ 和 $l=0,1$，定义}
 \begin{equation*}
-|\Theta_\lambda|+|\Xi_\lambda|\le C(\delta_0+\nu_\lambda).
+ v_j=T_\xi\!\left(\frac{EA'\omega^j}{(j+l)!}\right).
 \end{equation*}
-\bi{In particular on the imaginary axis their transforms are the two functions above evaluated at $b=\widehat{\nu}_\lambda$, where $b-d_\lambda=\lambda\gamma$. To absorb the second measure on the right, set}{特别地，在虚轴上，这两个测度的变换分别等于上述函数在 $b=\widehat{\nu}_\lambda$ 处的值，此时 $b-d_\lambda=\lambda\gamma$。为控制右端的第二项，置}
+\bi{Since $|H_*|\le12$, $|\omega|\le1/50000$ and $|E-1|\le1/10000$, we have $v_0\ge1/2$ and $|v_j|\le600(1/50000)^j$. For the lower bound note that $T_\xi(H_*^2)\ge64-\pi^2-16\pi/100$ and the perturbation caused by $E-1$ is less than $1/20$ in all three cases. Thus for every $n\ge1$, by \eqref{eq:mode-order},}{由于 $|H_*|\le12$、$|\omega|\le1/50000$、$|E-1|\le1/10000$，可得 $v_0\ge1/2$ 且 $|v_j|\le600(1/50000)^j$。对下界，注意 $T_\xi(H_*^2)\ge64-\pi^2-16\pi/100$，三种情形中 $E-1$ 所致的扰动都小于 $1/20$。故对每个 $n\ge1$，由 \eqref{eq:mode-order} 有}
 \begin{equation*}
-E_\lambda=\sum_{n=0}^\infty\frac{(J_*/2)^n}{n!}\nu_\lambda^{*n},\qquad
-\nu_\lambda*E_\lambda
-\le\left(\frac{2}{J_*}+c_\lambda\right)(E_\lambda-\delta_0).
+ \sum_{j\ge0} v_jD_{n+j}\succeq
+ \left(v_0-\sum_{j\ge1}(1+j)|v_j|\right)D_n\succeq0 .
 \end{equation*}
-\bi{Indeed the atom contributes $\nu_\lambda\le(2/J_*)(E_\lambda-\delta_0)$ and all positive orders use $\nu_\lambda^{*(n+1)}\le c_\lambda\nu_\lambda^{*n}$. Hence $|\Theta_\lambda*E_\lambda|+|\Xi_\lambda*E_\lambda|\le C E_\lambda$.}{事实上，原子项贡献 $\nu_\lambda\le(2/J_*)(E_\lambda-\delta_0)$，其余各项利用 $\nu_\lambda^{*(n+1)}\le c_\lambda\nu_\lambda^{*n}$。因此 $|\Theta_\lambda*E_\lambda|+|\Xi_\lambda*E_\lambda|\le C E_\lambda$。}
+\bi{This handles $n\ge1$ with $A'=A$, $l=0$. For $n=0$ the first mode vanishes. Factor out $\delta/2$, take $A'=AH_*$, $l=1$ and start with $D_1$. This also explains the need for the square of $H_*$.}{取 $A'=A$、$l=0$ 即处理了 $n\ge1$。若 $n=0$，第一项为零。提出 $\delta/2$，取 $A'=AH_*$、$l=1$，再从 $D_1$ 开始。这也解释了为什么需要考察 $H_*$ 的平方。}
 
-\bi{For $\theta=\delta_0,\Theta_\lambda,\Xi_\lambda$ introduce the angular function}{对 $\theta=\delta_0,\Theta_\lambda,\Xi_\lambda$，引入角函数}
-\begin{equation*}
-\mathcal{D}_\lambda(\theta)=
-e^{(1-d_\lambda)J/2}\sum_{n=0}^\infty
-\frac{((J-J_*)/2)^n}{n!}\,
-\mathfrak{D}\!\left(\theta*E_\lambda*\nu_\lambda^{*n}\right)(t).
-\end{equation*}
-\bi{For fixed $s$ the series converges absolutely and uniformly in the physical angle. Indeed $|\mathfrak{D}\theta|\le2\int r\,|\theta|(\dd r)$, and the measures have finite exponential moments of every order below $a$, with the convolution powers bounded geometrically in each such norm. In particular their divided differences are analytic near the physical interval. Each scalar factor in the sum is nonnegative in coefficient order. The measure comparison gives}{固定 $s$ 后，此级数关于物理角绝对一致收敛。事实上 $|\mathfrak{D}\theta|\le2\int r\,|\theta|(\dd r)$，各测度在阶数小于 $a$ 时均有有限指数矩，而卷积幂在相应范数下至多按几何级数增长。特别地，它们的差商在物理区间附近解析。和式的每个标量因子在系数偏序下均为非负。由测度比较可得}
-\begin{equation*}
-0\preceq\mathcal{D}_\lambda(\delta_0),\qquad
-\pm\mathcal{D}_\lambda(\Theta_\lambda),\
-\pm\mathcal{D}_\lambda(\Xi_\lambda)
-\preceq C\mathcal{D}_\lambda(\delta_0).
-\end{equation*}
+\bi{Expanding first at $H_*$ and then in $X$ gives the integrand of \eqref{eq:optical-piece}, including the outside factors, as}{先在 $H_*$ 处展开，再按 $X$ 展开，\eqref{eq:optical-piece} 中连同外因子的被积函数就等于}
+\begin{equation}\label{eq:direct-series}
+ i\beta(t)e^{4+(1-\delta b_{\gamma})X/2}
+ \sum_{n=0}^\infty\frac{(\delta X/2)^n}{n!}
+ \big(R_{H_*,n}+X R_{1,n}\big).
+\end{equation}
+\bi{Indeed $e^{H_t/2}=-i e^{h/2}$, and the common term from subtracting $b_{\gamma}$ in the trajectory is $E e^{-\delta b_{\gamma}X/2}$. At fixed $s$ the two sums converge absolutely and uniformly up to both angular endpoints and in $\lambda$, by \eqref{eq:mode-order} and boundedness of $X$. Since $1-\delta b_{\gamma}>0$, all real multipliers after removal of $i$ preserve coefficient order. The three comparisons for $T_\xi$ and multiplication by $i$ give the two sector bounds in \eqref{eq:direct} under the integral. Averaging preserves them.}{事实上 $e^{H_t/2}=-i e^{h/2}$，轨迹中减去 $b_{\gamma}$ 所产生的共同因子为 $E e^{-\delta b_{\gamma}X/2}$。固定 $s$ 后，由 \eqref{eq:mode-order} 及 $X$ 的有界性，内外两个级数关于整个闭角区间及 $\lambda$ 都绝对一致收敛。因 $1-\delta b_{\gamma}>0$，去掉 $i$ 后，所有实乘子均保持系数偏序。对 $T_\xi$ 的三项比较再乘以 $i$，就得到被积函数的两个扇形界 \eqref{eq:direct}。取平均保持这些界。}
 
-\bi{The upper bank value is}{上岸值为}
+\bi{For the size estimate, put $y=-t$, $D=\log s$. Comparing the real roots gives $\log(20-v)\le\mathcal{L}(v)\le\log(21-v)$ for $v\le0$, and $\log(s-21)\le\Re\mathcal{L}(s+i0)\le\log(s-20)$. Thus}{为估计大小，令 $y=-t$、$D=\log s$。比较实平方根，得 $\log(20-v)\le\mathcal{L}(v)\le\log(21-v)$ 对 $v\le0$ 成立，且 $\log(s-21)\le\Re\mathcal{L}(s+i0)\le\log(s-20)$。于是}
 \begin{equation*}
-\Gamma_\delta(J-i\pi,b)=
-\left(\tan\!\left(\frac{\pi}{2}(\delta+b)\right)+i\right)e^{(1+\delta+b)J/2}.
+ 2\le \log\frac{20(s-21)}{s+17}\le h\le2D,\qquad
+ h\ge D\quad(0\le y\le1).
 \end{equation*}
-\bi{At $t<0$ the two arguments $b=\lambda\gamma(\pm\sqrt{t})$ are conjugate. For real $\delta$ the divided differences of the tangent times the exponential and of the exponential alone are separately real. Expanding $e^{J\widehat{\nu}_\lambda/2}$ around $J_*$ by convolution gives, with $\Phi_\delta=\Phi_\delta(\mathcal{H}_t,t,\lambda)$,}{当 $t<0$ 时，两个自变量 $b=\lambda\gamma(\pm\sqrt{t})$ 互为共轭。对实数 $\delta$，正切与指数之积的差商和指数本身的差商分别为实数。将 $e^{J\widehat{\nu}_\lambda/2}$ 在 $J_*$ 处作卷积展开，记 $\Phi_\delta=\Phi_\delta(\mathcal{H}_t,t,\lambda)$，便有}
-\begin{align*}
-\Im\Phi_0&=\mathcal{D}_\lambda(\delta_0),&
-\Re\Phi_0&=\mathcal{D}_\lambda(\Theta_\lambda),\\
-2\left.\partial_\delta\Im\Phi_\delta\right|_0&=J\Im\Phi_0,&
-2\left.\partial_\delta\Re\Phi_\delta\right|_0&=J\Re\Phi_0+\pi\mathcal{D}_\lambda(\Xi_\lambda).
-\end{align*}
-\bi{These identities extend to $t=0$. Since $J_*\Im\Phi_0\preceq J\Im\Phi_0$, the second term in the real derivative is controlled by the imaginary derivative in coefficient order. Multiplication by $\beta$ and averaging in $\lambda$ prove the first two assertions.}{这些恒等式连续延拓到 $t=0$。由于 $J_*\Im\Phi_0\preceq J\Im\Phi_0$，实部导数中的第二项可在系数偏序下由虚部导数控制。乘以 $\beta$ 再对 $\lambda$ 取平均即得前两个结论。}
-
-\bi{For the size estimate compactness suffices on $[Y,22]$. For $s\ge22$ we have the pointwise bounds}{对大小的估计，在 $[Y,22]$ 上用紧性即可。对 $s\ge22$ 有逐点估计}
+\bi{In the last inequality one uses $20-u\ge s/2$ and $21-t\le22$. Put $w=\sqrt{y}$ and $z_\pm=H_t\gamma(\pm iw)/2$. Since}{最后一个不等式用到 $20-u\ge s/2$ 和 $21-t\le22$。记 $w=\sqrt{y}$、$z_\pm=H_t\gamma(\pm iw)/2$。由于}
 \begin{equation*}
-J\ge\log\frac{18(s-19)}{s+14}>0,\qquad
-e^{J/2}\lesssim\frac{s}{\sqrt{1+|t|}} .
+ \Re\sqrt{a-iw}=\sqrt{\frac{\sqrt{a^2+w^2}+a}{2}},
 \end{equation*}
-\bi{Both follow by bounding $(s-\xi)(\xi-u)/(\xi-1-t)$ for $18\le\xi\le19$. Put $w=\sqrt{-t}$ and $D_s=\log s$. Directly,}{两式均由估计 $18\le\xi\le19$ 上的 $(s-\xi)(\xi-u)/(\xi-1-t)$ 得到。令 $w=\sqrt{-t}$，$D_s=\log s$。直接计算有}
+\bi{we have $\Re\gamma(iw)\le0$ with a strictly negative upper bound away from $w=0$. Using $\gamma'(0)=d_{\gamma}>0$ near zero, we obtain $\Re z_\pm\le\pi g$ and $|z_\pm|\gtrsim \min(w,1)|H_t|$. The exact transform of the averaging measure satisfies}{可知 $\Re\gamma(iw)\le0$，离开 $w=0$ 的任一邻域后有严格负的上界。再在零点附近使用 $\gamma'(0)=d_{\gamma}>0$，得 $\Re z_\pm\le\pi g$ 和 $|z_\pm|\gtrsim \min(w,1)|H_t|$。平均测度的精确变换满足}
 \begin{equation*}
-\Re\gamma(iw)=g\frac{a-|a-iw|}{|\sqrt{a}+\sqrt{a-iw}|^2}\le0 .
+ J(z)=\int e^{\lambda z}\,\dd\nu(\lambda)
+ =e^z\left(\frac{e^{z/2}-1}{z/2}\right)^2,\qquad J(0)=1 .
 \end{equation*}
-\bi{For $w\le1$ we have $|\gamma(iw)|\asymp w$ and $|\mathcal{H}_t|\asymp D_s$. If $wD_s\le1$, the segment estimate for the divided difference gives $|F_t|\lesssim sD_s^2$, since the real parts of both arguments are nonpositive. If $wD_s\ge1$, factor out $e^{\mathcal{H}_t/2}$ from each summand and integrate twice by parts against $e^{\lambda\gamma(\pm iw)\mathcal{H}_t/2}$. This exponential is bounded in modulus by $e^{\pi g}$, the remaining amplitude including $\rho$ has $C^2_\lambda$ norm $O(D_s)$, and the endpoint terms vanish. Each integration gains $O((wD_s)^{-1})$. Including the denominator $w$ gives}{在 $w\le1$ 时有 $|\gamma(iw)|\asymp w$ 且 $|\mathcal{H}_t|\asymp D_s$。若 $wD_s\le1$，由于两个自变量的实部均非正，沿线段估计差商得 $|F_t|\lesssim sD_s^2$。若 $wD_s\ge1$，从两项中分别提出 $e^{\mathcal{H}_t/2}$，对 $e^{\lambda\gamma(\pm iw)\mathcal{H}_t/2}$ 作两次分部积分。此指数函数的模至多为 $e^{\pi g}$，含 $\rho$ 的剩余因子的 $C^2_\lambda$ 范数为 $O(D_s)$，端点项消失。每次分部积分得到因子 $O((wD_s)^{-1})$。计入分母 $w$ 即得}
+\bi{Independence gives the square. For $\Re z\le\pi g$ we have $|J(z)|\le e^{2\pi g}$ and $|z^2J(z)|\le16e^{2\pi g}$. A segment estimate on $J(z_+)-J(z_-)$ gives $|F_t|\lesssim sD^2$ even at $w=0$. For $w>0$, bounding the two terms separately by the inverse-square estimate yields}{独立性给出平方。若 $\Re z\le\pi g$，则 $|J(z)|\le e^{2\pi g}$ 且 $|z^2J(z)|\le16e^{2\pi g}$。沿线段估计 $J(z_+)-J(z_-)$ 可得 $|F_t|\lesssim sD^2$，这也适用于 $w=0$。若 $w>0$，用平方倒数界分别估计两项，得到}
 \begin{equation*}
-|F_t|\lesssim\frac{sD_s^2}{(1+wD_s)^3}\quad(0\le w\le1),\qquad
-\int_{-1}^{0}|F_t|\,\dd t\lesssim s\int_0^\infty\frac{v}{(1+v)^3}\,\dd v .
+ |F_t|\lesssim\frac{s\beta(-y)}{w\min(w^2,1)|H_t|}
+ \lesssim
+ \begin{cases}
+ s/(Dy^{3/2}),&0<y\le1,\\
+ s/y^2,&1\le y\le s-4 .
+ \end{cases}
 \end{equation*}
-\bi{For $w\ge1$, $\Re\gamma(iw)\le-\eta$ for some $0<\eta<1$, by continuity and the limit $-g$. As $|\beta(t)|\lesssim(1+|t|)^{-4}$,}{在 $w\ge1$ 时，由连续性及极限 $-g$，存在 $0<\eta<1$ 使 $\Re\gamma(iw)\le-\eta$。由 $|\beta(t)|\lesssim(1+|t|)^{-4}$ 得}
-\begin{equation*}
-|F_t|\lesssim s^{1-\eta}D_s(1+|t|)^{-5+\eta/2} .
-\end{equation*}
-\bi{Its integral is $O(s)$, completing the proof.}{此上界的积分为 $O(s)$。}
+\bi{Here $\beta(-y)\lesssim(1+y)^{-8}$. Use the three bounds in order, splitting the integral at $D^{-2}$ and $1$. The resulting costs are at most a constant times $s$, $2s$ and $s$. This proves \eqref{eq:direct}.}{这里 $\beta(-y)\lesssim(1+y)^{-8}$。在 $D^{-2}$ 和 $1$ 处分割积分，依次使用三个界，三段的贡献分别至多为同一常数乘以 $s$、$2s$ 和 $s$。这就证明了 \eqref{eq:direct}。}
 \end{proof}
 
-\subsection{\bi{A positive background and the crossed term}{正背景与交叉项}}
+\subsection{\bi{Comparison at a common transfer vertex}{在同一转移顶点上的比较}}
 
 \begin{lemma}\label{lem:seed}
-\bi{The constant $K_B$ in \eqref{eq:seed-definition} can be fixed so that $B$ is real and bounded below by $b_*>0$ for $4\le s\le T$ and $4-s\le t\le0$. In addition to Lemma~\ref{lem:seed-bank}, its partial waves $b_\ell=a_\ell[B]$ then have the following properties. The odd waves vanish. For every fixed $S>T$ there is a constant $c_S>0$ such that}{可选定 \eqref{eq:seed-definition} 中的常数 $K_B$，使 $B$ 在 $4\le s\le T$，$4-s\le t\le0$ 上取实值，且有正下界 $b_*>0$。除引理~\ref{lem:seed-bank} 的结论外，偏波 $b_\ell=a_\ell[B]$ 还具有下列性质。奇数阶偏波为零。对每个固定的 $S>T$，存在常数 $c_S>0$，使得}
-\begin{equation}\label{eq:seed-floor}
-\Im b_\ell(s)\ge
-c_S\sqrt{s-T}\,(\ell+1)^{-2}e^{-\ell\alpha_s(T)}
-\quad(T<s\le S,\ \ell\in 2\mathbb{Z}_{\ge0}).
-\end{equation}
-\bi{Uniformly for $s\ge Y$ and every spin,}{对所有 $s\ge Y$ 和角动量阶数，一致地有}
-\begin{equation}\label{eq:seed-sector}
-|b_\ell(s)|\le C,\qquad |\Re b_\ell(s)|\le C\Im b_\ell(s).
-\end{equation}
-\bi{For $y\ge4$ the continued absorptive part satisfies}{对 $y\ge4$，延拓后的吸收部满足}
+\bi{The constant $K_B$ in \eqref{eq:seed-definition} can be fixed so that $B$ is real on the physical segment for $4\le s\le T$, with $B(4,0)>0$. The odd waves vanish. For every even $\ell$ the waves $b_\ell=a_\ell[B]$ satisfy $\Im b_\ell(s)>0$ for $s>T$, and with constants $c_0,K>0$ independent of energy and spin,}{可以选定 \eqref{eq:seed-definition} 中的常数 $K_B$，使 $4\le s\le T$ 时 $B$ 在物理线段上取实值，且 $B(4,0)>0$。奇偏波恒为零。对每个偶数 $\ell$，当 $s>T$ 时，偏波 $b_\ell=a_\ell[B]$ 满足 $\Im b_\ell(s)>0$，并且存在与能量和自旋无关的常数 $c_0,K>0$，使得}
+\begin{align}
+ \Im b_\ell(s)&\ge c_0 s^{-2}e^{-\ell\alpha_s(171/10)}
+ \qquad(s\ge H),\label{eq:seed-floor}\\
+ |b_\ell(s)|^2&\le K\Im b_\ell(s)\qquad(s\ge H).\label{eq:seed-sector}
+\end{align}
+\bi{For $y\ge4$ the continued absorption obeys}{对 $y\ge4$，延拓后的吸收部满足}
 \begin{equation}\label{eq:seed-transfer}
-\Abs_y B(x+i0,y)\ge\Im B(y+i0,0)\ge0\qquad(0\le x\le T).
+ \Abs_y B(x+i0,y)\ge\Im B(y+i0,0)\ge0\qquad(0\le x\le T).
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-\bi{For even $\ell$ write $g_\ell=a_\ell[G]$ and $p_\ell^f(s)=\Pi_\ell[f(t)]$. On the upper bank for $s>T$, $f(s+i0)=(a+i\sqrt{s-T})/s$. Reflection interchanges $t,u$, so \eqref{eq:seed-stieltjes} gives}{对偶数 $\ell$，记 $g_\ell=a_\ell[G]$，$p_\ell^f(s)=\Pi_\ell[f(t)]$。当 $s>T$ 时，上岸值为 $f(s+i0)=(a+i\sqrt{s-T})/s$。角反射交换 $t,u$，故由 \eqref{eq:seed-stieltjes} 得}
+\bi{Substitution of $x=T+r^2$ followed by partial fractions, first at real $z<T$ and then by analytic continuation, gives}{先对实数 $z<T$ 作代换 $x=T+r^2$ 并分解部分分式，再作解析延拓，得到}
+\begin{equation}\label{eq:seed-stieltjes}
+ f(z)=\int_T^\infty\frac{w_f(x)}{x-z}\,\dd x,\qquad
+ w_f(x)=\frac{\sqrt{x-T}}{\pi x}.
+\end{equation}
+\bi{For even $\ell$ write $g_\ell=a_\ell[G]$ and $p_\ell^f(s)=\Pi_\ell[f(t)]$. On the upper bank for $s>T$, $f(s+i0)=(\sqrt{T}+i\sqrt{s-T})/s$. Reflection interchanges $t,u$, so \eqref{eq:seed-stieltjes} gives}{对偶数 $\ell$，记 $g_\ell=a_\ell[G]$，$p_\ell^f(s)=\Pi_\ell[f(t)]$。当 $s>T$ 时，上岸值为 $f(s+i0)=(\sqrt{T}+i\sqrt{s-T})/s$。角反射交换 $t,u$，故由 \eqref{eq:seed-stieltjes} 得}
 \begin{equation}\label{eq:seed-g}
 \Im g_\ell(s)=v(s)\frac{\sqrt{s-T}}{s}p_\ell^f(s),\qquad
 p_\ell^f(s)=\frac{1}{m_s}\int_T^\infty
@@ -242,50 +211,35 @@ w_f(x)Q_\ell(\cosh\alpha_s(x))\,\dd x>0 .
 \begin{equation*}
 0\le\Pi_\ell[f(t)f(u)]\le2 f(4-s-T)p_\ell^f(s),\qquad
 0\le\frac{\Re g_\ell}{\Im g_\ell}
-\le\frac{a+s f(4-s-T)}{\sqrt{s-T}} .
+\le\frac{\sqrt{T}+s f(4-s-T)}{\sqrt{s-T}} .
 \end{equation*}
-\bi{The ratio is bounded on $[Y,\infty)$ and $G$ is uniformly bounded throughout the physical region.}{该比值在 $[Y,\infty)$ 上有界，且 $G$ 在整个物理区一致有界。}
+\bi{The ratio is bounded on $[H,\infty)$ and $G$ is uniformly bounded throughout the physical region.}{该比值在 $[H,\infty)$ 上有界，且 $G$ 在整个物理区一致有界。}
 
-\bi{Two lower bounds follow from \eqref{eq:seed-g}. On $T\le s\le S$ restrict the integral to $T<x<T+1/(\ell+1)$. There $w_f(x)\gtrsim\sqrt{x-T}$, and $\alpha_s(x)-\alpha_s(T)=O((\ell+1)^{-1})$ uniformly since $\partial_x\alpha_s(x)=1/\sqrt{x(x+s-4)}$. The Heine lower bound gives}{由 \eqref{eq:seed-g} 导出两个下界。在 $T\le s\le S$ 上只取积分区间 $T<x<T+1/(\ell+1)$。在此区间上 $w_f(x)\gtrsim\sqrt{x-T}$，又因 $\partial_x\alpha_s(x)=1/\sqrt{x(x+s-4)}$，一致地有 $\alpha_s(x)-\alpha_s(T)=O((\ell+1)^{-1})$。由 Heine 积分下界得到}
-\begin{equation}\label{eq:seed-compact}
-p_\ell^f(s)\ge c'_S(\ell+1)^{-2}e^{-\ell\alpha_s(T)} .
+\bi{Put $\alpha=\alpha_s(171/10)$. In \eqref{eq:seed-g} keep $17.01\le x\le17.02$. On this interval $w_f$ has a positive minimum even for $T=17$. If $\cosh r\le1.001$, the denominator in \eqref{eq:heine} with $\eta=\alpha_s(x)$ satisfies}{记 $\alpha=\alpha_s(171/10)$。在 \eqref{eq:seed-g} 中保留 $17.01\le x\le17.02$。即使取 $T=17$，$w_f$ 在这个区间仍有正的最小值。若 $\cosh r\le1.001$，则 \eqref{eq:heine} 在 $\eta=\alpha_s(x)$ 时的分母满足}
+\begin{equation*}
+ \cosh\eta+\sinh\eta\cosh r\le e^\alpha .
+\end{equation*}
+\bi{This follows from $\sinh^2\alpha_s(x)=2x/m_s+x^2/m_s^2$ and $(1.001)^2\,17.02<17.1$. For $s\ge H$ both $v(s)$ and $e^{-\alpha}$ have positive lower bounds and $\sqrt{s-T}\ge1/2$. Consequently}{这由 $\sinh^2\alpha_s(x)=2x/m_s+x^2/m_s^2$ 和 $(1.001)^2\,17.02<17.1$ 得到。当 $s\ge H$ 时，$v(s)$ 与 $e^{-\alpha}$ 均有正下界，且 $\sqrt{s-T}\ge1/2$。从而}
+\begin{equation}\label{eq:background-reserve}
+ \Im g_\ell(s)\gtrsim s^{-2} e^{-\ell\alpha}
+ \qquad(s\ge H,\ \ell\ \text{\bi{even}{为偶数}}).
 \end{equation}
-\bi{Next fix $T<T_0<T_1<T_2<L$. On $s\ge Y$, integration over a fixed closed subinterval of positive length in $(T,T_0)$ gives}{再固定 $T<T_0<T_1<T_2<L$。当 $s\ge Y$ 时，在 $(T,T_0)$ 内一个固定的正长度闭子区间上积分得}
-\begin{equation}\label{eq:seed-infinite}
-\Im g_\ell(s)\gtrsim s^{-3/2}(\ell+1)^{-1/2}e^{-\ell\alpha_s(T_0)} .
-\end{equation}
 
-\bi{Consider the crossed term $F_s(t,u)$. Its angular singularities come only from $L_B(t)$ and $L_B(u)$, so it is holomorphic through the ellipse with right transfer vertex $T_1$. There $|t|+|u|\lesssim s$ and $\Re\mathcal{H}_s\le\log s+C$ for $s\ge Y$, because $\Re L_B(s+1)=\log s+O(1)$. The factor $\beta(s)/\sqrt{s}$ has modulus $O(s^{-9/2})$. The exponential contributes at most $C s^{1/2+g}$ and the derivative at most another $C\log s$. By the Chebyshev estimate and $(1-e^{-\alpha_s(T_1)})^{-1}\lesssim\sqrt{s}$,}{考察交叉项 $F_s(t,u)$。其角变量奇点只来自 $L_B(t)$ 和 $L_B(u)$，故在右顶点对应的转移变量为 $T_1$ 的闭椭圆的邻域内全纯。在该椭圆上 $|t|+|u|\lesssim s$。对 $s\ge Y$，由 $\Re L_B(s+1)=\log s+O(1)$ 可知 $\Re\mathcal{H}_s\le\log s+C$。因子 $\beta(s)/\sqrt{s}$ 的模为 $O(s^{-9/2})$，指数因子至多贡献 $C s^{1/2+g}$，求导至多再引入因子 $C\log s$。由 Chebyshev 估计及 $(1-e^{-\alpha_s(T_1)})^{-1}\lesssim\sqrt{s}$ 得}
-\begin{equation*}
-|a_\ell[F_s](s)|\lesssim
-s^{-7/2+g}\log s\,e^{-\ell\alpha_s(T_1)} .
-\end{equation*}
-\bi{Since $\alpha_s(T_1)-\alpha_s(T_0)\gtrsim s^{-1/2}$, the factor $\sqrt{\ell+1}$ in the ratio to \eqref{eq:seed-infinite} costs at most $C s^{1/4}$ after multiplication by the extra exponential. Consequently}{由于 $\alpha_s(T_1)-\alpha_s(T_0)\gtrsim s^{-1/2}$，与 \eqref{eq:seed-infinite} 相除所得的因子 $\sqrt{\ell+1}$ 乘上多出的指数衰减后至多为 $C s^{1/4}$。因此}
-\begin{equation*}
-\frac{|a_\ell[F_s](s)|}{\Im g_\ell(s)}
-\lesssim s^{-7/4+g}\log s\lesssim1\qquad(s\ge Y).
-\end{equation*}
-\bi{For $T<s\le Y$ form the difference of the two $s$ banks divided by $2i$ before projecting. On the same ellipse $\Abs_s F_s(t,u)$ is $O(\sqrt{s-T})$, because the two banks agree at $T$ and have uniform $1/2$-Hölder bounds there. The Chebyshev estimate, \eqref{eq:seed-compact} and the positive minimum of $\alpha_s(T_1)-\alpha_s(T)$ on $[T,Y]$ now give}{当 $T<s\le Y$ 时，先取 $s$ 两岸之差除以 $2i$，再作投影。在同一椭圆上，$\Abs_s F_s(t,u)$ 为 $O(\sqrt{s-T})$，因为两岸在 $T$ 处相合，并在那里具有一致的 $1/2$ 阶 Hölder 界。利用 Chebyshev 估计、\eqref{eq:seed-compact} 以及 $\alpha_s(T_1)-\alpha_s(T)$ 在 $[T,Y]$ 上的正下界可得}
-\begin{equation*}
-|\Im a_\ell[F_s](s)|\lesssim
-\sqrt{s-T}\,e^{-\ell\alpha_s(T_1)}
-\lesssim \Im g_\ell(s).
-\end{equation*}
+\bi{The optical term is real for $4\le s<19$ on the physical segment. For $H\le s\le S_o$, its upper trace is holomorphic in the angle through the ellipse with transfer vertex $17.1$. Indeed both transfer variables have real part at most $17.1<19$, and the lip of the energy is fixed. Compactness and \eqref{eq:cheb} give $|a_\ell[\mathcal{O}]|\lesssim e^{-\ell\alpha}$ on this interval. Its ratio to \eqref{eq:background-reserve} is bounded by a constant depending only on the fixed $S_o$.}{在 $4\le s<19$ 的物理线段上光学项取实值。对 $H\le s\le S_o$，其上岸值关于角变量在转移顶点为 $17.1$ 的闭椭圆的邻域内全纯，因为两个转移变量的实部都至多为 $17.1<19$，而能量的岸标已固定。由紧性和 \eqref{eq:cheb}，在这个区间内有 $|a_\ell[\mathcal{O}]|\lesssim e^{-\ell\alpha}$。它与 \eqref{eq:background-reserve} 之比由只依赖于固定常数 $S_o$ 的常数控制。}
 
-\bi{For the direct term put $R_s(t)=\Abs_s F_t(s,4-s-t)$. It vanishes on the physical interval when $T<s\le L$ because only $L_B(s)$ can have an $s$ jump there. For $L\le s\le Y$ continue $R_s$ as the difference of its two analytic expressions in $t$, divided by $2i$. Within the ellipse with right transfer vertex $T_2$ the only slit is $[T,T_2]$, since the opposite cut requires $u\ge L$. Both banks are uniformly bounded and}{对直接项置 $R_s(t)=\Abs_s F_t(s,4-s-t)$。当 $T<s\le L$ 时，此函数在物理区间上为零，因为只有 $L_B(s)$ 可能产生 $s$ 跳跃，而它在此处尚无跳跃。对 $L\le s\le Y$，以两岸关于 $t$ 的解析表达式之差除以 $2i$ 延拓 $R_s$。在右顶点对应的转移变量为 $T_2$ 的椭圆内，唯一的裂缝是 $[T,T_2]$，因为另一侧割线要求 $u\ge L$。两岸的值一致有界，且}
+\bi{For $s>S_o$ keep the direct pair $F_t+F_u$ separate. On the same ellipse the crossed term $F_s(t,u)$ has $|H_s|\le\log s+C$, since $\Re\mathcal{L}(s+i0)=\log s+O(1)$ and both transfers have modulus $O(s)$. Here $\Im H_s=+\pi$ on the physical segment, the opposite phase to the direct term. No sign is assumed for this term. Using $|\beta(s+i0)|=(2a)^{16}s^{-8}$ and bounding the remaining factors by $Ce^{2|H_s|}$ gives}{对 $s>S_o$，将直接项之和 $F_t+F_u$ 分出。在同一椭圆上，交叉项 $F_s(t,u)$ 满足 $|H_s|\le\log s+C$，因为 $\Re\mathcal{L}(s+i0)=\log s+O(1)$，且两个转移变量的模均为 $O(s)$。这里在物理线段上 $\Im H_s=+\pi$，与直接项的相位相反。此项无需符号假设。用 $|\beta(s+i0)|=(2a)^{16}s^{-8}$，再以 $Ce^{2|H_s|}$ 控制其余因子，得到}
 \begin{equation*}
-|\Abs_t R_s(x)|\lesssim\sqrt{x-T}\qquad(T\le x\le T_2).
+ \sup_{\text{\bi{ellipse}{椭圆}}}|F_s|\lesssim s^{-6},\qquad
+ |a_\ell[F_s]|\lesssim s^{-5}e^{-\ell\alpha}\lesssim\Im g_\ell .
 \end{equation*}
-\bi{Indeed the two $t$ banks coincide at $T$ and the same compact $1/2$-Hölder estimate applies to each choice of the $s$ bank. Cauchy's formula on the slit ellipse yields, on the physical interval,}{这是因为 $t$ 的两岸在 $T$ 处相合，且对 $s$ 的任一岸均可应用相同的紧集 $1/2$ 阶 Hölder 估计。在带裂缝的椭圆上应用 Cauchy 公式，得到物理区间上的表示}
-\begin{equation*}
-R_s(t)=\frac{1}{\pi}\int_T^{T_2}\frac{\Abs_t R_s(x)}{x-t}\,\dd x+A_s(t).
-\end{equation*}
-\bi{The small arc about $T$ gives zero in the limit. The outer integral $A_s$ uses the two limiting values where the contour meets the slit. The function $A_s$ is holomorphic and uniformly bounded on the smaller ellipse with vertex $T_1$, by the uniform separation of the two contours. The Cauchy term has projections bounded in absolute value by $C p_\ell^f(s)$ by positivity of the resolvent projections and $|\Abs_t R_s(x)|/\pi\lesssim w_f(x)$. The same bound for $A_s$ follows from Chebyshev approximation and \eqref{eq:seed-compact}. Since $\sqrt{s-T}/s$ is bounded below on $[L,Y]$, reflection gives}{绕 $T$ 的小圆弧在极限下贡献为零。外轮廓积分 $A_s$ 在轮廓与裂缝相接处分别取两岸极限值。由于两条轮廓一致分离，$A_s$ 在顶点为 $T_1$ 的较小椭圆上全纯且一致有界。由预解核投影的正性和 $|\Abs_t R_s(x)|/\pi\lesssim w_f(x)$，Cauchy 积分项的投影的绝对值至多为 $C p_\ell^f(s)$。Chebyshev 逼近与 \eqref{eq:seed-compact} 给出 $A_s$ 的同一估计。由于 $\sqrt{s-T}/s$ 在 $[L,Y]$ 上有正下界，再作角反射便有}
-\begin{equation*}
-|\Im a_\ell[F_t+F_u](s)|\lesssim\Im g_\ell(s)\qquad(T<s\le Y).
-\end{equation*}
+\bi{The middle estimate uses $(1-e^{-\alpha})^{-1}\lesssim\sqrt{s}$ in \eqref{eq:cheb}. For even degrees the two direct projections agree by reflection. Lemma~\ref{lem:seed-direct} and \eqref{eq:wave} give boundedness and the linear sector estimate for their sum.}{中间的估计在 \eqref{eq:cheb} 中用到了 $(1-e^{-\alpha})^{-1}\lesssim\sqrt{s}$。对偶数阶，由反射对称性，两个直接项的投影相等。引理~\ref{lem:seed-direct} 与 \eqref{eq:wave} 给出它们之和的有界性与线性扇形估计。}
 
-\bi{Choose $K_B$ larger by at least one than the sum of the comparison constants for the crossed term and the direct pair. For $s\ge Y$ the direct pair has twice the even projections of $F_t$, so Lemma~\ref{lem:seed-direct} applies. Thus $\Im b_\ell\ge\Im g_\ell$ at every $s>T$ for even $\ell$, proving \eqref{eq:seed-floor}. At high energy the crossed term plus $K_B G$ has imaginary part at least $\Im g_\ell$ and real part bounded in modulus by $C\Im g_\ell$. Adding the direct pair preserves this sector estimate. Uniform boundedness of the direct waves follows from the integral estimate and $|P_\ell|\le1$. This proves \eqref{eq:seed-sector}. Odd waves vanish by symmetry.}{取 $K_B$ 至少比交叉项和两个直接项所需的比较常数之和大一。对 $s\ge Y$，两个直接项之和的偶数阶投影是 $F_t$ 相应投影的两倍，故可用引理~\ref{lem:seed-direct}。因此对每个 $s>T$ 和偶数 $\ell$ 均有 $\Im b_\ell\ge\Im g_\ell$，从而得到 \eqref{eq:seed-floor}。在高能区，交叉项加上 $K_B G$ 后的偏波虚部至少为 $\Im g_\ell$，实部绝对值至多为 $C\Im g_\ell$。加入两个直接项后仍有同类扇形估计。直接项偏波的一致有界性由积分估计和 $|P_\ell|\le1$ 得出。这就证明了 \eqref{eq:seed-sector}。奇数阶偏波由对称性消失。}
+\bi{In summary, for $s\ge H$ write $a_\ell[\mathcal{O}]=d_\ell^o+w_\ell^o$, taking $d_\ell^o=0$ up to $S_o$ and the direct pair above it. Then $|w_\ell^o|\le K_0\Im g_\ell$, $0\le\Im d_\ell^o\le M$ and $|\Re d_\ell^o|\le100\Im d_\ell^o$. Choose $K_B>K_0$ large enough that $B(4,0)>0$, possible since $G(4,0)>0$. Now}{综上，对 $s\ge H$ 写成 $a_\ell[\mathcal{O}]=d_\ell^o+w_\ell^o$。在 $S_o$ 及以下取 $d_\ell^o=0$，以上则取直接项之和的偏波。于是 $|w_\ell^o|\le K_0\Im g_\ell$、$0\le\Im d_\ell^o\le M$ 且 $|\Re d_\ell^o|\le100\Im d_\ell^o$。由于 $G(4,0)>0$，可取足够大的 $K_B>K_0$ 使 $B(4,0)>0$。现在有}
+\begin{equation*}
+ \Im b_\ell\ge\Im d_\ell^o+(K_B-K_0)\Im g_\ell,\qquad
+ |b_\ell|^2\lesssim\Im d_\ell^o+\Im g_\ell .
+\end{equation*}
+\bi{The second bound uses boundedness and the real-to-imaginary comparisons above. This proves \eqref{eq:seed-floor} and \eqref{eq:seed-sector}. For $T<s<H$ the optical term is real and \eqref{eq:seed-g} is strictly positive. If desired one can increase $K_B$ to make $B$ positive on the whole compact physical region through $T$ since $G$ has positive minimum there. Only positivity at $(4,0)$ is needed.}{第二式使用了上面的有界性与实虚部比较，由此即得 \eqref{eq:seed-floor} 和 \eqref{eq:seed-sector}。当 $T<s<H$ 时光学项取实值，而 \eqref{eq:seed-g} 严格为正。由于 $G$ 在截至 $T$ 的紧物理区上有正的最小值，还可增大 $K_B$ 使 $B$ 在这整个区域为正。证明只需它在 $(4,0)$ 处为正。}
 
-\bi{On the compact physical region through $T$ all terms are real and $G$ has a positive minimum. Increasing $K_B$ once more gives the stated positive lower bound there, preserving all preceding conclusions. For $y>T$ the angular function $\Abs_y B(y,x)$, with the jump in its energy argument, is holomorphic inside every ellipse of transfer vertex less than $T$. Its Legendre coefficients are nonnegative. Since $P_\ell(z)\ge P_\ell(1)=1$ for $z\ge1$, the convergent continuation to $0\le x<T$ dominates its value at zero. Crossing and continuity give \eqref{eq:seed-transfer}, including $x=T$. For $4\le y\le T$ both sides vanish.}{在截至 $T$ 的紧物理区域上，各项均为实数，且 $G$ 有正的最小值。再增大一次 $K_B$ 即得此处所需的正下界，先前各结论保持成立。对 $y>T$，在能量变量上取跳跃所得的角函数 $\Abs_y B(y,x)$ 在每个右顶点对应转移变量小于 $T$ 的椭圆内全纯。其 Legendre 系数非负。由于 $z\ge1$ 时 $P_\ell(z)\ge P_\ell(1)=1$，级数在 $0\le x<T$ 上的收敛延拓不小于其在零点的值。再由交叉对称性和连续性得到 \eqref{eq:seed-transfer}，包括 $x=T$ 的情形。对 $4\le y\le T$，两边均为零。}
+\bi{Finally for $y>T$ the energy jump divided by $2i$ continues holomorphically in the angle to every ellipse with transfer vertex less than $T$. Its Legendre coefficients are nonnegative. The convergent series and $P_\ell(z)\ge1$ for real $z\ge1$ give \eqref{eq:seed-transfer} for $0\le x<T$ by crossing, and continuity gives the endpoint. For $4\le y\le T$ both sides vanish. Odd waves vanish by symmetry.}{最后，若 $y>T$，能量跳跃除以 $2i$ 后关于角变量可以全纯延拓到转移顶点小于 $T$ 的任一椭圆，且 Legendre 系数非负。由级数收敛、实数 $z\ge1$ 时 $P_\ell(z)\ge1$ 以及交叉对称性，得 \eqref{eq:seed-transfer} 对 $0\le x<T$ 成立。再用连续性补上端点。若 $4\le y\le T$，则两边都为零。奇数阶偏波由对称性消失。}
 \end{proof}

@@ -81,9 +81,9 @@ f(z)-f(0)=\frac{1}{\pi}\int_4^\infty F(x,y)
 \begin{lemma}\label{lem:kernel}
 \bi{The operator $\mathcal{Q}[F,G](x,y)=\mathcal{Q}_x[F,G](y)$ maps $\mathcal{B}\times\mathcal{B}$ boundedly into the complexification of $\mathcal{X}$, with}{算子 $\mathcal{Q}[F,G](x,y)=\mathcal{Q}_x[F,G](y)$ 从 $\mathcal{B}\times\mathcal{B}$ 有界地映入 $\mathcal{X}$ 的复化空间，且}
 \begin{equation*}
-\|\mathcal{Q}[F,G]\|_{\mathcal{B}}\le C_Q\|F\|_{\mathcal{B}}\|G\|_{\mathcal{B}} .
+\|\mathcal{Q}[F,G]\|_{\mathcal{X}}\le C_Q\|F\|_{\mathcal{B}}\|G\|_{\mathcal{B}} .
 \end{equation*}
-\bi{In particular $\mathcal{Q}[F,\overline{F}]\in\mathcal{X}$.}{特别地，$\mathcal{Q}[F,\overline{F}]\in\mathcal{X}$。}
+\bi{In particular $\mathcal{Q}[F,\overline{F}]\in\mathcal{X}$. The same right hand side bounds the stronger norm $\|\widehat{\mathcal{Q}[F,G]}\|_{C^\mu_z(C^\mu_x)}$.}{特别地，$\mathcal{Q}[F,\overline{F}]\in\mathcal{X}$。同一右端也控制更强的范数 $\|\widehat{\mathcal{Q}[F,G]}\|_{C^\mu_z(C^\mu_x)}$。}
 \end{lemma}
 
 \begin{proof}
@@ -189,6 +189,8 @@ J_x(R)&=(1+R^2)\int_0^\infty\!\!\int_0^\infty
 \begin{equation*}
 \|(\mathcal{S}_{x'}-\mathcal{S}_x)J\|_\infty\lesssim\Theta(a)(\delta/a)^{1/2}\|J\|_{C^{1/2}(\mathbb{R})} .
 \end{equation*}
+\bi{This estimate and \eqref{eq:kernel-row} already control the $x$ increment in supremum norm by $C\delta^\mu$, since $\nu>\mu$. The separate $C^{1/2}_z$ bound gives the $2\mu=1/4$ exponent in \eqref{eq:mixed}. For the additional rectangular bound, proceed as follows.}{由此界及 \eqref{eq:kernel-row}，因 $\nu>\mu$，$x$ 增量的上确界范数已由 $C\delta^\mu$ 控制。单独的 $C^{1/2}_z$ 界给出 \eqref{eq:mixed} 所需的 $2\mu=1/4$ 阶正则性。以下再推导附加的矩形差界。}
+
 \bi{Interpolate this bound with the separate $C^{1/2}_z$ bounds. Indeed, bounding an increment of $V$ by the smaller of $2\|V\|_\infty$ and $\|V\|_{C^{1/2}}|\Delta z|^{1/2}$ gives $\|V\|_{C^\mu}\lesssim\|V\|_\infty^{1-2\mu}\|V\|_{C^{1/2}}^{2\mu}$. Using \eqref{eq:kernel-row} for the remaining difference gives}{将此界与两项各自的 $C^{1/2}_z$ 界插值。具体地，用 $2\|V\|_\infty$ 和 $\|V\|_{C^{1/2}}|\Delta z|^{1/2}$ 中的较小者估计 $V$ 的增量，即有 $\|V\|_{C^\mu}\lesssim\|V\|_\infty^{1-2\mu}\|V\|_{C^{1/2}}^{2\mu}$。对剩下的差应用 \eqref{eq:kernel-row}，得到}
 \begin{align*}
 \|\mathcal{S}_{x'}J_{x'}-\mathcal{S}_xJ_x\|_{C^\mu_z}
@@ -196,5 +198,7 @@ J_x(R)&=(1+R^2)\int_0^\infty\!\!\int_0^\infty
 &\lesssim\Theta(a)\big[(\delta/a)^{1/2-\mu}+\delta^\mu\big]
 \lesssim\delta^\mu .
 \end{align*}
-\bi{The last step uses $1/2-\mu\ge\mu$ and $\nu>\mu$. If $\delta>a/2$, both threshold distances are at most $3\delta$, so the separate row bounds give the same conclusion, also at $x=4$ with the zero row. In view of \eqref{eq:kernel-split} this proves the required $C^\mu_x(C^\mu_z)$ estimate. Its rectangular difference is exactly the one in $C^\mu_z(C^\mu_x)$, and the separate seminorms and supremum are already controlled.}{最后一步用到 $1/2-\mu\ge\mu$ 及 $\nu>\mu$。若 $\delta>a/2$，则两点到阈值的距离均至多为 $3\delta$，分别使用两行的估计即得同一结论。这也包括 $x=4$ 处的零行。结合 \eqref{eq:kernel-split} 便得所需的 $C^\mu_x(C^\mu_z)$ 估计。它的矩形差恰与 $C^\mu_z(C^\mu_x)$ 中的相同，而两个单变量半范数和上确界也已得到控制。}
+\bi{The last step uses $1/2-\mu\ge\mu$ and $\nu>\mu$. If $\delta>a/2$, both threshold distances are at most $3\delta$, so the separate row bounds give the same conclusion, also at $x=4$ with the zero row. In view of \eqref{eq:kernel-split} this proves the additional $C^\mu_x(C^\mu_z)$ estimate. Its rectangular difference is exactly the one in $C^\mu_z(C^\mu_x)$, and the separate seminorms and supremum are already controlled.}{最后一步用到 $1/2-\mu\ge\mu$ 及 $\nu>\mu$。若 $\delta>a/2$，则两点到阈值的距离均至多为 $3\delta$，分别使用两行的估计即得同一结论。这也包括 $x=4$ 处的零行。结合 \eqref{eq:kernel-split} 便得附加的 $C^\mu_x(C^\mu_z)$ 估计。它的矩形差恰与 $C^\mu_z(C^\mu_x)$ 中的相同，而两个单变量半范数和上确界也已得到控制。}
 \end{proof}
+
+\bi{Equivalently one can work with the real bilinear form $(F,G)\mapsto\Re\mathcal{Q}[F,\overline{G}]$ and remove $W$ from both inputs and the output. This is the convention of the Lean proof. Its diagonal after restoring the weight is exactly \eqref{eq:kernel-def} with inputs $F,\overline{F}$. There is only one conjugation.}{也可使用实双线性形式 $(F,G)\mapsto\Re\mathcal{Q}[F,\overline{G}]$，并对两个输入和输出都除去权重 $W$。Lean 证明采用这个约定。沿对角线取值并恢复权重后，恰好得到以 $F,\overline{F}$ 为输入的 \eqref{eq:kernel-def}，其中只取一次共轭。}

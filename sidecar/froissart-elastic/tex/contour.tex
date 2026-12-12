@@ -116,3 +116,24 @@
 \end{equation*}
 \bi{Equations \eqref{eq:contour-projection} and \eqref{eq:contour-kernel} now give \eqref{eq:contour-wave}. On $4-s\le t\le 0$ take $a=0$ in \eqref{eq:contour-bank}. Evaluation at $t=0$ and direct integration over this segment, using $p(0)=q_0$ and $|P_\ell|\le 1$, give \eqref{eq:contour-forward}.}{将此式代入 \eqref{eq:contour-projection} 并用 \eqref{eq:contour-kernel} 即得 \eqref{eq:contour-wave}。在 $4-s\le t\le 0$ 上可在 \eqref{eq:contour-bank} 中取 $a=0$。分别在 $t=0$ 处取值和沿该线段直接积分，利用 $p(0)=q_0$ 及 $|P_\ell|\le 1$ 即得 \eqref{eq:contour-forward}。}
 \end{proof}
+
+\subsection{\bi{The estimate sufficient for the existence theorem}{存在定理所需的围道估计}}
+
+\bi{Here is the version of the same cancellation used in the formal proof. It explains why the sharper logarithmic power in \eqref{eq:contour-wave} and the separate forward estimate in \eqref{eq:contour-forward} are dispensable. Put $p=p(\tau)$ and $\delta=1-p\in(0,\mu)$. For $\Re t\le\tau$ write $g_t(a)=a E_{1/a}(t)$ for $a>0$ and zero for $a\le0$. From \eqref{eq:filter-off} one has}{下面给出形式证明使用的另一种抵消写法，说明为何存在定理无需依赖 \eqref{eq:contour-wave} 中较强的对数次数和 \eqref{eq:contour-forward} 中单独的前向估计。记 $p=p(\tau)$、$\delta=1-p\in(0,\mu)$。对 $\Re t\le\tau$，当 $a>0$ 时令 $g_t(a)=a E_{1/a}(t)$，当 $a\le0$ 时令其为零。由 \eqref{eq:filter-off} 得}
+\begin{equation*}
+ \|g_t\|_{C^\delta(\mathbb{R})}\lesssim\varepsilon^2\omega_3(t).
+\end{equation*}
+\bi{Indeed the size bound at $a$ is $O(\varepsilon^2\omega_3(t)a^\delta)$. For $a\le a'\le2a$ the difference gains $((a'-a)/a)^\mu$, which suffices since $\mu>\delta$. At larger separations use size alone. The compact support and the zero row at $Y$ handle the opposite endpoint. In \eqref{eq:reciprocal} use $f_t(a)=a g_t(a)$. Cancelling the constant integral gives}{事实上在 $a$ 处的大小界为 $O(\varepsilon^2\omega_3(t)a^\delta)$。对 $a\le a'\le2a$，差分多出 $((a'-a)/a)^\mu$，由 $\mu>\delta$ 即知足够。相距更远时只需大小界。另一个端点由紧支撑与 $Y$ 处的零行处理。在 \eqref{eq:reciprocal} 中用 $f_t(a)=a g_t(a)$，消去常值积分便有}
+\begin{equation*}
+ \mathcal{F}(w,t)=-w\mathcal{H} g_t(1/w),\qquad
+ |\mathcal{F}(w,t)+w\mathcal{H} g_t(0)|
+ \lesssim\varepsilon^2\omega_3(t)|w|^p .
+\end{equation*}
+\bi{The bound follows from Lemma~\ref{lem:filter-cauchy}, with $w=0$ by continuity. Pairing $w=s,u$ on the ellipse leaves a linear term with coefficient $s+u=4-t$. Thus the pair costs $O(\varepsilon^2 s^p\omega_2(t))$ and similarly for $u$. For the crossed pair $E_y(s)$ the right half-plane estimate in \eqref{eq:filter-off} applies once $s\ge2c-\tau$ and gives the preceding crossed-term bound when both subtractions are kept. The scalar lift contributes the two inverse first powers and $1/s$. Integrating as above with $j=2,1$ gives, with room for one logarithm,}{此界由引理~\ref{lem:filter-cauchy} 得出，$w=0$ 处用连续性。在椭圆上配对 $w=s,u$，线性项只留下系数 $s+u=4-t$。于是这对项的上界为 $O(\varepsilon^2 s^p\omega_2(t))$，对 $u$ 也有相应的界。含 $E_y(s)$ 的交叉项在 $s\ge2c-\tau$ 时可用 \eqref{eq:filter-off} 的右半平面估计，保留两次减除即得本节先前的界。单谱项只贡献两个一次衰减因子之和以及 $1/s$。与上文一样对 $j=2,1$ 积分，允许多一个对数因子，便得}
+\begin{align}
+ \oint_{\Gamma_s}|C(s+i0,t)|\,|\dd t|
+  &\lesssim \varepsilon^2 (\log s)s^{p(\tau)},\label{eq:mass-formal}\\
+ |a_\ell[C](s)|&\lesssim\varepsilon^2(\log s)^2s^{p(\tau)-1}e^{-\ell\alpha_s(\tau)} .
+ \label{eq:wave-formal}
+\end{align}
+\bi{The second line uses \eqref{eq:contour-projection} and \eqref{eq:contour-kernel}. Also $|t|\ge\tau>1$ on the ellipse. Cauchy's formula at zero bounds the forward correction by the same contour mass divided by $2\pi\tau$. Since $p(\tau)<1$, this is $o(s)$ at every fixed coupling. Thus the same bound on one corrected function controls both the individual waves and its optical limit.}{第二行用了 \eqref{eq:contour-projection} 与 \eqref{eq:contour-kernel}。又因椭圆上 $|t|\ge\tau>1$，在零点使用 Cauchy 公式，得前向修正不超过同一围道积分上界除以 $2\pi\tau$。由 $p(\tau)<1$，对每个固定耦合参数该界为 $o(s)$。因此同一个修正函数的同一条界同时控制各偏波与光学极限。}

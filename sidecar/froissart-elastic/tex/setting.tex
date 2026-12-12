@@ -33,14 +33,14 @@
 \bi{Crossing gives $a_\ell=0$ for odd $\ell$ by $z\mapsto-z$. The quantity $\Im a-|a|^2=(1-|1+2ia|^2)/4$ will be called the unitarity margin. Its nonnegativity implies $0\le\Im a\le1$. The finite bank conditions and \eqref{eq:pi} give continuity for $s>4$ and a bound $O(v(s))$ at threshold.}{由交叉对称性，作 $z\mapsto-z$ 即知奇数 $\ell$ 满足 $a_\ell=0$。称 $\Im a-|a|^2=(1-|1+2ia|^2)/4$ 为酉性余量。它非负即蕴含 $0\le\Im a\le1$。由有限点处的边值条件和 \eqref{eq:pi} 得到偏波在 $s>4$ 上连续，在阈值处为 $O(v(s))$。}
 
 \begin{theorem}\label{thm:main}
-\bi{For each fixed $T\in[16,17]$ there exists a number $c_*(T)>0$ such that for every $0<c_A<c_*(T)$ one can find $A\in\mathcal{A}_K$ with}{对每个固定的 $T\in[16,17]$，存在 $c_*(T)>0$，使得对任意 $0<c_A<c_*(T)$ 都有 $A\in\mathcal{A}_K$ 满足}
-\begin{equation}\label{eq:limit}
- \lim_{s\to\infty}\frac{\sigma_A(s)}{(\log s)^2}=c_A .
+\bi{One can choose a single amplitude $A\in\mathcal{A}_K$, its family of bank values and real constants $0<c_-\le c_+$ and $s_*>16$ such that}{存在同一个振幅 $A\in\mathcal{A}_K$ 及其一族边值，并存在实常数 $0<c_-\le c_+$ 和 $s_*>16$，使得}
+\begin{equation}\label{eq:target}
+ c_-\le \frac{\sigma_A(s)}{(\log s)^2}\le c_+
+ \qquad(s\in\mathbb{R},\ s\ge s_*).
 \end{equation}
-\bi{One may take $n=3/2$ and $\mu=1/8$. Every wave is elastic for $4<s\le T$, and $\Im a_\ell>|a_\ell|^2$ for every even $\ell$ and every $s>T$.}{可取 $n=3/2$、$\mu=1/8$。所有偏波在 $4<s\le T$ 上满足弹性等式，对每个偶数 $\ell$ 和每个 $s>T$ 均有 $\Im a_\ell>|a_\ell|^2$。}
 \end{theorem}
 
-\bi{In particular $T=16$ gives strict inelasticity for the even waves immediately above $16$. The choice $T=17$ illustrates the freedom allowed by the non-strict disk condition. No positivity condition on the full double spectral density is included.}{特别地，取 $T=16$ 时，越过 $16$ 后偶偏波立即具有严格正的酉性余量。取 $T=17$ 则显示非严格圆盘条件所允许的自由度。这里对完整双谱密度不施加非负条件。}
+\bi{This is the assertion compared in Lean. The upper trace used in \eqref{eq:optical} is the same one that occurs in \eqref{eq:wave} at every energy and degree. Above $16$ the disk condition allows equality. The definition imposes no sign restriction on the full double spectral density.}{这就是 Lean 中接受比对的命题。\eqref{eq:optical} 的上岸值与 \eqref{eq:wave} 在所有能量和阶数使用的上岸值来自同一族边值。超过 $16$ 后，圆盘条件允许取等号。定义对完整双谱密度没有符号限制。}
 
 \subsection{\bi{Legendre estimates and the upper bound}{Legendre 估计与增长上界}}
 
@@ -81,6 +81,18 @@
 \bi{for $D_0$ large enough. Equation~\eqref{eq:optical} proves the claim.}{只需取 $D_0$ 充分大。代入 \eqref{eq:optical} 即得结论。}
 \end{proof}
 
+\subsection{\bi{Further conclusions of the analytic proof}{解析证明的进一步结论}}
+
+\begin{theorem}\label{thm:refined}
+\bi{For each fixed $T\in[16,17]$ there exists $c_*(T)>0$ such that for every $0<c_A<c_*(T)$ one can take $A\in\mathcal{A}_K$ with $n=3/2$, $\mu=1/8$ and}{对每个固定的 $T\in[16,17]$，都存在 $c_*(T)>0$，使得任给 $0<c_A<c_*(T)$，可取 $A\in\mathcal{A}_K$ 满足 $n=3/2$、$\mu=1/8$ 及}
+\begin{equation}\label{eq:limit}
+ \lim_{s\to\infty}\frac{\sigma_A(s)}{(\log s)^2}=c_A .
+\end{equation}
+\bi{Every wave is elastic for $4<s\le T$. Every even wave satisfies $\Im a_\ell>|a_\ell|^2$ at every $s>T$.}{所有偏波在 $4<s\le T$ 满足精确弹性等式。对每个偶偏波及每个 $s>T$ 都有 $\Im a_\ell>|a_\ell|^2$。}
+\end{theorem}
+
+\bi{Theorem~\ref{thm:refined} is a separate analytic result. Sections~\ref{sec:seed}--\ref{sec:margin} keep $T$ visible. Use $T=17$ for Theorem~\ref{thm:main}, as in the formal proof. Section~\ref{sec:scope} collects the extra estimates and explains why one can also take $T=16$ and obtain strict inelasticity in every even wave immediately above the required interval. No uniformity of $c_*(T)$ in $T$ is claimed.}{定理~\ref{thm:refined} 是另行论证的纸面结果。第~\ref{sec:seed} 至~\ref{sec:margin} 节保留参数 $T$。证明定理~\ref{thm:main} 时与形式证明一样取 $T=17$。第~\ref{sec:scope} 节归纳加强所需的估计，说明还可取 $T=16$，从而一越过题设弹性区间，全部偶偏波立即严格进入圆盘。这里没有断言 $c_*(T)$ 关于 $T$ 一致。}
+
 \subsection{\bi{Intervals, weights and norms}{区间、权重与范数}}
 
 \bi{Here and below $\lesssim$ allows a constant depending on the fixed construction data, never on spin or on the small coupling. Dependence on a compact energy interval will be stated. Fix $T$ as in the theorem. The numbers used in the proof are}{以下 $\lesssim$ 中的常数允许依赖于固定的构造数据，与自旋及小耦合参数无关。若常数依赖于能量紧区间，将另行说明。按定理固定 $T$。证明中采用的数值为}
@@ -113,18 +125,22 @@
  W(x,y)=y^{p(x)}h(\log(y/4)),\qquad
  \widehat{F}(x,z)=\frac{F(x,4e^z)}{W(x,4e^z)} .
 \end{equation*}
-\bi{We use the complex Banach space $\mathcal{B}$ on $4\le x\le H$, $y\ge4$ with norm}{在 $4\le x\le H$、$y\ge4$ 上取复 Banach 空间 $\mathcal{B}$，所用范数为}
+\bi{For a bounded function $f(x,z)$ on $[4,H]\times[0,\infty)$ write $[f]_{x,\alpha}$ and $[f]_{z,\beta}$ for the separate Hölder seminorms, uniform in the other coordinate. Set}{对 $[4,H]\times[0,\infty)$ 上的有界函数 $f(x,z)$，记 $[f]_{x,\alpha}$、$[f]_{z,\beta}$ 为两个方向各自的 Hölder 半范数，均对另一个变量取上确界。置}
 \begin{equation}\label{eq:mixed}
- \|F\|_{\mathcal{B}}=
- \sup_{z\ge0}\|\widehat{F}(\cdot,z)\|_{C^\mu}
- +\sup_{\substack{z,z'\ge0\\0<|z-z'|\le1}}
- \frac{\|\widehat{F}(\cdot,z)-\widehat{F}(\cdot,z')\|_{C^\mu}}{|z-z'|^\mu}.
+ \|f\|_{\alpha,\beta}=\|f\|_\infty+[f]_{x,\alpha}+[f]_{z,\beta},\qquad
+ \|F\|_{\mathcal{B}}=\|\widehat{F}\|_{\mu,\mu},\qquad
+ \|q\|_{\mathcal{X}}=\|\widehat{q}\|_{\mu,2\mu}.
 \end{equation}
-\bi{Here $C^\mu$ in $x$ uses the sum of the supremum norm and the Hölder seminorm. In particular the second term controls a rectangular difference. Completeness follows by uniform convergence in $C^\mu$ and passage to the limit in the increment bound. Write $\mathcal{X}$ for its closed real subspace of real $q$ satisfying}{这里关于 $x$ 的 $C^\mu$ 范数为上确界范数与 Hölder 半范数之和。特别地，第二项控制矩形差。由 $C^\mu$ 中的一致收敛和增量界的极限传递可得完备性。以 $\mathcal{X}$ 记其中由满足下列条件的实函数 $q$ 构成的闭实子空间}
+\bi{These norms give complete spaces by uniform convergence and passage to the limit in the difference inequalities. Take complex jumps in $\mathcal{B}$. The real density space $\mathcal{X}$ includes the closed constraints}{由一致收敛及差分不等式的极限传递可知，这些范数给出完备空间。跳跃属于复空间 $\mathcal{B}$。实密度空间 $\mathcal{X}$ 还要求满足下列闭条件}
 \begin{equation}\label{eq:support}
  q(4,y)=0,\qquad q(x,y)=0\quad(x>4,\ y\le\tfrac{16x}{x-4}).
 \end{equation}
-\bi{We write $\|q\|_{\mathcal{X}}=\|q\|_{\mathcal{B}}$. Each row with fixed $y\le Y_H$ vanishes identically. In equations involving the amplitude, $\varepsilon$ always denotes a positive real coupling.}{记 $\|q\|_{\mathcal{X}}=\|q\|_{\mathcal{B}}$。固定 $y\le Y_H$ 的每一行都恒为零。振幅方程中的 $\varepsilon$ 始终表示正实耦合参数。}
+\bi{Every row with $y\le Y_H$ is zero. The two exponents in the state norm are chosen so that taking a difference in log energy still leaves enough spatial regularity for a Cauchy integral. For $\Delta=|z-z'|\le1$, the rectangular difference is at most}{当 $y\le Y_H$ 时整行均为零。状态范数中的两个指数使得对数能量差分之后仍保留足以作 Cauchy 积分的空间正则性。若 $\Delta=|z-z'|\le1$，矩形差的上界为}
+\begin{equation*}
+ 2\|q\|_{\mathcal{X}}\min\{|x-x'|^\mu,\Delta^{2\mu}\}
+ \le 2\|q\|_{\mathcal{X}}|x-x'|^{\mu/2}\Delta^\mu .
+\end{equation*}
+\bi{Consequently the difference of two rows of $\widehat{q}$ has $C^{\mu/2}_x$ norm at most $3\|q\|_{\mathcal{X}}\Delta^\mu$. The norm of a single row still uses $\mu$. A stronger rectangular estimate at the solution will follow from the kernel. The coupling $\varepsilon$ is real and positive.}{于是 $\widehat{q}$ 的两行之差在 $C^{\mu/2}_x$ 中的范数至多为 $3\|q\|_{\mathcal{X}}\Delta^\mu$。单行仍使用指数 $\mu$。核的估计将在解处给出更强的矩形差界。耦合参数 $\varepsilon$ 取正实数。}
 \bi{For orientation, the proof uses the following intervals. The endpoint $S_1$ will be selected uniformly over a preliminary interval of small couplings.}{下表列出证明中各能区的分工。高能起点 $S_1$ 将对初步选定的小耦合区间统一取定。}
 \begin{center}
 \small
@@ -135,8 +151,8 @@
 \midrule
 $4<s\le T$ & \bi{Scalar equation and exact matching of double jumps}{标量方程与双重跳跃的精确匹配} & \eqref{eq:scalar-margin}, \eqref{eq:exact-margin} \\
 $T<s\le H$ & \bi{A fixed majorant and positive seed absorption}{固定的上界函数与种子的正吸收部} & \eqref{eq:filter-majorant}, \eqref{eq:exact-margin} \\
-$H\le s\le Y$ & \bi{The seed dominates the signed absorptive error}{种子控制带符号的吸收误差} & \eqref{eq:bridge-first} \\
-$Y\le s\le22$ & \bi{Positive projections and a compact ellipse estimate}{投影的非负性与紧区间上的椭圆估计} & \eqref{eq:filter-order}, \eqref{eq:bridge-first} \\
+$H\le s\le20$ & \bi{The seed dominates the signed absorptive error}{种子控制带符号的吸收误差} & \eqref{eq:bridge-first} \\
+$20<s\le22$ & \bi{Positive projections and a compact ellipse estimate}{投影的非负性与紧区间上的椭圆估计} & \eqref{eq:filter-order}, \eqref{eq:bridge-first} \\
 $22\le s\le S_1$ & \bi{Absorption forced by the threshold S wave}{阈值附近的 S 波强制产生的吸收部} & \eqref{eq:compact-force}, \eqref{eq:bridge-second} \\
 $s\ge S_1$ & \bi{Absorption forced by the growing forward amplitude}{前向振幅的增长强制产生的吸收部} & \eqref{eq:forced}, \eqref{eq:ratio} \\
 \bottomrule

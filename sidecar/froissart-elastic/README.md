@@ -1,35 +1,31 @@
 # Froissart growth with exact elastic unitarity
 
-**精确弹性酉性与 Froissart 增长界的可达性**
+Anonymous review edition of Problem 61 of the *Theoretical Physics Research Atlas*. The English paper is the reference text. The Chinese paper contains the complete argument and bibliography. The significance note is supplied in Chinese.
 
-Anonymous manuscript for review · 匿名审阅稿
-
-| Material / 材料 | 中文 | English |
+| Document | Review PDF | TeX entry |
 | --- | --- | --- |
-| Full paper with references / 含参考文献的全文 | [PDF，29 页](output/pdf/paper-zh.pdf) · [TeX](tex/paper-zh.tex) | [PDF, 31 pages](output/pdf/paper-en.pdf) · [TeX](tex/paper-en.tex) |
-| Significance / 独立重要性说明 | [PDF，2 页](output/pdf/significance-zh.pdf) · [TeX](tex/significance-zh.tex) | [PDF, 2 pages](output/pdf/significance-en.pdf) · [TeX](tex/significance-en.tex) |
+| English paper | [38 pages](output/pdf/paper-en.pdf) | [paper-en.tex](tex/paper-en.tex) |
+| Chinese paper | [36 pages](output/pdf/paper-zh.pdf) | [paper-zh.tex](tex/paper-zh.tex) |
+| Chinese significance note | [2 pages](output/pdf/significance-zh.pdf) | [significance-zh.tex](tex/significance-zh.tex) and [note.tex](tex/note.tex) |
 
-## Result · 结论
+## Result
 
-For the four-dimensional class of Problem 61 of the *Theoretical Physics Research Atlas* (revision `a722fedb`, [Definition 2.1](tex/setting.tex)), Theorem 2.2 gives a proposed analytic construction of a single crossing-symmetric amplitude with exact elasticity for $4<s\le T$ and a strict even-wave disk inequality for $s>T$. For each fixed $16\le T\le17$ it gives every sufficiently small positive value of the limit of $\sigma_A(s)/(\log s)^2$. The upper bound in Lemma 2.3 and the example concern growth order. The optimal coefficient and a full multiparticle completion are outside the claim.
+[Theorem 2.2](tex/setting.tex) gives a single crossing-symmetric four-point amplitude with all the boundary and threshold conditions of Definition 2.1. Every partial wave satisfies exact elastic unitarity for $4<s\le16$ and the closed disk condition for $s>16$. The forward cross section of the same amplitude lies between two positive multiples of $(\log s)^2$ for every sufficiently large real $s$.
 
-在定义 2.1 的全同标量四点函数类中，定理 2.2 给出待审的解析构造。任取固定的 $T\in[16,17]$，同一振幅在 $4<s\le T$ 满足精确弹性酉性，所有偶偏波在 $s>T$ 严格进入酉性圆盘，奇偏波恒为零。$\sigma_A(s)/(\log s)^2$ 的极限可取遍某个小正数区间。取 $T=16$ 可以在原题的弹性区间之上立即得到严格不等式。取 $T=17$ 则保留较早构造的延迟阈值。结果不确定最优系数，也不重建局域量子场论。
+The [Lean proof](lean/Froissart/Solution.lean#L12-L19) at `be6f0d33eabd18599f75b857cf39426b74192dc1` proves this exact statement without extra assumptions. The [archived Comparator report](lean/audit/Comparator.json) records **accepted** for one theorem. Statement comparison, the permitted-axiom check and the Lean default kernel succeeded. The macOS run used two [separate exports](lean/audit/Export.json) without a sandbox. Internal dependency resolution, both builds and both exports were skipped. The [record](lean/README.md) details the incremental build and the scope of the checks. The review edition was prepared without running Lean, Lake or Comparator.
 
-**Verification boundary.** There are compiled Lean results for specific steps and conditional assembly with $T=17$. The supplement fixes the 54 local modules at `f8e67b8` and distinguishes the individual compilations from three recorded import checks covering 304 distinct declarations. The seed and coupled analytic solution have not been furnished as a complete formal witness. There is no Comparator acceptance of the existence theorem. No Lean build or replay was made for this review package.
+The proof uses a background with threshold $17$ and an optical component with threshold $19$. It obtains a positive ordinary limit before deducing the two-sided bounds. [Lemma 2.3 and Theorem 2.4](tex/setting.tex) give further analytic results, including the upper order for the class and a small interval of limiting coefficients for each fixed $16\le T\le17$. [Appendix A](tex/alternate.tex) gives the earlier secant construction separately. The comparison judgment is confined to Theorem 2.2. The optimal coefficient and multiparticle completion remain open here.
 
-**核验边界。** 纸面证明独立于 Lean。版本 `f8e67b8` 保存 54 个本地模块的逐件编译记录，三轮导入后的公理查询共覆盖 304 个不同声明。已有结果包括若干局部定理和 $T=17$ 的条件合成。具体种子、谱不动点及全部一致估计尚未合成完整形式化见证。原题未通过 Comparator，打包期间没有编译或重核验 Lean。
+## Reading guide
 
-## Reading guide · 审阅入口
+* [Proof review](REVIEW.md) identifies the revisions and compares the two optical inputs. It follows the proof from the normalization and joint bank limits to the last choice of coupling.
+* [Source and attribution](PRIOR.md) distinguishes prior constructions, corrected exponents, integrated upper bounds, numerical evidence and the limits of the catalogue search. The problem is stated in full without requiring access to the private catalogue.
+* [Formal correspondence](lean/README.md) maps the argument to the source, [independent import](lean/audit/Target.log), [comparison sequence](lean/audit/Compare.tsv) and [verdict](lean/audit/Comparator.json). Optional independent Lean reproduction is described there.
+* [Permission and adaptation](lean/NOTICE.md) and the [dependency table](lean/vendor/README.md) cover attribution and third-party licenses.
 
-* [Proof review / 逐段核对](REVIEW.md) gives the source revisions, changes to the proof and order of the uniform estimates. Start with §2 and its table of energy intervals. For the main points of difficulty, see Lemma 4.3 on moving support, Lemma 5.2 on joint bank limits, (6.11)–(6.15) on the phase and exact deficit, and (7.4), (8.5)–(8.7) on the uniform comparison.
-* [Prior work / 先行结果](PRIOR.md) distinguishes the classical input, corrected exponents, current journal versions, numerical work and searchable catalogue evidence. The papers give 15 references in the same order.
-* [Lean correspondence / 形式化对照](lean/README.md) identifies individual hypotheses, the exact raw declaration types and archived checks. [Attribution / 归属与许可](lean/NOTICE.md) identifies the adapted sources. The [license table](lean/vendor/README.md) lists pinned external packages.
+## Reproduction
 
-## Reproduction · 独立复现
-
-The directory is self-contained apart from standard software and the external dependencies pinned for optional Lean work. It needs no parent Git history, sibling checkout, account or private link. The standalone private review copy `output/review.zip` contains the files in [MANIFEST.sha256](MANIFEST.sha256) and the manifest itself. The [packaging script](pack.py) rebuilds that copy from this directory, using only relative paths and a common timestamp. The four review copies also have a separate [PDF checksum list](output/pdf/SHA256SUMS).
-
-在本目录运行以下命令即可离线核对文件完整性和固定参数。脚本只使用 Python 3.9 及以上版本的标准库。可选项 `--pdf` 调用 Poppler 的 `pdfinfo` 和 `pdftotext` 核对匿名信息、外链和文字提取。脚本不启动 Lean、Lake 或网络请求。
+The private review copy `output/review.zip` contains the [manifest](MANIFEST.sha256) and every file listed in it, under one directory `froissart-elastic/`. It has no dependency on parent Git history, a sibling checkout or a private link. After extraction run these commands in that directory.
 
 ```sh
 shasum -a 256 -c MANIFEST.sha256
@@ -37,23 +33,23 @@ uv run --no-project python -B check.py --pdf
 uv run --no-project python -B pack.py
 ```
 
-第三条命令仅在本地生成匿名审阅包 `output/review.zip`，清单以外的文件不会写入包中。若已有同名包，脚本仅比较其内容。解压后进入 `froissart-elastic/` 即可按同一入口复现。
+The [checker](check.py) uses the Python 3.9+ standard library and, with `--pdf`, Poppler's `pdfinfo` and `pdftotext`. The Python commands also work with `python3 -B` in place of `uv run --no-project python -B`. Omit `--pdf` when Poppler is unavailable. It checks the file identities, mathematical constants, sample filter identities, bilingual formula and citation targets, and the existing proof records. It launches no theorem prover and makes no network requests.
 
-The second command also works with `python3 -B check.py --pdf`. Omit `--pdf` when Poppler is unavailable. The integrity script checks the exact rational comparisons, examples of the finite filter identity, pairwise formula and citation consistency, and the contents of the recorded evidence. It supplies no substitute for the analytic proof.
+The [packaging script](pack.py) uses only the manifest and its listed files, a common timestamp and relative paths. It writes `output/review.zip` or compares an existing archive byte for byte. The [PDF checksums](output/pdf/SHA256SUMS) identify the three reference files independently. TeX build logs, SyncTeX files, package caches and compiled proof objects are excluded.
 
-The [typesetting entry](typeset.sh) builds the four documents one by one with XeLaTeX and latexmk. A single document can be selected by name. It writes to `tex/.aux/` and leaves `output/pdf/` intact. For a shared macOS installation, setting `TEX_LOCK` to an absolute lock filename selects the low-priority locked invocation for each document. Use it without a second enclosing lock.
+## Typesetting
+
+The [typesetting script](typeset.sh) builds one document at a time using XeLaTeX and latexmk. Choose one name, such as `sh typeset.sh paper-zh`, or omit the name to compile all three in sequence. Output goes to `tex/.aux/`. The reference PDFs are preserved. On a shared macOS system, set `TEX_LOCK` to the absolute filename of the shared lock. The script then takes and releases the lock separately for each document at nice level 12. Use this setting without a second enclosing lock.
 
 ```sh
 sh typeset.sh
 uv run --no-project python -B check.py --pdf --logs
 ```
 
-An individual example is `sh typeset.sh paper-zh`. A standard TeX Live installation with XeTeX, STIX Two Text and Math, Libertinus Sans, Inconsolata, Fandol, xeCJK, unicode-math, mathtools and the usual article packages suffices. [The common layout](tex/style.tex) uses `yurie-thm` if available and otherwise provides theorem environments with `amsthm`. No bibliography processor, downloaded figure or local font path is needed. The reference PDFs use TeX Live 2025, the engine marker in each entry file and `SOURCE_DATE_EPOCH=1797033600`. Toolchain differences can change pagination and binary digests. A build of the Chinese article with the personal TeX tree disabled used the stock theorem environments and retained both the 29-page count and the theorem numbering. The manifest identifies the archived edition only.
+The two paper entries select the language of the shared [body](tex/paper.tex) and [bibliography](tex/reference.tex). The note has its own Chinese [body](tex/note.tex). All three use the same [style](tex/style.tex). The optional log check compares both papers' equation, theorem and citation numbers and checks the three final logs for warnings and missing glyphs.
 
-中英文共享 [论文主体](tex/paper.tex)、[说明主体](tex/note.tex)、[样式](tex/style.tex) 及 [参考文献](tex/reference.tex)。每段的 `\bi{English}{中文}` 保留独立表述，共用展示公式。构建后加 `--logs` 可检查四份日志、标签与参考文献编号。TeX 版本或字体改变时，分页和二进制摘要可能变化。此处摘要用于核对已交付版本。
+A standard TeX Live installation with XeTeX, STIX Two Text and Math, Libertinus Sans, Inconsolata, Fandol, xeCJK, unicode-math, mathtools and the usual article packages suffices. The style uses `yurie-thm` when available and provides a stock `amsthm` fallback. No bibliography processor, downloaded figure or private font path is required. The reference files used TeX Live 2025 and `SOURCE_DATE_EPOCH=1797033600`. Toolchain differences can change binary digests and pagination.
 
-## Review copy · 审阅版
+## Permission
 
-The package retains required third-party credits. Original material is supplied for private review. No public release or licensing of the manuscript is implied. Local TeX build logs, caches, SyncTeX files and history are excluded from the manifest.
-
-匿名审阅版保留必要的第三方版权与来源声明。原稿和随附本地证明没有据此另授公开许可。本地 TeX 编译日志、缓存、同步定位文件和版本库历史无需随稿移交。
+The original manuscript and local proof material are supplied for private review. No public release or additional distribution license is implied. Third-party credits and applicable licenses are retained.

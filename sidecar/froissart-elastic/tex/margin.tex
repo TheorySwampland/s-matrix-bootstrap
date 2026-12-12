@@ -34,6 +34,12 @@
 \bi{since $\sinh^2\alpha_s(b)=2b/m_s+b^2/m_s^2$. Thus \eqref{eq:pair} is positive for every $k$ and for $k\le J$ the integral with its factor $1/2$ is at least $\arcosh\sqrt{b'/b}\,e^{-(\ell+J+1)\alpha_s(b')}$. Applying \eqref{eq:filter-order}, using $b-t=m_s(X-z)$ and summing the retained weights proves \eqref{eq:res-lower}.}{因为 $\sinh^2\alpha_s(b)=2b/m_s+b^2/m_s^2$。因此 \eqref{eq:pair} 对每个 $k$ 均为正，当 $k\le J$ 时，含因子 $1/2$ 的积分至少为 $\arcosh\sqrt{b'/b}\,e^{-(\ell+J+1)\alpha_s(b')}$。应用 \eqref{eq:filter-order}，利用 $b-t=m_s(X-z)$ 并对保留的权重求和，即证 \eqref{eq:res-lower}。}
 \end{proof}
 
+\bi{For the application one can instead take $J^2\ge4sj$ throughout and use only finite positive polynomials. This is the argument in the formal proof. Set $a=d/(2c+s-4)$, $\beta=(s-4)/(2c+s-4)$ and}{应用时也可以统一取 $J^2\ge4sj$，只用有限次的正系数多项式。这是形式证明采用的论证。置 $a=d/(2c+s-4)$、$\beta=(s-4)/(2c+s-4)$，并取}
+\begin{equation*}
+ R_0=0,\qquad R_{m+1}(z)=a+\beta z R_m(z)+aR_m(z)^2 .
+\end{equation*}
+\bi{All coefficients in the Legendre basis are nonnegative. This iteration maps the closed unit ball on the segment into itself and contracts by $\beta+2a<1$ at fixed $s$. The small root $r(t)$ solves the limiting equation. At $z=1$ the values increase to $r_0$, and $R_m'(1)\le sR_m(1)$ by induction, since $\beta+s(\beta+2a)\le s$. Thus the first moment of $k(k+1)$ for $R_m^j$ is at most $2sjR_m(1)^j$. Retain half its mass as before and pass to the uniform limit for each projection. For both pairs of vertices below, the common integration length $\arcosh(201/200)$ is permitted since $(201/200)^2b<b'$.}{各多项式的 Legendre 系数均非负。固定 $s$，上述迭代将线段上上确界范数的闭单位球映入自身，压缩比为 $\beta+2a<1$，而小根 $r(t)$ 满足极限方程。在 $z=1$ 处取值递增趋于 $r_0$。因 $\beta+s(\beta+2a)\le s$，归纳得到 $R_m'(1)\le sR_m(1)$。故 $R_m^j$ 的 $k(k+1)$ 一阶矩至多为 $2sjR_m(1)^j$。与前面一样保留一半质量，再对每个投影取一致极限。下文两对顶点都满足 $(201/200)^2b<b'$，所以都可以取积分长度 $\arcosh(201/200)$。}
+
 \subsection{\bi{A uniform high-energy threshold}{统一的高能起点}}
 
 \bi{Take $I=[81/20,41/10]$, $b=41/10$, $b'=83/20$ and keep $\tau=21/20$. By \eqref{eq:seed-limit} and \eqref{eq:high-floor}, for $x\in I$ and $y\ge V_0$ with $V_0$ fixed sufficiently large, $\Re F(x,y)\ge c_1\varepsilon y$. Its imaginary part is nonnegative. Use the fixed point equation at $(x,s)$ and keep only the square}{取 $I=[81/20,41/10]$、$b=41/10$、$b'=83/20$，仍取 $\tau=21/20$。由 \eqref{eq:seed-limit} 及 \eqref{eq:high-floor}，当 $x\in I$、$y\ge V_0$ 且固定的 $V_0$ 充分大时，有 $\Re F(x,y)\ge c_1\varepsilon y$，虚部也非负。在 $(x,s)$ 处使用不动点方程，只保留正方形}
@@ -60,13 +66,13 @@
  <-\frac{1}{25}+\frac{1}{10}
  \left(\frac{2\tau}{18}+\frac{b}{15}\right)=-\frac{1}{1000}.
 \end{equation}
-\bi{Combine \eqref{eq:contour-wave} with \eqref{eq:abs-lower}. The spin exponent has the favorable sign even for unbounded $\ell$. Since $\alpha_s(b')=O(s^{-1/2})$,}{结合 \eqref{eq:contour-wave} 和 \eqref{eq:abs-lower}，自旋指数项的符号允许舍去该项，对无上界的 $\ell$ 也成立。由 $\alpha_s(b')=O(s^{-1/2})$ 得}
+\bi{Combine \eqref{eq:wave-formal} with \eqref{eq:abs-lower}. The spin exponent has the favorable sign even for unbounded $\ell$. Since $\alpha_s(b')=O(s^{-1/2})$,}{结合 \eqref{eq:wave-formal} 和 \eqref{eq:abs-lower}，自旋指数项的符号允许舍去该项，即使 $\ell$ 无上界也成立。由 $\alpha_s(b')=O(s^{-1/2})$ 得}
 \begin{equation}\label{eq:ratio}
  \frac{|a_\ell[C](s)|^2}{\Im a_\ell[C](s)}
- \lesssim\bar{\varepsilon}^2(\log s)^2s^{-1/1000}
+ \lesssim\bar{\varepsilon}^2(\log s)^4s^{-1/1000}
  \exp\!\left(C_4\sqrt{\log s}\right)\longrightarrow0 .
 \end{equation}
-\bi{The limit is uniform for all even $\ell$ and $0<\varepsilon\le\bar{\varepsilon}$. Fix $S_1\ge2Y$ so that the ratio is at most $1/4$ for every $s\ge S_1$. For $a=\varepsilon b_\ell(s)$ and $d_\ell=a_\ell[C](s)$, \eqref{eq:seed-quarter} then gives}{极限对所有偶数 $\ell$ 和 $0<\varepsilon\le\bar{\varepsilon}$ 一致。固定 $S_1\ge2Y$，使此比值在每个 $s\ge S_1$ 处至多为 $1/4$。记 $a=\varepsilon b_\ell(s)$、$d_\ell=a_\ell[C](s)$，再用 \eqref{eq:seed-quarter} 得到}
+\bi{The limit is uniform for every even $\ell$ and $0<\varepsilon\le\bar{\varepsilon}$. The sharper analytic bound \eqref{eq:contour-wave} would replace $(\log s)^4$ by $(\log s)^2$. Either estimate fixes $S_1\ge2Y$ so that the ratio is at most $1/4$ for all $s\ge S_1$. For $a=\varepsilon b_\ell(s)$ and $d_\ell=a_\ell[C](s)$, \eqref{eq:seed-quarter} then gives}{此极限对每个偶数 $\ell$ 及 $0<\varepsilon\le\bar{\varepsilon}$ 一致。用较强的解析估计 \eqref{eq:contour-wave} 可将 $(\log s)^4$ 降为 $(\log s)^2$。任一估计都能选定 $S_1\ge2Y$，使得对一切 $s\ge S_1$ 比值至多为 $1/4$。记 $a=\varepsilon b_\ell(s)$、$d_\ell=a_\ell[C](s)$，则由 \eqref{eq:seed-quarter} 得}
 \begin{equation}\label{eq:two-quarter}
  |a+d_\ell|^2\le2|a|^2+2|d_\ell|^2
  \le\frac{1}{2}\Im(a+d_\ell)<\Im(a+d_\ell).
@@ -75,19 +81,19 @@
 
 \subsection{\bi{The remaining compact interval}{余下的能量紧区间}}
 
-\bi{Fix any $S\ge22$, in particular $S=S_1$. We give the estimate with explicit dependence on the powers of $\varepsilon$. On the compact physical region $4\le y\le T$ we have $B\ge b_*>0$ and $C=O(\varepsilon^2)$. After reducing the coupling bound if necessary, $\Re a_0[A](y)\ge\varepsilon b_*v(y)/4$ there. By exact S-wave elasticity and \eqref{eq:low-continuation},}{固定任意 $S\ge22$，特别可取 $S=S_1$。下面明确保留估计中的 $\varepsilon$ 幂次。在 $4\le y\le T$ 的紧物理区域上有 $B\ge b_*>0$ 及 $C=O(\varepsilon^2)$。必要时缩小耦合上限，即得该区域内 $\Re a_0[A](y)\ge\varepsilon b_*v(y)/4$。由 S 波的精确弹性等式和 \eqref{eq:low-continuation} 得到}
+\bi{Fix any $S\ge22$, in particular $S=S_1$. By $B(4,0)>0$ and continuity, choose $0<\eta\le1$ and $b_*>0$ so that $\Re B\ge b_*$ on the physical segments for $4\le y\le4+\eta$. The segments shrink to the single threshold point. Since $C=O(\varepsilon^2)$ there, for sufficiently small couplings $\Re a_0[A](y)\ge\varepsilon b_*v(y)/4$ on that window. Exact S-wave elasticity and \eqref{eq:low-continuation} imply}{固定任意 $S\ge22$，特别是 $S=S_1$。由 $B(4,0)>0$ 和连续性，可取 $0<\eta\le1$ 与 $b_*>0$，使得在 $4\le y\le4+\eta$ 的物理线段上 $\Re B\ge b_*$。这些线段在阈值处收缩为一点。因在该区域内 $C=O(\varepsilon^2)$，对充分小的耦合参数有 $\Re a_0[A](y)\ge\varepsilon b_*v(y)/4$。由 S 波精确弹性和 \eqref{eq:low-continuation} 得}
 \begin{equation}\label{eq:threshold-force}
  F(x,y)\ge\frac{2}{v(y)}|a_0[A](y)|^2
  \ge c_5\varepsilon^2\sqrt{y-4}
- \qquad(4\le x\le T,\ 4<y\le T).
+ \qquad(4\le x\le T,\ 4<y\le4+\eta).
 \end{equation}
 
-\bi{Now take $15\le x\le31/2$ and $22\le s\le S$. Put $\delta_0=1/100$ and in \eqref{eq:kernel-def} restrict both $y_i$ to $[4+\delta_0,4+2\delta_0]$. This square lies strictly inside the support since}{现取 $15\le x\le31/2$、$22\le s\le S$。令 $\delta_0=1/100$，在 \eqref{eq:kernel-def} 中将两个 $y_i$ 都限制在 $[4+\delta_0,4+2\delta_0]$。由于}
+\bi{Now take $15\le x\le31/2$ and $22\le s\le S$. Put $\delta_0=\min(\eta/2,1/100)$ and in \eqref{eq:kernel-def} restrict both $y_i$ to $[4+\delta_0,4+2\delta_0]$. This square lies strictly inside the support since}{现取 $15\le x\le31/2$、$22\le s\le S$。令 $\delta_0=\min(\eta/2,1/100)$，在 \eqref{eq:kernel-def} 中将两个 $y_i$ 都限制在 $[4+\delta_0,4+2\delta_0]$。由于}
 \begin{equation*}
  y_+\le 2G_x\le4\cdot\frac{201}{50}
  +\frac{4}{11}\left(\frac{201}{50}\right)^2<22 ,
 \end{equation*}
-\bi{and the reciprocal square root is at least $1/S$. The inputs on this square are real. Equations \eqref{eq:phase} and \eqref{eq:threshold-force} imply}{该正方形严格位于支撑内部，平方根的倒数至少为 $1/S$。正方形上的输入为实数。由 \eqref{eq:phase} 和 \eqref{eq:threshold-force} 可知}
+\bi{and the reciprocal square root is at least $1/S$. The inputs on this square are real. Each is at least $c_5\varepsilon^2\sqrt{\delta_0}$, the area is $\delta_0^2$ and $\sqrt{x(x-4)}<14$. By \eqref{eq:phase} and \eqref{eq:threshold-force} one may use $c_6(S)=c_5^2\delta_0^3/(14\pi S)$ in}{该正方形严格位于支撑内部，平方根的倒数至少为 $1/S$。正方形上的输入均为实数，各自至少为 $c_5\varepsilon^2\sqrt{\delta_0}$。面积为 $\delta_0^2$，且 $\sqrt{x(x-4)}<14$。由 \eqref{eq:phase} 和 \eqref{eq:threshold-force}，在下式中可取 $c_6(S)=c_5^2\delta_0^3/(14\pi S)$}
 \begin{equation}\label{eq:compact-force}
  \sigma_s(x)=q_\varepsilon(x,s)\ge c_6(S)\varepsilon^4
  \qquad(15\le x\le31/2,\ 22\le s\le S).
@@ -105,14 +111,13 @@
 \subsection{\bi{Conclusion of the construction}{构造的结论}}
 
 \begin{proof}[\bi{Proof of Theorem~\ref{thm:main}}{定理~\ref{thm:main} 的证明}]
-\bi{Fix $T$, the seed including $K_B$, the spectral intervals, cutoffs and weights, then the constants of the extension and the ball radius. Section~\ref{sec:completion} gives a single family of solutions for $0<\varepsilon\le\bar{\varepsilon}$. The high-energy argument fixes $S_1$ on this whole range. The preceding compact argument then leaves some $\varepsilon_*>0$ such that all the conclusions hold for every $0<\varepsilon<\varepsilon_*$. For each such choice the same function \eqref{eq:scheme} works at every energy.}{先固定 $T$、含 $K_B$ 在内的种子、谱区间、截断函数与权重，再固定延拓常数和球的半径。第~\ref{sec:completion} 节对 $0<\varepsilon\le\bar{\varepsilon}$ 给出同一族解。高能论证在整个范围内选定 $S_1$。随后上述紧区间论证留下某个 $\varepsilon_*>0$，使所有结论对每个 $0<\varepsilon<\varepsilon_*$ 成立。每次这样选取后，同一函数 \eqref{eq:scheme} 在所有能量上均满足要求。}
+\bi{Set $T=17$. Fix the seed including $K_B$, the spectral intervals, cutoffs and weights, then the constants of the extension and the ball radius. Section~\ref{sec:completion} gives a single family of solutions for $0<\varepsilon\le\bar{\varepsilon}$. The high-energy argument fixes $S_1$ on this whole range. The preceding compact argument then leaves some $\varepsilon_*>0$ such that all the conclusions hold for every $0<\varepsilon<\varepsilon_*$. For each such choice the same function \eqref{eq:scheme} works at every energy.}{取 $T=17$。先固定含 $K_B$ 在内的种子、谱区间、截断函数与权重，再固定延拓常数和球的半径。第~\ref{sec:completion} 节对 $0<\varepsilon\le\bar{\varepsilon}$ 给出同一族解。高能论证在整个范围内选定 $S_1$。随后上述紧区间论证留下某个 $\varepsilon_*>0$，使所有结论对每个 $0<\varepsilon<\varepsilon_*$ 成立。每次这样选取后，同一函数 \eqref{eq:scheme} 在所有能量上均满足要求。}
 
 \bi{In detail, Lemmas~\ref{lem:seed-bank} and~\ref{lem:filter} and the lift \eqref{eq:lift} give the analytic requirements, including a common Hölder exponent for simultaneous limits on the specified banks. The reflection $t\leftrightarrow u$ removes the odd waves. Equations \eqref{eq:scalar-margin} and \eqref{eq:exact-margin} handle the even waves through $H$. Lemma~\ref{lem:bridge-first} covers the entire signed spectral interval, and the two estimates above cover $s\ge22$. Continuity at $4$ and $16$ follows from \eqref{eq:pi}. This proves \eqref{eq:unitary}, including the upper cap.}{具体而言，引理~\ref{lem:seed-bank} 和~\ref{lem:filter} 以及提升项 \eqref{eq:lift} 给出解析性要求，包括在指定岸上同时取极限时的共同 Hölder 指数。反射 $t\leftrightarrow u$ 使奇偏波消失。\eqref{eq:scalar-margin} 和 \eqref{eq:exact-margin} 处理截至 $H$ 的偶偏波。引理~\ref{lem:bridge-first} 覆盖整个带符号谱区间，上述两个估计覆盖 $s\ge22$。在 $4$ 和 $16$ 处的连续性由 \eqref{eq:pi} 得出。至此 \eqref{eq:unitary} 连同虚部上界均已证明。}
 
-\bi{Finally, from \eqref{eq:contour-forward} and \eqref{eq:optical},}{最后，由 \eqref{eq:contour-forward} 及 \eqref{eq:optical} 得}
+\bi{Choose one such $\varepsilon$. The forward correction is $o(s)$ by \eqref{eq:mass-formal}, so \eqref{eq:optical} and \eqref{eq:seed-limit} give}{选定一个这样的 $\varepsilon$。由 \eqref{eq:mass-formal}，前向修正为 $o(s)$，故由 \eqref{eq:optical} 和 \eqref{eq:seed-limit} 得}
 \begin{equation}\label{eq:optical-limit}
- \sigma_A(s)=\varepsilon\sigma_B(s)+O(\varepsilon^2s^{q_0-1}),\qquad
- \lim_{s\to\infty}\frac{\sigma_A(s)}{(\log s)^2}=\varepsilon c_B
+ \lim_{s\to\infty}\frac{\sigma_A(s)}{(\log s)^2}=\varepsilon c_B>0 .
 \end{equation}
-\bi{by \eqref{eq:seed-limit}. Take $c_*(T)=\varepsilon_*c_B$ for the fixed auxiliary choices, and $\varepsilon=c_A/c_B$. For example there is a finite $s_*>16$ for which $c_A/2\le\sigma_A(s)/(\log s)^2\le3c_A/2$ for every $s\ge s_*$.}{其中极限使用了 \eqref{eq:seed-limit}。对已固定的辅助选择，取 $c_*(T)=\varepsilon_*c_B$，再令 $\varepsilon=c_A/c_B$。例如，存在有限的 $s_*>16$，使得对一切 $s\ge s_*$ 都有 $c_A/2\le\sigma_A(s)/(\log s)^2\le3c_A/2$。}
+\bi{Apply the definition of the limit with tolerance $\varepsilon c_B/2$. This gives one $s_*>16$ for which \eqref{eq:target} holds with $c_-=\varepsilon c_B/2$ and $c_+=3\varepsilon c_B/2$ at every real $s\ge s_*$. The functions in the optical theorem and in the unitarity relations have the same bank values by construction.}{在极限定义中取容差 $\varepsilon c_B/2$，得到同一个 $s_*>16$，使得在每个实数 $s\ge s_*$ 上 \eqref{eq:target} 都成立，其中 $c_-=\varepsilon c_B/2$、$c_+=3\varepsilon c_B/2$。由构造可知，光学定理与酉性关系使用的是同一振幅的同一组边值。}
 \end{proof}

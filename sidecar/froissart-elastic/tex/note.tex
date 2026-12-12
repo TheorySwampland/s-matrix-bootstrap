@@ -1,55 +1,56 @@
-% A two-page note intended to stand on its own.
+% Standalone significance note.
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt plus 1pt minus 1pt}
 \setcounter{secnumdepth}{0}
-\section{\bi{What the example establishes}{这个例子说明了什么}}
+\section{精确弹性会降低总截面的最大增长阶吗？}
 
-\bi{Can the total cross section of a single crossing-symmetric amplitude grow like $(\log s)^2$ at every sufficiently large energy if every partial wave is exactly elastic at low energy? The accompanying paper gives an affirmative construction in the four-dimensional, identical-scalar class specified in \emph{Theoretical Physics Research Atlas}, Problem~61, Froissart growth with exact elastic unitarity (revision \texttt{a722fedb}). The point is the simultaneous imposition of the conditions on one amplitude.}{若要求低能区的每个偏波都精确满足弹性酉性，同一个交叉对称振幅的总截面能否在每个充分大的能量上都达到 $(\log s)^2$ 阶？所附论文在《理论物理研究图谱》第 61 题“Froissart growth with exact elastic unitarity”（版本 \texttt{a722fedb}）指定的四维全同标量振幅类中给出肯定构造。关键在于同一个振幅同时满足这些条件。}
+在四维全同有质量标量粒子散射中，Froissart 界把总截面的高能增长限制在 $(\log s)^2$ 阶。若再要求低能区的每个偏波都精确满足弹性酉性，这一增长阶是否仍然可以达到？所附论文在《理论物理研究图谱》第 61 题“Froissart growth with exact elastic unitarity”（版本 \texttt{a722fedb}）指定的解析函数类中证明，精确弹性并不降低这一增长阶。定理 2.2 对应已通过 Comparator 验收的存在命题。
 
-\bi{Take mass one, $s+t+u=4$, and $P_\ell(1)=1$. The amplitude $A$ is holomorphic when each of $s,t,u$ avoids $[4,\infty)$, invariant under permutations and compatible with complex conjugation. It obeys a global bound of order $(1+|s|+|t|)^{3/2}$. The limits on each bank are locally $1/8$-Hölder even at thresholds and double cuts. Use}{取质量为一，$s+t+u=4$，$P_\ell(1)=1$。在 $s,t,u$ 均避开 $[4,\infty)$ 的区域，振幅 $A$ 全纯，在通道置换下不变，且与复共轭相容。它满足 $(1+|s|+|t|)^{3/2}$ 阶的全局界。各岸极限局部具有 $1/8$ 阶 Hölder 正则性，包括阈值和双割线处。取}
+\section{同一个振幅须满足哪些条件}
+
+取质量为一，$s+t+u=4$。振幅 $A(s,t)$ 在三个变量均避开 $[4,\infty)$ 时全纯，在通道置换下不变，与复共轭相容，并在整个内域满足统一的多项式界。各岸上任意指定侧别的联合极限都存在，包括阈值与两条割线相交处。所有闭岸片共用一个正的局部 Hölder 指数。记能量上岸值为 $A_+$，取 $P_\ell(1)=1$，定义
 \begin{equation*}
- a_\ell(s)=\frac{\displaystyle\int_{4-s}^{0}A(s+i0,t)P_\ell(1+2t/(s-4))\,\dd t}{2\sqrt{s(s-4)}},
+ a_\ell(s)=\frac{\displaystyle\int_{4-s}^{0}A_+(s,t)P_\ell(1+2t/(s-4))\,\dd t}{2\sqrt{s(s-4)}},
  \qquad S_\ell=1+2ia_\ell .
 \end{equation*}
-
-\bi{For each fixed $T\in[16,17]$, Theorem~2.2 gives a family with $a_\ell(4)=0$ by continuity, vanishing odd waves, and}{对每个固定的 $T\in[16,17]$，定理 2.2 给出一族振幅。所有偏波连续趋于 $a_\ell(4)=0$，奇偏波恒为零，且有}
+对每个非负整数 $\ell$，偏波在 $4$ 处的右极限为零，在 $16$ 处连续。奇偏波恒为零。所有偏波满足
 \begin{equation*}
- |S_\ell(s)|=1 \quad (4<s\le T),\qquad
- |S_\ell(s)|<1\quad(s>T,\ \ell\ \text{\bi{even}{为偶数}}).
+ |S_\ell|=1\quad(4<s\le16),\qquad |S_\ell|\le1\quad(s>16).
 \end{equation*}
-\bi{Thus $T=16$ permits a strictly positive inelastic margin immediately above the required elastic interval. Taking $T=17$ shows that a delay is possible too. In either case all sufficiently small positive values of $c_A$ occur in}{因此，取 $T=16$ 时，在题设弹性区间上方立刻允许严格正的非弹性余量。取 $T=17$ 则说明可以延迟出现这一余量。两种情形下，下式中的 $c_A$ 都能取遍所有充分小的正数}
+存在实常数 $0<c_-\le c_+$ 和 $s_*>16$，使同一上岸值在每个实数 $s\ge s_*$ 处满足
 \begin{equation*}
- \lim_{s\to\infty}
- \frac{8\pi\,\Im A(s+i0,0)}{\sqrt{s(s-4)}\,(\log s)^2}
- =\lim_{s\to\infty}\frac{\sigma_A(s)}{(\log s)^2}=c_A .
+ c_-\le \frac{\sigma_A(s)}{(\log s)^2}
+ =\frac{8\pi\,\Im A_+(s,0)}{\sqrt{s(s-4)}\,(\log s)^2}
+ \le c_+ .
 \end{equation*}
-\bi{Lemma~2.3 gives the upper order for each amplitude in the class by splitting its forward sum at angular momentum of order $\sqrt{s}\log s$. The example therefore excludes a universal improvement to $o((\log s)^2)$ from these hypotheses alone.}{引理 2.3 在 $\sqrt{s}\log s$ 阶的角动量处分开前向求和，给出该函数类中每个振幅的增长上界。因此，单凭这些假设无法把上界普遍改进到 $o((\log s)^2)$。}
+论文引理 2.3 在 $\sqrt{s}\log s$ 阶的角动量处分开前向求和，直接证明该函数类的增长上界。因此，单凭这些假设，无法把普遍上界改进到 $o((\log s)^2)$。这个结论适用于每个充分大的能量，无须平均，也无须挑选能量子列。
 
-\section{\bi{Why the circle matters}{圆周条件为何重要}}
+\section{为什么前人的两类构造尚不能回答这一问题}
 
-\bi{The disk $|1+2ia|\le1$ is stable under multiplication by a real number in $(0,1)$. Every nonzero point of its boundary moves into the interior. Thus even a very small growing input needs an exact nonlinear correction to restore the circle. The correction brings the nearest transfer singularity down to $4$ and can outweigh the input at large angular momentum. Smallness in an absolute norm cannot settle this comparison.}{将偏波乘以 $(0,1)$ 内的实数会保持圆盘条件 $|1+2ia|\le1$，但圆周上每个非零点都会移入圆盘内部。因此，即便初始增长振幅很小，也需要精确的非线性修正才能恢复圆周条件。修正项把最近的转移奇点移至 $4$，在大角动量处可能压过初始振幅。仅凭绝对范数很小，无法完成这一比较。}
+\href{https://arxiv.org/pdf/hep-ph/0103283v1\#page=5}{Martin 和 Richard} 提出了这一兼容性问题。\href{https://arxiv.org/html/0801.4871v3\#S4.SS1}{Kupsch 的综述} 区分了 Atkinson 精确弹性但截面衰减的例子与 \href{https://doi.org/10.1007/BF02766694}{满足圆盘不等式的增长振幅}。直接把偏波乘以介于零和一之间的常数，会把圆周上每个非零点移进圆盘内部，从而丢失弹性等式。
 
-\bi{\href{https://arxiv.org/pdf/hep-ph/0103283v1\#page=5}{Martin and Richard} formulated the compatibility question. \href{https://arxiv.org/html/0801.4871v3\#S4.SS1}{Kupsch's review} separates Atkinson's exactly elastic examples with decreasing cross sections from \href{https://doi.org/10.1007/BF02766694}{Kupsch's growing amplitudes} satisfying the disk inequalities. \href{https://arxiv.org/pdf/0812.0680v3\#page=3}{Martin} proposed a small-coupling dispersive iteration. The paper supplies a particular iteration and estimates for both its convergence and the infinite family of disk constraints.}{\href{https://arxiv.org/pdf/hep-ph/0103283v1\#page=5}{Martin 和 Richard} 提出这一兼容性问题。\href{https://arxiv.org/html/0801.4871v3\#S4.SS1}{Kupsch 的综述} 区分了 Atkinson 满足精确弹性且截面衰减的构造与 \href{https://doi.org/10.1007/BF02766694}{Kupsch 满足圆盘不等式的增长振幅}。\href{https://arxiv.org/pdf/0812.0680v3\#page=3}{Martin} 提出了小耦合色散迭代的思路。本文给出具体的迭代，并分别证明收敛性和无穷多个圆盘条件。}
+\href{https://arxiv.org/pdf/0812.0680v3\#page=3}{Martin} 建议在小耦合下迭代求出色散修正。困难在于，修正使最近的转移奇点降至 $4$，其高自旋偏波可能压过初始输入。即使能证明迭代收敛，仍须逐一控制无穷多个偏波相对于酉性圆周的位置。
 
 \clearpage
-\section{\bi{How the construction controls every spin}{构造如何控制全部自旋}}
+\section{构造如何同时控制增长与全部偏波}
 
-\bi{Write $A=\varepsilon B+C$ with a growing seed $B$ real through $T$. A quadratic equation in the discontinuities fixes the part of the double spectrum required by elasticity. The Legendre function of the second kind converts its projection into $|a_\ell|^2$ for every even $\ell\ge2$. Two subtractions leave a separate S-wave equation. Solving it inside the spectral iteration includes its effect on the real parts of all higher waves. The coupled map contracts in a weighted Hölder space which tracks both variables at once.}{写成 $A=\varepsilon B+C$，其中种子振幅 $B$ 随能量增长，在 $T$ 及以下的物理区取实值。不连续性满足的二次方程确定弹性条件所要求的那部分双谱。通过第二类 Legendre 函数，二次项的投影化为每个偶数 $\ell\ge2$ 的 $|a_\ell|^2$。两次减除留下单独的 S 波方程。在谱迭代内部解出它，才能把它对所有高阶偏波实部的影响也纳入计算。耦合映射在同时控制两个变量的加权 Hölder 空间上构成压缩映射。}
+把最终振幅写成 $A=\varepsilon B+C$。形式证明采用的种子 $B$ 由阈值为 $17$ 的正背景和阈值为 $19$ 的光学项组成。光学项使用平方根的指数函数，并按两个独立均匀变量之和给出的三角分布作平均。比较不同幂次对应的正测度，可以控制直接项每个角投影的实部和虚部。两个阈值之间的间隔允许在同一个完整椭圆上估计交叉项，再由背景吸收部控制误差。
 
-\bi{The essential freedom lies outside the elastic strip. A signed density on a disjoint interval cancels a logarithmically increasing number of terms in a conformal expansion. The low-energy jump is unchanged. The remaining kernel factors into terms with nonnegative Legendre projections, despite the signs in the added density. At zero transfer this reduces the high-energy correction to $O(\varepsilon^2 s^{0.98})$, leaving the positive limiting coefficient of $\varepsilon B$ intact.}{关键的自由度在弹性带之外。在分离的区间上引入带符号密度，消去共形展开中随能量对数增长的若干项。低能跳跃保持不变。虽然附加密度有正有负，剩下的核仍可分解为 Legendre 投影非负的项。在零转移处，高能修正由此降至 $O(\varepsilon^2 s^{0.98})$，从而保留 $\varepsilon B$ 的正极限系数。}
+要使偏波在弹性区内精确落在圆周上，还须求出修正项 $C$。低能双重不连续性服从二次积分方程。第二类 Legendre 函数的乘积公式把二次项的投影化为同一振幅每个二阶及以上偶偏波的模方。两次减除留下单独的 S 波方程。在每轮谱迭代中先解出该方程，再把它对实部的影响送回同一个转移跳跃。这样，零阶与高阶使用的是同一个解。
 
-\bi{The argument for large spin uses two features of the same correction. Integrating along an angular ellipse with fixed transfer vertex $21/20$ retains the factor $1/s$ from projection. A positive moment estimate on the real segment gives a lower bound on absorption for every even wave. Together they imply, with constants independent of spin and of $0<\varepsilon\le\bar{\varepsilon}$,}{大自旋论证用到了同一个修正项的两个性质。沿转移顶点固定为 $21/20$ 的角椭圆积分，保留了投影中的 $1/s$ 因子。实线段上的正矩估计则给出每个偶偏波的吸收下界。两者合用，可得下式，其中常数与自旋及 $0<\varepsilon\le\bar{\varepsilon}$ 无关}
+在与弹性带分离的区间上引入带符号的谱密度，消去共形展开中随能量对数增长的若干项。这一步保留了低能跳跃。余项的正分解保证经物理投影后仍有吸收下界。另一方面，在转移顶点为 $21/20$ 的椭圆上积分振幅的模，保住了投影中的 $1/s$ 因子。两者结合，对所有偶自旋和初步选定的 $0<\varepsilon\le\bar{\varepsilon}$ 一致得到
 \begin{equation*}
- \sup_{\ell\in 2\mathbb{Z}_{\ge0}}
  \frac{|a_\ell[C](s)|^2}{\Im a_\ell[C](s)}
- \ \lesssim\ \bar{\varepsilon}^2(\log s)^2s^{-1/1000}
+ \ \lesssim\ \bar{\varepsilon}^2(\log s)^4s^{-1/1000}
  \exp\!\left(C_4\sqrt{\log s}\right)
  \ \longrightarrow\ 0 .
 \end{equation*}
-\bi{One can therefore fix the onset of the high-energy estimate before the final choice of coupling. On the remaining compact interval, elasticity near the two-particle threshold forces a second lower bound of order $\varepsilon^4$. This is the same power as the square of the correction. The exponential comparison then handles all but finitely many waves, which are controlled by the seed.}{因此可以先固定高能估计的起点，最后再选耦合常数。在余下的紧能区间内，双粒子阈值附近的弹性等式强制给出另一条 $\varepsilon^4$ 阶下界，恰与修正项的模方同阶。指数比较随后处理除有限多个以外的全部偏波，余下的由种子控制。}
+因而可以先固定高能起点。在剩余的紧能区间内，双粒子阈值附近的 S 波弹性等式又强制给出 $\varepsilon^4$ 阶的吸收下界，恰好与修正的模方同阶。最后缩小一次耦合上限，就能对全部能量和自旋选定同一个正耦合参数。
 
-\section{\bi{Interpretation and verification}{物理含义与核验范围}}
+\section{核验范围与物理含义}
 
-\bi{The coefficient is small and need not be optimal. The result concerns a single four-point function. It gives neither the amplitudes for additional particles nor a local quantum field theory. A \href{https://doi.org/10.1103/8dqf-qpd6}{finite-energy bound on an averaged cross section} addresses a different observable, and \href{https://arxiv.org/html/2612.00234v1\#S3.SS2}{locality constraints on multiparticle cuts} contain additional information about production.}{系数很小，未必最优。结果限于一个四点函数，未给出额外粒子的产生振幅或局域量子场论。\href{https://doi.org/10.1103/8dqf-qpd6}{有限能量下的平均截面界} 研究的是另一种观测量，\href{https://arxiv.org/html/2612.00234v1\#S3.SS2}{多粒子割的局域性约束} 则含有关于粒子产生的额外信息。}
+证明版本 \texttt{be6f0d33} 与题面版本 \texttt{72201c4d} 的声明一致，无附加假设。归档的 Comparator 判定为 \texttt{accepted}，声明比对、公理检查和 Lean 默认内核复核均成功。原核验在 macOS 上无沙箱运行，使用增量构建后独立生成的解答与题面导出。比较程序内部的依赖解析、两次构建与两次导出均标为跳过。没有从空环境重建，也没有运行可选外部内核。
 
-\bi{The written proof awaits independent review. The accompanying Lean material contains compiled kernel and projection identities and a conditional assembly for $T=17$. The concrete seed, coupled spectral solution and uniform analytic estimates have not all been supplied as formal inputs. There is no Comparator acceptance of the existence theorem.}{纸面证明尚待独立审阅。所附 Lean 材料含已编译的核与投影恒等式，以及 $T=17$ 的条件合成定理。具体种子、耦合谱方程的解和一致解析估计尚未全部构造成形式化输入。存在定理尚未通过 Comparator 验收。}
+证明中弹性等式延至 $17$。设种子的极限系数为 $c_B$，则修正后 $\sigma_A(s)/(\log s)^2$ 的通常极限为 $\varepsilon c_B>0$，从而得到题设双边界。论文另行证明弹性端点可在 $[16,17]$ 中选取、超过所选端点的每个偶偏波均严格进入圆盘，以及一段小正系数均可达到。上述加强与附录的旧光学公式均不在原声明的验收范围内。
+
+结果确定增长阶，仍留下最优系数问题。\href{https://doi.org/10.1103/8dqf-qpd6}{有限能量下平均截面的上界} 针对另一观测量，\href{https://arxiv.org/html/2612.00234v1\#S3.SS2}{多粒子割的局域性约束} 则使用额外的粒子产生信息。本文构造限于一个四点函数，未给出完整的多粒子散射矩阵或局域量子场论。

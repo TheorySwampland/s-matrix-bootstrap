@@ -25,23 +25,25 @@
 
 \subsection{\bi{Extension of the light density}{轻谱密度的延拓}}
 
-\bi{Take any fixed $16\le T\le17$. Fix $R>0$ and work on the ball $\|q\|_{\mathcal{X}}\le R\varepsilon^2$. Write $f_y(x)=q(x,y)/W(x,y)$. Choose a smooth cutoff $0\le\chi\le1$ equal to zero for $y\le S_c$ and one for $y\ge Y_H$. Take $M\ge1$, a smooth nonnegative cutoff $\rho_L$ on $[H,L]$ equal to one at $H$ and zero near $L$, and a nonzero nonnegative $\psi\in C_c^\infty((H,L))$. Set}{任取固定的 $16\le T\le17$。固定 $R>0$，考虑球 $\|q\|_{\mathcal{X}}\le R\varepsilon^2$，记 $f_y(x)=q(x,y)/W(x,y)$。取光滑截断函数 $0\le\chi\le1$，在 $y\le S_c$ 时为零，在 $y\ge Y_H$ 时为一。取 $M\ge1$，在 $[H,L]$ 上取非负光滑截断函数 $\rho_L$，使其在 $H$ 处为一，在 $L$ 附近为零。再取非零的非负函数 $\psi\in C_c^\infty((H,L))$。令}
+\bi{Fix $R>0$ and work on the ball $\|q\|_{\mathcal{X}}\le M=R\varepsilon^2$. Write $f_y(x)=q(x,y)/W(x,y)$. Let $G_{a,b}$ be a smooth nondecreasing transition from zero on $(-\infty,a]$ to one on $[b,\infty)$, obtained by rescaling a single transition on $[0,1]$. Use}{固定 $R>0$，考虑球 $\|q\|_{\mathcal{X}}\le M=R\varepsilon^2$。记 $f_y(x)=q(x,y)/W(x,y)$。以 $G_{a,b}$ 表示光滑单调不减的过渡函数，它在 $(-\infty,a]$ 上为零，在 $[b,\infty)$ 上为一，由同一个 $[0,1]$ 上的过渡函数缩放得到。取}
 \begin{align*}
-g_y(x)&=
-\begin{cases}
-f_y(x),&4\le x\le T,\\
-f_y(T)+M R\varepsilon^2\chi(y)(x-T)^\mu,&T<x\le H,\\
-\rho_L(x)g_y(H),&H<x\le L,
-\end{cases}\\
-\widetilde{f}_y(x)&=g_y(x)+\Lambda R\varepsilon^2\chi(y)\psi(x),\qquad
-\sigma_y(x)=W(x,y)\widetilde{f}_y(x).
+ \chi(y)&=G_{\log S_c,\log Y_H}(\log y),&
+ \vartheta_0(x)&=1-G_{H,141/8}(x),\\
+ \psi(x)&=G_{282/16,283/16}(x)\big(1-G_{285/16,286/16}(x)\big).
 \end{align*}
-
-\bi{The constant $\Lambda>0$ will be fixed uniformly for the ball. Extend all light profiles by zero outside $[4,L]$. For $y\le Y_H$ the support condition forces $f_y=0$. Thus $\|g_y\|_{C^\mu(\mathbb{R})}\lesssim R\varepsilon^2\chi(y)$. The pieces match at $T,H$ and vanish at the outer endpoints. These properties hold for energy differences as well, so the bounded extension by endpoint evaluation gives}{常数 $\Lambda>0$ 将对整个球统一选取。将轻谱上的函数在 $[4,L]$ 外延零。支撑条件保证 $y\le Y_H$ 时 $f_y=0$，从而 $\|g_y\|_{C^\mu(\mathbb{R})}\lesssim R\varepsilon^2\chi(y)$。各段在 $T,H$ 处衔接，在外侧两端点消失。能量差分也有这些性质，故利用端点取值作有界延拓得到}
+\bi{Thus $\vartheta_0=1$ through $H$ and the support of $\psi$ begins above $H$. In particular $\psi$ is one on $[283/16,285/16]$. For $4\le x\le L$ define}{于是直至 $H$ 都有 $\vartheta_0=1$，而 $\psi$ 的支撑起点大于 $H$。特别地，$\psi$ 在 $[283/16,285/16]$ 上为一。对 $4\le x\le L$ 定义}
+\begin{align*}
+ g_y(x)&=\chi(y)\vartheta_0(x)\big[f_y(\min(x,T))+M(x-T)_+^\mu\big],\\
+ \widetilde{f}_y(x)&=g_y(x)+\Lambda M\chi(y)\psi(x),\qquad
+ \sigma_y(x)=W(x,y)\widetilde{f}_y(x).
+\end{align*}
+\bi{Fix $\Lambda>0$ uniformly on the ball as below. All profiles are extended by zero outside this interval. Since $f_y=0$ for $y\le Y_H$, the switch multiplying $f_y$ has no effect and $\|g_y\|_{C^\mu}\lesssim M\chi(y)$. Both endpoints vanish, so the zero extension preserves Hölder estimates. Set $\rho=\mu/2$ for a general state. With $\Delta=|\log(y'/y)|\le1$ the separate and rectangular bounds following \eqref{eq:mixed} yield}{下文将为整个球统一选取 $\Lambda>0$。所有轻谱函数在此区间外延零。因 $y\le Y_H$ 时 $f_y=0$，乘在 $f_y$ 上的开关不改变其值，且 $\|g_y\|_{C^\mu}\lesssim M\chi(y)$。在两端点函数均消失，故延零保持 Hölder 估计。对一般状态置 $\rho=\mu/2$。当 $\Delta=|\log(y'/y)|\le1$ 时，由 \eqref{eq:mixed} 及其后的单向界和矩形差界得到}
 \begin{equation}\label{eq:filter-profile}
-\|\widetilde{f}\|_{C^\mu_{\log y}(C^\mu(\mathbb{R}))}
-\lesssim \mathfrak{m},\qquad \mathfrak{m}=\|q\|_{\mathcal{X}}+R\varepsilon^2.
+ \|\widetilde{f}_y\|_{C^\mu}\lesssim\mathfrak{m},\quad
+ \|\widetilde{f}_{y'}-\widetilde{f}_y\|_{C^\rho}\lesssim\mathfrak{m}\Delta^\mu,\qquad
+ \mathfrak{m}=\|q\|_{\mathcal{X}}+M .
 \end{equation}
+\bi{Here evaluation at $\min(x,T)$ preserves both estimates, and $\chi$ is Lipschitz in $\log y$. If also $\|\widehat{q}\|_{C^\mu_z(C^\mu_x)}\lesssim M$, all row estimates below hold with $\rho=\mu$. We use this improvement only after constructing a solution.}{这里在 $\min(x,T)$ 处取值保持两种估计，且 $\chi$ 关于 $\log y$ 为 Lipschitz 连续。若另有 $\|\widehat{q}\|_{C^\mu_z(C^\mu_x)}\lesssim M$，则以下所有行估计均可取 $\rho=\mu$。这一加强只在构造出解之后使用。}
 
 \bi{All linear size estimates below with right side proportional to $\mathfrak{m}$ hold for differences at fixed $R,\varepsilon$ with $\mathfrak{m}$ replaced by $\|q-q'\|_{\mathcal{X}}$. Indeed the added profiles are fixed and cancel in differences. On the cone $q(x,y)\ge0$ for $x\le T$ one has $\sigma_y\ge0$ throughout. Moreover, throughout the ball,}{下文中正比于 $\mathfrak{m}$ 的线性大小估计，对固定 $R,\varepsilon$ 时两个输入的差也成立，只需将 $\mathfrak{m}$ 换为 $\|q-q'\|_{\mathcal{X}}$，因为附加的函数固定，在作差时抵消。在 $x\le T$ 时满足 $q(x,y)\ge0$ 的锥内，处处有 $\sigma_y\ge0$。此外，在整个球上均有}
 \begin{equation}\label{eq:filter-majorant}
@@ -76,7 +78,7 @@ K_j(x,t)
 \end{align}
 \bi{Both identities hold up to either heavy bank and away from the pole $t=x$. In particular no infinite series on the unit circle is required.}{两个恒等式在 $t=x$ 的极点之外一直成立到重割线两岸，无需在单位圆上展开无穷级数。}
 
-\bi{For $y\ge Y$ put $\nu_y=6+\kappa\log(y/Y)$, $n=\lfloor\nu_y\rfloor$. Let $\Omega$ be a fixed smooth increasing interpolation on $[0,1]$ from zero to one, flat at both endpoints. Give the degrees $n,n+1$ weights $\lambda_n(y)=1-\Omega(\nu_y-n)$ and $\lambda_{n+1}(y)=\Omega(\nu_y-n)$, all other weights being zero. These weights are uniformly Lipschitz in $\log y$, including at integer transitions. Define the rows}{对 $y\ge Y$，令 $\nu_y=6+\kappa\log(y/Y)$，$n=\lfloor\nu_y\rfloor$。在 $[0,1]$ 上固定从零递增到一、两端各阶导数均为零的光滑插值函数 $\Omega$。赋予次数 $n,n+1$ 权重 $\lambda_n(y)=1-\Omega(\nu_y-n)$ 和 $\lambda_{n+1}(y)=\Omega(\nu_y-n)$，其余权重为零。各权重关于 $\log y$ 一致 Lipschitz，在次数切换处也成立。定义谱行}
+\bi{For $y\ge Y$ let $n=6+\lfloor\kappa\log y\rfloor$ and $\vartheta=\kappa\log y-\lfloor\kappa\log y\rfloor$. Use the affine weights $\lambda_n(y)=1-\vartheta$, $\lambda_{n+1}(y)=\vartheta$ and zero for all other degrees. Each weight as a function of $\log y$ is uniformly Lipschitz, also at the knots. Define}{对 $y\ge Y$ 取 $n=6+\lfloor\kappa\log y\rfloor$ 及 $\vartheta=\kappa\log y-\lfloor\kappa\log y\rfloor$。令线性插值权重为 $\lambda_n(y)=1-\vartheta$、$\lambda_{n+1}(y)=\vartheta$，其余各阶权重均为零。每个权重关于 $\log y$ 一致 Lipschitz 连续，在分段的节点处也成立。定义}
 \begin{equation}\label{eq:filter-row}
 E_{y,j}(t)=\frac{1}{\pi}\int_4^L \sigma_y(x)K_j(x,t)\,\dd x,\qquad
 E_y(t)=\sum_j\lambda_j(y)E_{y,j}(t).
@@ -96,25 +98,26 @@ r(b^\dagger)^{-j}\Pi_\ell\left(\frac{r(t)^j}{b^\dagger-t}\right)\ \ge\ 0.
 \begin{equation*}
 \mathcal{T}_j^\pm F(x)=\mathcal{H} F(x\pm i0)+\frac{1}{\pi}\int_4^L\mathcal{R}_j(\xi,x)F(\xi)\,\dd\xi.
 \end{equation*}
-\bi{Its domain consists of $C^\mu$ profiles supported in $[4,L]$ with the norm of their zero extension. The regular kernel and its $x$ derivative are bounded uniformly in $j$ since $r(L)<1$. By Lemma~\ref{lem:filter-cauchy} the operator into $C^\mu([4,L])$ has uniformly bounded norm. Put $\delta_j(y)=\kappa\log y-j$. Passing to the bank in \eqref{eq:filter-factor} gives the exact conjugation}{其定义域由支撑在 $[4,L]$ 内的 $C^\mu$ 函数组成，取延零后的范数。由 $r(L)<1$，正则核及其对 $x$ 的导数关于 $j$ 一致有界。根据引理~\ref{lem:filter-cauchy}，该算子到 $C^\mu([4,L])$ 的范数一致有界。令 $\delta_j(y)=\kappa\log y-j$。在 \eqref{eq:filter-factor} 中取边值得到精确的共轭公式}
+\bi{For either exponent $\alpha=\mu,\rho$ take the norm of the zero extension of a $C^\alpha$ profile supported in $[4,L]$. The regular kernel and its $x$ derivative are bounded uniformly in $j$ since $r(L)<1$. Lemma~\ref{lem:filter-cauchy} therefore bounds these operators into $C^\alpha([4,L])$ uniformly. Put $\delta_j(y)=j-\kappa\log y$. Passing to the bank in \eqref{eq:filter-factor} gives}{对 $\alpha=\mu,\rho$ 两个指数，分别取支撑于 $[4,L]$ 的 $C^\alpha$ 函数延零后的范数。由于 $r(L)<1$，正则核及其对 $x$ 的导数关于 $j$ 一致有界。根据引理~\ref{lem:filter-cauchy}，这些算子到 $C^\alpha([4,L])$ 的范数一致有界。令 $\delta_j(y)=j-\kappa\log y$。在 \eqref{eq:filter-factor} 中取边值得到}
 \begin{equation}\label{eq:filter-light}
 \frac{E_{y,j}(x\pm i0)}{W(x,y)}
-=r(x)^{-\delta_j(y)}
-\mathcal{T}_j^\pm\bigl(r^{\delta_j(y)}\widetilde{f}_y\bigr)(x).
+=r(x)^{\delta_j(y)}
+\mathcal{T}_j^\pm\bigl(r^{-\delta_j(y)}\widetilde{f}_y\bigr)(x).
 \end{equation}
 \bi{Indeed one takes $r(t)^j$ outside the integral before taking the limit and uses $W(\xi,y)/W(x,y)=(r(\xi)/r(x))^{\kappa\log y}$. In particular $\Im E_y(x+i0)=\sigma_y(x)$.}{具体地，先将 $r(t)^j$ 提至积分号外，再取极限，并用 $W(\xi,y)/W(x,y)=(r(\xi)/r(x))^{\kappa\log y}$。特别地，$\Im E_y(x+i0)=\sigma_y(x)$。}
 
-\bi{The exponents $\delta_j(y)$ of active degrees stay in a fixed compact interval. There the multipliers $r^{\pm\delta}$ are uniformly bounded and Lipschitz in $\delta$ with values in $C^1([4,L])$. For $|\log(y'/y)|\le1$ the union of the two active sets contains at most four degrees. For each of them the exponents at both energies stay in a fixed enlarged interval. Taking the difference at each fixed $j$, with absent weights set to zero, uses only the multiplier bounds, the Lipschitz weights and \eqref{eq:filter-profile}. This gives the full mixed estimate}{有效次数对应的指数 $\delta_j(y)$ 落在固定紧区间内。在该区间上，乘子 $r^{\pm\delta}$ 作为 $C^1([4,L])$ 值函数一致有界且关于 $\delta$ 为 Lipschitz 连续。若 $|\log(y'/y)|\le1$，两组有效次数的并集至多含四项，每一项在两个能量处的指数均落在固定的稍大区间内。逐个固定 $j$ 作差，缺项的权重置零，只需用到乘子估计、权重的 Lipschitz 性和 \eqref{eq:filter-profile}，便得到完整的混合估计}
+\bi{Active degrees have $5\le\delta_j(y)\le7$. On any fixed enlargement of this interval $r^{\pm\delta}$ is bounded and Lipschitz in $\delta$ with values in $C^1([4,L])$. The union of the active sets at two energies with $\Delta\le1$ contains at most four degrees. Compare the two terms at each fixed $j$, setting absent weights to zero. Apply \eqref{eq:filter-profile} with exponent $\mu$ for a single row and $\rho$ for a difference. For $A_y^\pm(x)=E_y(x\pm i0)/W(x,y)$ this gives}{有效次数满足 $5\le\delta_j(y)\le7$。在这一范围的任一固定紧扩张上，$r^{\pm\delta}$ 作为 $C^1([4,L])$ 值函数有界且关于 $\delta$ 为 Lipschitz 连续。若 $\Delta\le1$，两个能量处的有效次数合起来至多有四个。逐个固定 $j$ 作差，缺项的权重置零。在 \eqref{eq:filter-profile} 中对单行取指数 $\mu$，对行差取指数 $\rho$。记 $A_y^\pm(x)=E_y(x\pm i0)/W(x,y)$，得到}
 \begin{equation}\label{eq:filter-mixed}
-\left\|\frac{E_y(\,\cdot\,\pm i0)}{W(\,\cdot\,,y)}\right\|_{C^\mu_{\log y}(C^\mu([4,L]))}\lesssim\mathfrak{m} .
+ \|A_y^\pm\|_{C^\mu}\lesssim\mathfrak{m},\qquad
+ \|A_{y'}^\pm-A_y^\pm\|_{C^\rho}\lesssim\mathfrak{m}\Delta^\mu .
 \end{equation}
 \bi{Extension by zero through $Y$ is valid because the rows vanish through $S_c>Y$.}{由于谱行直至 $S_c>Y$ 均为零，故可跨过 $Y$ 延零。}
 
-\bi{To fix $\Lambda$, use \eqref{eq:filter-light} first with $g_y$ alone. On $[4,T]$ the normalized result has modulus at most $C_0 R\varepsilon^2\chi(y)$. With $\psi$ alone it is real and bounded below by a constant $c_0>0$, uniformly in the active degrees. Indeed $\xi>x$ on the support of $\psi$, the regular kernel is nonnegative there, and $(r(\xi)/r(x))^{\delta_j(y)}/(\xi-x)$ has a positive lower bound. Choose $\Lambda c_0\ge3C_0$. Then for the whole ball}{为选取 $\Lambda$，先在 \eqref{eq:filter-light} 中只代入 $g_y$。在 $[4,T]$ 上，归一化后的结果模长至多为 $C_0 R\varepsilon^2\chi(y)$。只代入 $\psi$ 时结果为实数，且对所有有效次数有一致下界 $c_0>0$。事实上，在 $\psi$ 的支撑上 $\xi>x$，正则核非负，且 $(r(\xi)/r(x))^{\delta_j(y)}/(\xi-x)$ 有正下界。取 $\Lambda c_0\ge3C_0$，则在整个球上有}
+\bi{To fix $\Lambda$, use \eqref{eq:filter-light} first with $g_y$ alone. On $[4,T]$ the normalized result has modulus at most $C_0 R\varepsilon^2\chi(y)$. With $\psi$ alone it is real and bounded below by a constant $c_0>0$, uniformly in the active degrees. Indeed $\xi>x$ on the support of $\psi$, the regular kernel is nonnegative there, and $(r(\xi)/r(x))^{-\delta_j(y)}/(\xi-x)$ has a positive lower bound. Choose $\Lambda c_0\ge C_0$. Then for the whole ball}{为选取 $\Lambda$，先在 \eqref{eq:filter-light} 中只代入 $g_y$。在 $[4,T]$ 上，归一化后的结果模长至多为 $C_0 R\varepsilon^2\chi(y)$。只代入 $\psi$ 时结果为实数，且对所有有效次数有一致下界 $c_0>0$。事实上，在 $\psi$ 的支撑上 $\xi>x$，正则核非负，且 $(r(\xi)/r(x))^{-\delta_j(y)}/(\xi-x)$ 有正下界。取 $\Lambda c_0\ge C_0$，则在整个球上有}
 \begin{equation}\label{eq:filter-sector}
-\Re E_y(x+i0)\ge2|\Im E_y(x+i0)|,\qquad 4\le x\le T.
+\Re E_y(x+i0)\ge0,\qquad 4\le x\le T.
 \end{equation}
-\bi{On the cone $\Im E_y(x+i0)\ge0$. Every nonzero value has argument in $[0,\arctan(1/2)]$.}{在锥内有 $\Im E_y(x+i0)\ge0$，故所有非零值的辐角均落在 $[0,\arctan(1/2)]$ 内。}
+\bi{On the cone $\Im E_y(x+i0)=\sigma_y(x)\ge0$. Hence all these values lie in the closed first quadrant. This is all that is needed for the real part of the quadratic kernel.}{在锥内有 $\Im E_y(x+i0)=\sigma_y(x)\ge0$。故这些值均在闭第一象限内，这已足以控制二次核中的实部。}
 
 \subsection{\bi{The signed density and the two growth estimates}{带符号密度与两种增长估计}}
 
@@ -123,11 +126,11 @@ r(b^\dagger)^{-j}\Pi_\ell\left(\frac{r(t)^j}{b^\dagger-t}\right)\ \ge\ 0.
 \eta_y(\xi)&=-\sum_{k\ge1}\left(\sum_{j\ge k}\lambda_j(y)\right)c_k(y)\sin(k\theta(\xi)),\\
 c_k(y)&=\frac{1}{\pi}\int_4^L\beta_k(x)\sigma_y(x)\,\dd x.
 \end{align*}
-\bi{The sum is finite and no sign is prescribed there. Take $\eta_y=0$ for $4\le y<Y$. In what follows $\|E\|_\pm$ denotes the larger of the bounded $C^\mu$ norms on the two closed half-planes, using the corresponding traces. With $P=3/2$ and $\Delta=|\log(y'/y)|\le1$, we claim}{该和只有有限项，此处不限定符号。对 $4\le y<Y$ 置 $\eta_y=0$。以下用 $\|E\|_\pm$ 表示按各自边值在两个闭半平面上取有界 $C^\mu$ 范数后所得的较大值。取 $P=3/2$，令 $\Delta=|\log(y'/y)|\le1$，则有}
+\bi{The sum is finite and no sign is prescribed there. Take $\eta_y=0$ for $4\le y<Y$. Write $\|E\|_{\pm,\alpha}$ for the larger of the bounded $C^\alpha$ norms on the two closed half-planes, with their respective traces. With $P=3/2$ and $\Delta=|\log(y'/y)|\le1$, we claim}{和式有限，此处对符号没有限制。对 $4\le y<Y$ 置 $\eta_y=0$。记 $\|E\|_{\pm,\alpha}$ 为使用各自边值在两个闭半平面上取有界 $C^\alpha$ 范数后所得的较大值。取 $P=3/2$、$\Delta=|\log(y'/y)|\le1$，则有}
 \begin{align}
-\|\eta_y\|_{C^\mu(\mathbb{R})}+\|E_y\|_\pm
+\|\eta_y\|_{C^\mu(\mathbb{R})}+\|E_y\|_{\pm,\mu}
 &\lesssim\mathfrak{m} y^P,\nonumber\\
-\|\eta_{y'}-\eta_y\|_{C^\mu(\mathbb{R})}+\|E_{y'}-E_y\|_\pm
+\|\eta_{y'}-\eta_y\|_{C^\rho(\mathbb{R})}+\|E_{y'}-E_y\|_{\pm,\rho}
 &\lesssim\mathfrak{m} y^P \Delta^\mu.
 \label{eq:filter-global}
 \end{align}
@@ -173,7 +176,7 @@ C_2(s,t)=\sum_{\substack{1\le i,j\le3\\ i\ne j}}\mathcal{F}(s_i,s_j).
 \begin{equation*}
 |C_2(s,t)|\lesssim\mathfrak{m}(1+|s|+|t|)^{3/2}.
 \end{equation*}
-\bi{Its bank values exist under arbitrary approaches from the specified sides, with $C^\mu$ norms on compact bank pieces bounded by $C_K\mathfrak{m}$. The transfer discontinuities $F_2^\pm(x,v)=\Abs_v C_2(x\pm i0,v)$, $4\le x\le H$, $v\ge4$, satisfy}{沿指定侧任意趋近时，其边值均存在，且在每一岸的各紧集上的 $C^\mu$ 范数至多为 $C_K\mathfrak{m}$。转移变量的不连续性 $F_2^\pm(x,v)=\Abs_v C_2(x\pm i0,v)$ 在 $4\le x\le H$、$v\ge4$ 上满足}
+\bi{Its bank values exist under arbitrary approaches from the specified sides, with $C^\rho$ norms on compact bank pieces bounded by $C_K\mathfrak{m}$. The transfer discontinuities $F_2^\pm(x,v)=\Abs_v C_2(x\pm i0,v)$, $4\le x\le H$, $v\ge4$, satisfy}{沿指定侧任意趋近时，其边值均存在，且在每一岸的各紧集上的 $C^\rho$ 范数至多为 $C_K\mathfrak{m}$。转移变量的不连续性 $F_2^\pm(x,v)=\Abs_v C_2(x\pm i0,v)$ 在 $4\le x\le H$、$v\ge4$ 上满足}
 \begin{equation*}
 \|F_2^\pm(q)\|_{\mathcal{B}}\lesssim\mathfrak{m},\qquad
 \|F_2^\pm(q)-F_2^\pm(q')\|_{\mathcal{B}}\lesssim\|q-q'\|_{\mathcal{X}}.
@@ -184,7 +187,7 @@ C_2(s,t)=\sum_{\substack{1\le i,j\le3\\ i\ne j}}\mathcal{F}(s_i,s_j).
 \begin{proof}
 \bi{By \eqref{eq:filter-global}, the integrand of $\mathcal{F}$ on interior compact sets has tail $O_K(\mathfrak{m} y^{P-3})$, with $1<P=3/2<2$. Normal convergence gives holomorphy. Reality of the density gives Hermitian analyticity, and summation gives crossing symmetry.}{由 \eqref{eq:filter-global}，$\mathcal{F}$ 的被积函数在内部紧集上的尾部为 $O_K(\mathfrak{m} y^{P-3})$，其中 $1<P=3/2<2$。正规收敛给出全纯性。密度为实保证厄米解析性，求和保证交叉对称性。}
 
-\bi{Fix a closed half-plane for $t$ and take values in its Banach space of bounded $C^\mu$ functions. For $|s|\le S$, $S\ge Y$, split $E_y/y^2$ by a smooth cutoff equal to one on $[Y,S+1]$ and zero for sufficiently large $y$. The compact piece extended by zero below $Y$ is $C^\mu$ by \eqref{eq:filter-global}. Apply Lemma~\ref{lem:filter-cauchy} in $s$ and multiply by $s^2$. The remaining integral and its $s$ derivative converge uniformly by the same tail bound. This gives local $C^\mu$ control in $s$ on either closed half-plane with values in the indicated space in $t$. In particular the two variables may approach their banks simultaneously.}{固定 $t$ 的一个闭半平面，取值空间为其上有界 $C^\mu$ 函数组成的 Banach 空间。对 $|s|\le S$、$S\ge Y$，将 $E_y/y^2$ 用光滑截断函数分成两部分。截断函数在 $[Y,S+1]$ 上为一，在充分大的 $y$ 处为零。由 \eqref{eq:filter-global}，紧支撑部分在 $Y$ 以下延零后为 $C^\mu$。对变量 $s$ 应用引理~\ref{lem:filter-cauchy}，再乘以 $s^2$。其余积分及其对 $s$ 的导数由同一尾界一致收敛。这样就在 $s$ 的任一闭半平面上得到以上述 $t$ 函数空间为值域的局部 $C^\mu$ 估计，尤其允许两个变量同时趋近各自的割线。}
+\bi{Fix a closed half-plane for $t$ and take values in its Banach space of bounded $C^\rho$ functions. For $|s|\le S$, $S\ge Y$, split $E_y/y^2$ by a smooth cutoff equal to one on $[Y,S+1]$ and zero for sufficiently large $y$. By \eqref{eq:filter-global} the compact piece extended by zero below $Y$ is $C^\mu$ in energy with values in that space. Apply Lemma~\ref{lem:filter-cauchy} in $s$ and multiply by $s^2$. The remaining integral and its $s$ derivative converge uniformly by the tail bound. This gives local $C^\mu$ control in $s$ with values in $C^\rho$ in $t$. Hence both variables can approach their banks simultaneously and the joint exponent is at least $\rho$.}{固定 $t$ 的一个闭半平面，取值空间选为其上有界 $C^\rho$ 函数组成的 Banach 空间。对 $|s|\le S$、$S\ge Y$，用一个在 $[Y,S+1]$ 上为一、在充分大的 $y$ 处为零的光滑截断函数分解 $E_y/y^2$。由 \eqref{eq:filter-global}，紧支撑部分在 $Y$ 以下延零后关于能量为以上述空间为值域的 $C^\mu$ 函数。在 $s$ 变量上用引理~\ref{lem:filter-cauchy} 再乘以 $s^2$。余项积分及其关于 $s$ 的导数由尾部估计一致收敛。由此得到 $s$ 方向的局部 $C^\mu$ 控制，取值空间为 $t$ 方向的 $C^\rho$。故两个变量可以同时趋近各自的岸，联合指数至少为 $\rho$。}
 
 \bi{For a uniform bound at $S=|s|\ge4Y$, use a smooth cutoff in $w=y/S$ supported in $[1/4,4]$ and equal to one on $[1/2,2]$. In the central term the Cauchy variable is $s/S$ and the cutoff times $E_{Sw}/w^2$ has $C^\mu_w$ norm $\lesssim\mathfrak{m} S^P$ by \eqref{eq:filter-global}. The factor outside the transform is $(s/S)^2$. Lemma~\ref{lem:filter-cauchy} bounds this part uniformly up to the axis. The other two parts cost at most a constant times}{为了在 $S=|s|\ge4Y$ 时取得一致界，在变量 $w=y/S$ 上选取支撑于 $[1/4,4]$、在 $[1/2,2]$ 上等于一的光滑截断函数。中间项的 Cauchy 变量为 $s/S$，由 \eqref{eq:filter-global}，截断函数乘以 $E_{Sw}/w^2$ 的 $C^\mu_w$ 范数为 $\lesssim\mathfrak{m} S^P$。变换外的因子为 $(s/S)^2$。引理~\ref{lem:filter-cauchy} 给出直至实轴的一致界。另两部分至多为下式的常数倍}
 \begin{equation*}
@@ -214,14 +217,16 @@ E_v(x\pm i0)+E_v(u_v),&v\ge Y .
 \end{equation}
 \bi{Indeed the two arguments of $\mathcal{F}$ have disjoint spectral supports in $[Y,\infty)$ and $J$. In the first argument the jump divided by $2i$ is $E_s$ by the Cauchy formula, since $s^2/y^2=1$ at the pole. In the second it inserts $\eta_y$ into the integral. In these latter terms the energy argument is below $Y$, so \eqref{eq:filter-global} justifies taking the jump under the integral. The third Mandelstam variable is off the cuts. Each displayed pair therefore occurs once, including when $x$ is on a light bank. In particular $\Im F_2^+(x,v)=\sigma_v(x)$.}{事实上，$\mathcal{F}$ 的两个变元的谱支撑分别包含于 $[Y,\infty)$ 和 $J$，二者不交。在第一变元上，因极点处 $s^2/y^2=1$，由 Cauchy 公式，跳跃除以 $2i$ 得 $E_s$。在第二变元上则将积分中的谱行换为 $\eta_y$。在后一类项中能量变元低于 $Y$，由 \eqref{eq:filter-global} 可在积分号下取跳跃。第三个 Mandelstam 变量在割线外。因此各式中的每一对贡献都只出现一次，即使 $x$ 在轻割线岸上也如此。特别地，$\Im F_2^+(x,v)=\sigma_v(x)$。}
 
-\bi{For $4\le v\le Y$ the kernels in \eqref{eq:filter-feedback}, their first derivatives in $x,v$ and their mixed derivative are all $O(y^{-3})$ since $x\le H<Y$ and $u_v<0$. By \eqref{eq:filter-global} this gives a $C^1_x(C^\mu_v)$ bound of order $\mathfrak{m}$ after integration. On this compact rectangle division by $W(x,v)$ and passage to $\log v$ preserve the bound. The expression vanishes outside $J$ and thus extends by zero across $Y$.}{在 $4\le v\le Y$ 上，由于 $x\le H<Y$ 且 $u_v<0$，\eqref{eq:filter-feedback} 中的核及其对 $x,v$ 的两个一阶导数和混合导数均为 $O(y^{-3})$。由 \eqref{eq:filter-global}，积分后得到 $\mathfrak{m}$ 阶的 $C^1_x(C^\mu_v)$ 估计。在这个紧矩形上，除以 $W(x,v)$ 并换用 $\log v$ 保持该估计。此式在 $J$ 外为零，故可跨过 $Y$ 延零。}
+\bi{The first line of \eqref{eq:filter-feedback} in fact remains valid for $4\le x\le20$ and $4\le v<Y$, because $20<Y$. For $v>20$ the second line already applies, with zero rows when $v\le S_c$. These extensions will be used for the signed error on the compact interval.}{实际上当 $4\le x\le20$ 且 $4\le v<Y$ 时，\eqref{eq:filter-feedback} 的第一行仍成立，因为 $20<Y$。当 $v>20$ 时第二行就已适用，其中 $v\le S_c$ 时谱行为零。以下将在紧区间的带符号误差估计中使用这些延拓。}
 
-\bi{For $v\ge Y$ the direct term is covered by \eqref{eq:filter-mixed}. For the reflected term let $v,v'\ge Y$, $v/2\le v'\le2v$ and $\Delta=|\log(v'/v)|$. On the segment from $u_v$ to $u_{v'}$, disks of radius $v/4$ stay in $\Re t\le-v/4$. Cauchy's derivative estimates applied to \eqref{eq:filter-off} with $a=0$ bound the $k$-th transfer derivatives of $E_v,E_{v'}$ there by $C\mathfrak{m} v^{q_0-6-k}$ for $0\le k\le2$, and those of their difference gain $\Delta^\mu$. Using $|u_v-u_{v'}|\lesssim v\Delta$ for the change of argument gives}{对 $v\ge Y$，直接项已由 \eqref{eq:filter-mixed} 控制。对反射项，取 $v,v'\ge Y$、$v/2\le v'\le2v$，令 $\Delta=|\log(v'/v)|$。以 $u_v$ 到 $u_{v'}$ 的线段上任一点为中心、以 $v/4$ 为半径的圆盘均位于 $\Re t\le-v/4$ 内。对 \eqref{eq:filter-off} 的 $a=0$ 情形使用 Cauchy 导数估计，可知 $E_v,E_{v'}$ 在线段上的 $k$ 阶转移导数至多为 $C\mathfrak{m} v^{q_0-6-k}$，其中 $0\le k\le2$，而其差的导数还多出因子 $\Delta^\mu$。再利用 $|u_v-u_{v'}|\lesssim v\Delta$ 估计自变量的改变，得到}
+\bi{For $4\le v\le Y$ the kernels in \eqref{eq:filter-feedback}, their first derivatives in $x,v$ and their mixed derivatives are $O(y^{-3})$ since $x\le H<Y$ and $u_v<0$. Only single rows $\eta_y$ are needed, so the first line of \eqref{eq:filter-global} gives a $C^1_x(C^\mu_v)$ bound of order $\mathfrak{m}$ after integration. Division by $W(x,v)$ and passage to $\log v$ preserve the bound on this compact rectangle. The expression vanishes outside $J$ in $v$ and extends by zero across $Y$.}{对 $4\le v\le Y$，因 $x\le H<Y$ 且 $u_v<0$，故 \eqref{eq:filter-feedback} 中的核及其关于 $x,v$ 的一阶导数和混合导数均为 $O(y^{-3})$。这里只用到单行 $\eta_y$，所以 \eqref{eq:filter-global} 第一行在积分后给出 $\mathfrak{m}$ 阶的 $C^1_x(C^\mu_v)$ 界。在这个紧矩形上除以 $W(x,v)$ 并改用 $\log v$ 保持该界。此表达式在 $v$ 落于 $J$ 之外时消失，可跨过 $Y$ 延零。}
+
+\bi{For $v\ge Y$ the two separate seminorms of the normalized direct term are covered by \eqref{eq:filter-mixed}. For the reflected term let $v,v'\ge Y$, $v/2\le v'\le2v$ and $\Delta=|\log(v'/v)|$. On the segment from $u_v$ to $u_{v'}$, disks of radius $v/4$ stay in $\Re t\le-v/4$. Cauchy's derivative estimates applied to \eqref{eq:filter-off} with $a=0$ bound the $k$-th transfer derivatives of $E_v,E_{v'}$ there by $C\mathfrak{m} v^{q_0-6-k}$ for $0\le k\le2$, and those of their difference gain $\Delta^\mu$. Using $|u_v-u_{v'}|\lesssim v\Delta$ for the change of argument gives}{对 $v\ge Y$，归一化直接项的两个单向半范数已由 \eqref{eq:filter-mixed} 控制。对反射项，取 $v,v'\ge Y$、$v/2\le v'\le2v$，令 $\Delta=|\log(v'/v)|$。以 $u_v$ 到 $u_{v'}$ 的线段上任一点为中心、以 $v/4$ 为半径的圆盘均位于 $\Re t\le-v/4$ 内。对 \eqref{eq:filter-off} 的 $a=0$ 情形使用 Cauchy 导数估计，可知 $E_v,E_{v'}$ 在线段上的 $k$ 阶转移导数至多为 $C\mathfrak{m} v^{q_0-6-k}$，其中 $0\le k\le2$，而其差的导数还多出因子 $\Delta^\mu$。再利用 $|u_v-u_{v'}|\lesssim v\Delta$ 估计自变量的改变，得到}
 \begin{align*}
 \|E_v(u_v)\|_{C^1_x}&\lesssim\mathfrak{m} v^{q_0-6},\\
 \|E_{v'}(u_{v'})-E_v(u_v)\|_{C^1_x}&\lesssim\mathfrak{m} v^{q_0-6}\Delta^\mu .
 \end{align*}
-\bi{The reciprocal weight and its logarithmic energy derivative have $C^1_x$ norms $O(v^{-p(4)}(1+\log v)^3)$. Thus the reflected term divided by $W$ has the required mixed norm. Larger logarithmic increments are controlled by the size bounds, and both high terms vanish through $S_c$. All the operations used on $\widetilde{f}$ are linear, so \eqref{eq:filter-profile} also gives the asserted difference estimates.}{权重的倒数及其对数能量导数的 $C^1_x$ 范数为 $O(v^{-p(4)}(1+\log v)^3)$。因此反射项除以 $W$ 后满足所需的混合范数估计。较大的对数增量由大小估计控制，高能两项在 $S_c$ 及以下均为零。对 $\widetilde{f}$ 所作的运算均为线性，故由 \eqref{eq:filter-profile} 也得到所述差分估计。}
+\bi{The reciprocal weight and its logarithmic energy derivative have $C^1_x$ norms $O(v^{-p(4)}(1+\log v)^3)$. Thus the reflected term divided by $W$ has both required separate bounds. Larger logarithmic increments are controlled by the size bounds, and both high terms vanish through $S_c$. All the operations used on $\widetilde{f}$ are linear, so \eqref{eq:filter-profile} also gives the asserted difference estimates.}{权重的倒数及其对数能量导数的 $C^1_x$ 范数为 $O(v^{-p(4)}(1+\log v)^3)$。因此反射项除以 $W$ 后满足所需的两个单向估计。较大的对数增量由大小估计控制，高能两项在 $S_c$ 及以下均为零。对 $\widetilde{f}$ 所作的运算均为线性，故由 \eqref{eq:filter-profile} 也得到所述差分估计。}
 \end{proof}
 
 \bi{For $4<s\le H$ we have $\eta_y(s)=\sigma_y(s)$. In the compact part of \eqref{eq:filter-abs}, the two subtractions combine to $-2/y-(4-s)/y^2$, independent of angle. Integrate first in angle at each $y$, keeping the subtractions together for convergence. The bound $O(\mathfrak{m} y^{P-3})$ permits the interchange, and orthogonality then gives, for even $\ell\ge2$,}{在 $4<s\le H$ 上有 $\eta_y(s)=\sigma_y(s)$。\eqref{eq:filter-abs} 中紧能区的减除项合并为与角度无关的 $-2/y-(4-s)/y^2$。对每个 $y$ 先作角积分，保留减除项的组合以保证收敛。由 $O(\mathfrak{m} y^{P-3})$ 的界可交换积分次序，再用正交性，对偶数 $\ell\ge2$ 得}
@@ -231,3 +236,13 @@ E_v(x\pm i0)+E_v(u_v),&v\ge Y .
 Q_\ell\left(1+\frac{y}{m_s}\right)\,\dd y.
 \end{equation}
 \bi{For $s\ge Y$ and every even $\ell\ge0$, the second line of \eqref{eq:filter-abs} gives $\Im a_\ell[C_2](s)=v(s)\Pi_\ell E_s(t)$. This is nonnegative on the cone by \eqref{eq:filter-order}.}{对 $s\ge Y$ 和任意偶数 $\ell\ge0$，由 \eqref{eq:filter-abs} 的第二行可得 $\Im a_\ell[C_2](s)=v(s)\Pi_\ell E_s(t)$。由 \eqref{eq:filter-order}，它在锥内非负。}
+
+\subsection{\bi{Reconstruction in reciprocal energy}{倒能量坐标中的重构}}
+
+\bi{For comparison with the formal proof, the same reconstruction admits a useful second estimate. Put $f_t(a)=a^2 E_{1/a}(t)$ for $a>0$ and zero otherwise. Its support is contained in $[0,1/Y]$. The substitution $a=1/y$ in \eqref{eq:filter-cross} gives for $s\ne0$}{为与形式证明对照，下面对同一重构给出另一项有用的估计。对 $a>0$ 取 $f_t(a)=a^2 E_{1/a}(t)$，其余地方延零。它的支撑包含于 $[0,1/Y]$。在 \eqref{eq:filter-cross} 中代入 $a=1/y$，当 $s\ne0$ 时得到}
+\begin{equation}\label{eq:reciprocal}
+ \mathcal{F}(s,t)=s^2\left[\mathcal{H} f_t(0)-\mathcal{H} f_t(1/s)\right].
+\end{equation}
+\bi{The reciprocal reverses the lip, and $f_t(0)=0$ makes the two values there agree. To see the exponent used in the formal proof, it suffices to weaken \eqref{eq:filter-global} to growth $y^{7/4}$ and separate exponents $1/16$ in transfer and log energy. Then $|f_t(a)|\lesssim\mathfrak{m} a^{1/4}$. For $0<a\le a'\le2a$ its difference is bounded by $C\mathfrak{m} a^{1/4}((a'-a)/a)^{1/16}$, and for $a'>2a$ use the size bounds separately. Thus $f_t$ has a uniform $C^{1/16}$ norm in $a$, as well as a separate $1/16$ estimate in $t$ on each half-plane. Taking the geometric mean of the two difference bounds gives a rectangular estimate with exponent $1/32$ in each variable.}{取倒数交换上下岸，而 $f_t(0)=0$ 使零点的两岸值一致。为看清形式证明使用的指数，只需将 \eqref{eq:filter-global} 放宽为增长 $y^{7/4}$、转移和对数能量各自的指数为 $1/16$。此时 $|f_t(a)|\lesssim\mathfrak{m} a^{1/4}$。当 $0<a\le a'\le2a$ 时，差的上界为 $C\mathfrak{m} a^{1/4}((a'-a)/a)^{1/16}$。当 $a'>2a$ 时，分别估计两项即可。于是 $f_t$ 关于 $a$ 具有一致的 $C^{1/16}$ 界，且在每个半平面上关于 $t$ 也有单独的 $1/16$ 阶估计。取两个差分界的几何平均，便得两个变量各为 $1/32$ 阶的矩形差估计。}
+
+\bi{Apply Lemma~\ref{lem:filter-cauchy} to this family and its transfer differences. For large $s$ the difference in brackets in \eqref{eq:reciprocal} is $O(\mathfrak{m} |s|^{-1/32})$. On compact sets away from zero inversion preserves the local exponent. Near zero use the original integral, whose denominators stay separated from the pole. Thus the full sum has the sufficient growth exponent $63/32$ and compact bank exponent $1/32$. The estimates of Lemma~\ref{lem:filter} use the uncompressed integral to keep sharper powers.}{对这一族函数及其转移差分应用引理~\ref{lem:filter-cauchy}。当 $s$ 很大时，\eqref{eq:reciprocal} 方括号内的差为 $O(\mathfrak{m} |s|^{-1/32})$。在离开零点的紧集上，取倒数保持局部指数。零点附近用原积分，此处分母远离极点。故完整求和具有足够的增长指数 $63/32$ 和紧岸片指数 $1/32$。引理~\ref{lem:filter} 用未压缩的积分保留了更强的幂次估计。}

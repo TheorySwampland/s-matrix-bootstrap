@@ -12,8 +12,8 @@ import Mathlib.Tactic.Ring
 /-!
 # Uniform separation of the two intermediate-spin rates
 
-The conformal coordinate agrees with the accompanying paper. The two
-variational problems describe an alternative comparison of spin rates.
+The conformal coordinate and the two variational problems are those of
+`existence-proof.md`, “Fixed construction data” and “Uniform high-energy inequality”.
 A transfer `t` on the lower side can be tested at `t / 4` on the upper side.
 This cancels the spin term identically, even if either minimum is at an endpoint.
 -/
