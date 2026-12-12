@@ -1,0 +1,144 @@
+\section{\bi{The amplitude and its partial waves}{振幅与偏波}}\label{sec:setting}
+
+\subsection{\bi{The analytic class}{解析函数类}}
+
+\bi{Set the mass to one and put $u=4-s-t$. The independent coordinates are $s,t$. Write}{取质量为一，令 $u=4-s-t$，以 $s,t$ 为独立坐标。记}
+\begin{equation*}
+ D=\{(s,t)\in\mathbb{C}^2:s,t,u\notin[4,\infty)\},\quad
+ m_s=\frac{s-4}{2},\quad v(s)=\sqrt{\frac{s-4}{s}}\quad(s>4).
+\end{equation*}
+\bi{At a boundary point choose an upper or lower lip for each channel on its cut. A limit on this bank is taken from $D$ with the corresponding weak signs of the imaginary parts of those channels. Channels off their cuts are unrestricted. A closed bank piece is specified by keeping one channel on its cut and fixing a closed half-plane for each of the three coordinates. At a double cut the two signs are independent. Write $\Abs_y$ for the jump in $y$ divided by $2i$, upper value minus lower value, keeping any other incident lip fixed. The jump may itself be complex.}{在边界点上，为每个落在割线上的通道指定上岸或下岸。相应的极限从 $D$ 内取得，这些通道的虚部须按指定侧非负或非正，未落在割线上的通道不受限制。固定一个通道在割线上，并为三个坐标各选一个闭半平面，即确定一个闭岸片。在双割线处，两个侧别彼此独立。记 $\Abs_y$ 为固定其他相关侧别后，$y$ 的上岸值减下岸值再除以 $2i$。这个不连续性本身可以是复数。}
+
+\bi{Use the Legendre polynomial $P_\ell$ with $P_\ell(1)=1$. For $s>4$ let $t=m_s(z-1)$, $u=-m_s(z+1)$ and define}{取 Legendre 多项式 $P_\ell$，归一化为 $P_\ell(1)=1$。对 $s>4$ 令 $t=m_s(z-1)$，$u=-m_s(z+1)$，定义}
+\begin{align}
+ \Pi_\ell f&=\frac{1}{2}\int_{-1}^1 f(z)P_\ell(z)\,\dd z,\qquad
+ a_\ell[A](s)=\frac{v(s)}{2}\Pi_\ell\big[A(s+i0,m_s(z-1))\big],\label{eq:pi}\\
+ a_\ell[A](s)&=\frac{1}{2\sqrt{s(s-4)}}\int_{4-s}^{0}A(s+i0,t)P_\ell(1+t/m_s)\,\dd t,\label{eq:wave}\\
+ \sigma_A(s)&=\frac{8\pi}{\sqrt{s(s-4)}}\Im A(s+i0,0).\label{eq:optical}
+\end{align}
+\bi{For angular expressions we often suppress the substitution for $t$. The optical theorem here fixes our convention for $\sigma_A$.}{下文对角函数常省略 $t$ 的代换。总截面 $\sigma_A$ 的归一化由上式中的光学定理固定。}
+
+\begin{definition}\label{def:class}
+\bi{The class $\mathcal{A}_K$ consists of holomorphic functions on $D$ invariant under all permutations of $(s,t,u)$, with $A(\bar{s},\bar{t})=\overline{A(s,t)}$ and a bound $|A(s,t)|\le C(1+|s|+|t|)^n$ throughout $D$ for some finite $C,n>0$. All finite bank limits must exist, including at endpoints. On every compact subset $K$ of each closed bank piece the trace must satisfy}{类 $\mathcal{A}_K$ 中的函数在 $D$ 上全纯，在 $(s,t,u)$ 的一切置换下不变，满足 $A(\bar{s},\bar{t})=\overline{A(s,t)}$，且存在有限的 $C,n>0$，使得在整个 $D$ 上有 $|A(s,t)|\le C(1+|s|+|t|)^n$。各岸在所有有限点处的极限都必须存在，包括端点。在任一闭岸片的每个紧子集 $K$ 上，边值须满足}
+\begin{equation*}
+ |A(P)-A(P')|\le C_K\|P-P'\|^\mu\qquad(P,P'\in K)
+\end{equation*}
+\bi{with one $0<\mu\le1/2$ and bank-dependent local constants. For every integer $\ell\ge0$, the partial wave $a_\ell=a_\ell[A]$ extends continuously to $a_\ell(4)=0$, is continuous at $16$, and obeys}{其中 $0<\mu\le1/2$ 对所有岸通用，局部常数可以依赖于岸。对每个整数 $\ell\ge0$，偏波 $a_\ell=a_\ell[A]$ 连续延拓至 $a_\ell(4)=0$，在 $16$ 处连续，并满足}
+\begin{equation}\label{eq:unitary}
+ \Im a_\ell=|a_\ell|^2\quad(4<s\le16),\qquad
+ |a_\ell|^2\le\Im a_\ell\le1\quad(s>16).
+\end{equation}
+\end{definition}
+
+\bi{Crossing gives $a_\ell=0$ for odd $\ell$ by $z\mapsto-z$. The quantity $\Im a-|a|^2=(1-|1+2ia|^2)/4$ will be called the unitarity margin. Its nonnegativity implies $0\le\Im a\le1$. The finite bank conditions and \eqref{eq:pi} give continuity for $s>4$ and a bound $O(v(s))$ at threshold.}{由交叉对称性，作 $z\mapsto-z$ 即知奇数 $\ell$ 满足 $a_\ell=0$。称 $\Im a-|a|^2=(1-|1+2ia|^2)/4$ 为酉性余量。它非负即蕴含 $0\le\Im a\le1$。由有限点处的边值条件和 \eqref{eq:pi} 得到偏波在 $s>4$ 上连续，在阈值处为 $O(v(s))$。}
+
+\begin{theorem}\label{thm:main}
+\bi{For each fixed $T\in[16,17]$ there exists a number $c_*(T)>0$ such that for every $0<c_A<c_*(T)$ one can find $A\in\mathcal{A}_K$ with}{对每个固定的 $T\in[16,17]$，存在 $c_*(T)>0$，使得对任意 $0<c_A<c_*(T)$ 都有 $A\in\mathcal{A}_K$ 满足}
+\begin{equation}\label{eq:limit}
+ \lim_{s\to\infty}\frac{\sigma_A(s)}{(\log s)^2}=c_A .
+\end{equation}
+\bi{One may take $n=3/2$ and $\mu=1/8$. Every wave is elastic for $4<s\le T$, and $\Im a_\ell>|a_\ell|^2$ for every even $\ell$ and every $s>T$.}{可取 $n=3/2$、$\mu=1/8$。所有偏波在 $4<s\le T$ 上满足弹性等式，对每个偶数 $\ell$ 和每个 $s>T$ 均有 $\Im a_\ell>|a_\ell|^2$。}
+\end{theorem}
+
+\bi{In particular $T=16$ gives strict inelasticity for the even waves immediately above $16$. The choice $T=17$ illustrates the freedom allowed by the non-strict disk condition. No positivity condition on the full double spectral density is included.}{特别地，取 $T=16$ 时，越过 $16$ 后偶偏波立即具有严格正的酉性余量。取 $T=17$ 则显示非严格圆盘条件所允许的自由度。这里对完整双谱密度不施加非负条件。}
+
+\subsection{\bi{Legendre estimates and the upper bound}{Legendre 估计与增长上界}}
+
+\bi{We give the elementary estimates used below to fix all normalizations. For $Z\notin[-1,1]$ let}{下面给出所需的初等估计，同时固定归一化。对 $Z\notin[-1,1]$ 令}
+\begin{equation*}
+ Q_\ell(Z)=\frac{1}{2}\int_{-1}^1\frac{P_\ell(z)}{Z-z}\,\dd z,\qquad
+ \alpha_s(b)=\arcosh(1+b/m_s)\quad(b>0).
+\end{equation*}
+\bi{For $\Re\eta>0$ the Heine representation in the usual $Q_\ell$ normalization is}{对 $\Re\eta>0$，通常归一化下 $Q_\ell$ 的 Heine 表示为}
+\begin{equation}\label{eq:heine}
+ Q_\ell(\cosh\eta)=\int_0^\infty(\cosh\eta+\sinh\eta\cosh r)^{-\ell-1}\,\dd r .
+\end{equation}
+\bi{For clarity, take real $\eta>0$, $X=\cosh\eta$, $b=\sinh\eta$, $D_r=X+b\cosh r$, and denote the right side by $I_\ell$. Substitution of $\tanh(r/2)$ gives $I_0=\frac{1}{2}\log((X+1)/(X-1))$. Integrating the derivative of $b\sinh r\,D_r^{-\ell-1}$ gives $I_1=XI_0-1$ and, for $\ell\ge1$,}{为核对这一点，先取实数 $\eta>0$，令 $X=\cosh\eta$，$b=\sinh\eta$，$D_r=X+b\cosh r$，并以 $I_\ell$ 表示右端。用 $\tanh(r/2)$ 换元得 $I_0=\frac{1}{2}\log((X+1)/(X-1))$。积分 $b\sinh r\,D_r^{-\ell-1}$ 的导数可得 $I_1=XI_0-1$，且对 $\ell\ge1$ 有}
+\begin{equation*}
+ (\ell+1)I_{\ell+1}=(2\ell+1)XI_\ell-\ell I_{\ell-1}.
+\end{equation*}
+\bi{The defining integral for $Q_\ell$ has the same initial values and recurrence by Legendre orthogonality. Since $D_r=e^\eta[1+(1-e^{-2\eta})\sinh^2(r/2)]$, continuation to $\Re\eta>0$ is justified by local uniform domination. In particular, uniformly for $0<\alpha\le A_0$, integration over $0\le r\le(\ell+1)^{-1/2}$ gives}{利用 Legendre 正交性，$Q_\ell$ 的定义积分满足同一初值及递推式。因 $D_r=e^\eta[1+(1-e^{-2\eta})\sinh^2(r/2)]$，局部一致控制保证可延拓至 $\Re\eta>0$。特别地，对 $0<\alpha\le A_0$，取积分区间 $0\le r\le(\ell+1)^{-1/2}$，一致得到}
+\begin{equation}\label{eq:Q-lower}
+ Q_\ell(\cosh\alpha)\gtrsim_{A_0}\frac{e^{-\ell\alpha}}{\sqrt{\ell+1}}>0 .
+\end{equation}
+
+\bi{A function $f$ holomorphic on and inside the ellipse $z=\cosh(\alpha+i\theta)$ and bounded there by $M$ has}{若 $f$ 在椭圆 $z=\cosh(\alpha+i\theta)$ 上及内部全纯且模至多为 $M$，则}
+\begin{equation}\label{eq:cheb}
+ |\Pi_\ell f|\le\frac{2M e^{-\ell\alpha}}{1-e^{-\alpha}} .
+\end{equation}
+\bi{Indeed the Laurent coefficients of $f((w+w^{-1})/2)$ are bounded by $M e^{-|k|\alpha}$. Pairing $k$ with $-k$ gives a Chebyshev series. Its terms of degrees below $\ell$ integrate to zero, and $|P_\ell|\le1$ on the segment. The Legendre series $\sum_{\ell\ge0}(2\ell+1)(\Pi_\ell f)P_\ell$ therefore recovers $f$ locally uniformly in the open ellipse. To see this, the integral formula for $P_\ell(\cosh\eta)$ as the average over $0\le\varphi\le\pi$ of $(\cosh\eta+\sinh\eta\cos\varphi)^\ell$ gives $|P_\ell(\cosh\eta)|\le e^{\ell|\Re\eta|}$ \cite[\S\,14.12]{DLMF}. On the segment, completeness follows from polynomial density. The same formula or Rodrigues' identity gives $P_\ell(x)\ge1$ for $x\ge1$.}{事实上，$f((w+w^{-1})/2)$ 的 Laurent 系数的模至多为 $M e^{-|k|\alpha}$。配对 $k$ 和 $-k$ 即得 Chebyshev 级数。低于 $\ell$ 次的项积分为零，而在线段上 $|P_\ell|\le1$。由此 Legendre 级数 $\sum_{\ell\ge0}(2\ell+1)(\Pi_\ell f)P_\ell$ 在开椭圆内局部一致地收敛到 $f$。具体而言，$P_\ell(\cosh\eta)$ 等于 $(\cosh\eta+\sinh\eta\cos\varphi)^\ell$ 在 $0\le\varphi\le\pi$ 上的平均，故 $|P_\ell(\cosh\eta)|\le e^{\ell|\Re\eta|}$ \cite[第 14.12 节]{DLMF}。在线段上，完备性由多项式稠密性给出。由同一公式或 Rodrigues 恒等式还有 $P_\ell(x)\ge1$ 对 $x\ge1$ 成立。}
+
+\bi{We repeatedly use positivity under products. By the spherical harmonic addition theorem $P_k(\xi\cdot\eta)$ is a positive semidefinite kernel on the unit sphere. The product of two such kernels is positive semidefinite by the Schur product theorem. Integrating against a spherical harmonic of degree $\ell$ in both variables shows that its $\Pi_\ell$ is nonnegative, since the eigenvalue for probability measure on the sphere is $\Pi_\ell$. Thus products of polynomials with nonnegative Legendre coefficients have the same property. Uniform limits, absolutely convergent positive sums and positive integrals preserve it as well. For a continuous function with nonnegative coefficients, Abel summation by the spherical Poisson kernel gives $\sum (2\ell+1)\Pi_\ell f=f(1)$ by monotone convergence as the radius increases to one. Hence its expansion is absolutely uniform on the segment.}{下文反复使用乘积保正性。由球谐加法定理，$P_k(\xi\cdot\eta)$ 是单位球面上的半正定核。Schur 乘积定理表明两个这样的核的乘积仍为半正定核。对两个变量分别用同一个 $\ell$ 阶球谐函数及其共轭作积分，可知乘积的 $\Pi_\ell$ 非负，因为采用球面概率测度时相应特征值就是 $\Pi_\ell$。因此 Legendre 系数非负的多项式相乘后仍有此性质。一致极限、绝对收敛的正权和及正权积分也保持此性质。对系数非负的连续函数，用球面 Poisson 核作 Abel 求和，令半径增至一，由单调收敛得 $\sum (2\ell+1)\Pi_\ell f=f(1)$。因此它的展开在线段上绝对一致收敛。}
+
+\begin{lemma}\label{lem:upper}
+\bi{Every $A\in\mathcal{A}_K$ satisfies $\sigma_A(s)=O_A((\log s)^2)$ as $s\to\infty$.}{每个 $A\in\mathcal{A}_K$ 在 $s\to\infty$ 时都满足 $\sigma_A(s)=O_A((\log s)^2)$。}
+\end{lemma}
+\begin{proof}
+\bi{At fixed $s>4$ the upper trace is holomorphic on each closed angular ellipse with transfer vertex $0<b<4$. The polynomial bound on approaching from above gives a normal family, and the bank limits fix its limit. For $b=1$ we have $\alpha_s(1)\asymp s^{-1/2}$ and $M=O_A(s^n)$. Split the series at $J=\lceil D_0\sqrt{s}\log s\rceil$. The disk bound gives $|a_\ell|\le1$, so the first $J$ terms of the forward value sum to $O(J^2)$ at high energy. By \eqref{eq:cheb} the absolute tail is at most}{固定 $s>4$ 后，上岸值在每个转移顶点 $0<b<4$ 的闭角椭圆上全纯。从上方逼近时，多项式界给出正规族，边值条件确定其极限。取 $b=1$，有 $\alpha_s(1)\asymp s^{-1/2}$、$M=O_A(s^n)$。将级数在 $J=\lceil D_0\sqrt{s}\log s\rceil$ 处分开。圆盘条件给出 $|a_\ell|\le1$，故高能时前向值的前 $J$ 项之和为 $O(J^2)$。由 \eqref{eq:cheb}，余项绝对值至多为}
+\begin{equation*}
+ C_A s^{n+1/2} e^{-J\alpha_s(1)}(J\sqrt{s}+s)=O(1)
+\end{equation*}
+\bi{for $D_0$ large enough. Equation~\eqref{eq:optical} proves the claim.}{只需取 $D_0$ 充分大。代入 \eqref{eq:optical} 即得结论。}
+\end{proof}
+
+\subsection{\bi{Intervals, weights and norms}{区间、权重与范数}}
+
+\bi{Here and below $\lesssim$ allows a constant depending on the fixed construction data, never on spin or on the small coupling. Dependence on a compact energy interval will be stated. Fix $T$ as in the theorem. The numbers used in the proof are}{以下 $\lesssim$ 中的常数允许依赖于固定的构造数据，与自旋及小耦合参数无关。若常数依赖于能量紧区间，将另行说明。按定理固定 $T$。证明中采用的数值为}
+\begin{equation}\label{eq:interval}
+\begin{gathered}
+ H=\frac{35}{2},\qquad L=18,\qquad R_1=\frac{37}{2},\qquad R_2=20,\\
+ Y=\frac{144}{7},\qquad Y_H=\frac{16H}{H-4}=\frac{560}{27},\qquad
+ S_c=\frac{Y+Y_H}{2}.
+\end{gathered}
+\end{equation}
+\bi{The equation is solved on $[4,H]$. The interval $[4,L]$ carries an extension of the prescribed density. The compensating density lives on $[R_1,R_2]$. The other spectral variable starts above $S_c$. Crucially $R_2<Y<S_c<Y_H$, where $Y_H$ is the lowest onset of the quadratic kernel on the entire interval of solution.}{在 $[4,H]$ 上求解方程。在 $[4,L]$ 上延拓规定的密度。补偿密度放在 $[R_1,R_2]$ 上。另一个谱变量从 $S_c$ 以上起作用。关键的次序是 $R_2<Y<S_c<Y_H$，其中 $Y_H$ 是二次核在整个求解区间上的最低起点。}
+
+\bi{Let $c=77/4$ and $d=3/4$ be the midpoint and half-length of the compensating interval. For real $t<R_1$ define}{令 $c=77/4$、$d=3/4$ 分别为补偿区间的中点和半长。对实数 $t<R_1$ 定义}
+\begin{align}
+ r(t)&=\exp\!\left(-\arcosh\frac{c-t}{d}\right),\qquad
+ r_0=r(0),\qquad \phi(t)=\log\frac{r(t)}{r_0},\nonumber\\
+ p(t)&=q_0+\kappa\phi(t),\qquad
+ q_0=\frac{49}{50},\qquad \kappa=\frac{1}{10},\qquad
+ p_{\max}=q_0+\kappa\log(1/r_0).\label{eq:rate-def}
+\end{align}
+\bi{The identity $\phi'(t)=((c-t)^2-d^2)^{-1/2}$ gives the strict bounds}{由 $\phi'(t)=((c-t)^2-d^2)^{-1/2}$ 得到严格不等式}
+\begin{equation}\label{eq:power}
+ 0<p(2)<1,\quad p(4)>1+\frac{1}{1000},\quad
+ p(L)<p_{\max}<\frac{3}{2}.
+\end{equation}
+\bi{Indeed $\phi(2)<2/17$ and $\phi(4)>2/c+2/(c-2)>21/100$. Also $\log(1/r_0)<\log(2c/d)<4$. Thus a power greater than one on the elastic strip is consistent with a sublinear power at physical transfer and with two subtractions on the heavy interval.}{事实上 $\phi(2)<2/17$，$\phi(4)>2/c+2/(c-2)>21/100$，并有 $\log(1/r_0)<\log(2c/d)<4$。这样，弹性带上的幂次可以大于一，同时在物理转移处幂次小于一，在重谱区间上两次减除已足够。}
+
+\bi{Put $\mu=1/8$, $h(z)=(1+z)^{-2}$ for $z\ge0$ and}{取 $\mu=1/8$，对 $z\ge0$ 令 $h(z)=(1+z)^{-2}$，并记}
+\begin{equation*}
+ W(x,y)=y^{p(x)}h(\log(y/4)),\qquad
+ \widehat{F}(x,z)=\frac{F(x,4e^z)}{W(x,4e^z)} .
+\end{equation*}
+\bi{We use the complex Banach space $\mathcal{B}$ on $4\le x\le H$, $y\ge4$ with norm}{在 $4\le x\le H$、$y\ge4$ 上取复 Banach 空间 $\mathcal{B}$，所用范数为}
+\begin{equation}\label{eq:mixed}
+ \|F\|_{\mathcal{B}}=
+ \sup_{z\ge0}\|\widehat{F}(\cdot,z)\|_{C^\mu}
+ +\sup_{\substack{z,z'\ge0\\0<|z-z'|\le1}}
+ \frac{\|\widehat{F}(\cdot,z)-\widehat{F}(\cdot,z')\|_{C^\mu}}{|z-z'|^\mu}.
+\end{equation}
+\bi{Here $C^\mu$ in $x$ uses the sum of the supremum norm and the Hölder seminorm. In particular the second term controls a rectangular difference. Completeness follows by uniform convergence in $C^\mu$ and passage to the limit in the increment bound. Write $\mathcal{X}$ for its closed real subspace of real $q$ satisfying}{这里关于 $x$ 的 $C^\mu$ 范数为上确界范数与 Hölder 半范数之和。特别地，第二项控制矩形差。由 $C^\mu$ 中的一致收敛和增量界的极限传递可得完备性。以 $\mathcal{X}$ 记其中由满足下列条件的实函数 $q$ 构成的闭实子空间}
+\begin{equation}\label{eq:support}
+ q(4,y)=0,\qquad q(x,y)=0\quad(x>4,\ y\le\tfrac{16x}{x-4}).
+\end{equation}
+\bi{We write $\|q\|_{\mathcal{X}}=\|q\|_{\mathcal{B}}$. Each row with fixed $y\le Y_H$ vanishes identically. In equations involving the amplitude, $\varepsilon$ always denotes a positive real coupling.}{记 $\|q\|_{\mathcal{X}}=\|q\|_{\mathcal{B}}$。固定 $y\le Y_H$ 的每一行都恒为零。振幅方程中的 $\varepsilon$ 始终表示正实耦合参数。}
+\bi{For orientation, the proof uses the following intervals. The endpoint $S_1$ will be selected uniformly over a preliminary interval of small couplings.}{下表列出证明中各能区的分工。高能起点 $S_1$ 将对初步选定的小耦合区间统一取定。}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}lLr@{}}
+\toprule
+\bi{Energy}{能区} & \bi{Source of the even-wave margin}{偶偏波酉性余量的来源} & \bi{Proof}{证明} \\
+\midrule
+$4<s\le T$ & \bi{Scalar equation and exact matching of double jumps}{标量方程与双重跳跃的精确匹配} & \eqref{eq:scalar-margin}, \eqref{eq:exact-margin} \\
+$T<s\le H$ & \bi{A fixed majorant and positive seed absorption}{固定的上界函数与种子的正吸收部} & \eqref{eq:filter-majorant}, \eqref{eq:exact-margin} \\
+$H\le s\le Y$ & \bi{The seed dominates the signed absorptive error}{种子控制带符号的吸收误差} & \eqref{eq:bridge-first} \\
+$Y\le s\le22$ & \bi{Positive projections and a compact ellipse estimate}{投影的非负性与紧区间上的椭圆估计} & \eqref{eq:filter-order}, \eqref{eq:bridge-first} \\
+$22\le s\le S_1$ & \bi{Absorption forced by the threshold S wave}{阈值附近的 S 波强制产生的吸收部} & \eqref{eq:compact-force}, \eqref{eq:bridge-second} \\
+$s\ge S_1$ & \bi{Absorption forced by the growing forward amplitude}{前向振幅的增长强制产生的吸收部} & \eqref{eq:forced}, \eqref{eq:ratio} \\
+\bottomrule
+\end{tabularx}
+\end{center}

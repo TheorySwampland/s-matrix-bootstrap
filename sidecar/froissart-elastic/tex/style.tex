@@ -1,0 +1,132 @@
+% Parallel editions use the same argument order throughout.
+\ifChinese
+  \long\def\bi#1#2{#2}
+\else
+  \long\def\bi#1#2{#1}
+\fi
+\usepackage[a4paper,top=26mm,bottom=26mm,left=26.5mm,right=26.5mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{STIXTwoText-Regular.otf}[BoldFont=STIXTwoText-Bold.otf,ItalicFont=STIXTwoText-Italic.otf,BoldItalicFont=STIXTwoText-BoldItalic.otf]
+\setsansfont{LibertinusSans-Regular.otf}[BoldFont=LibertinusSans-Bold.otf,ItalicFont=LibertinusSans-Italic.otf]
+\setmonofont{Inconsolatazi4-Regular.otf}[BoldFont=Inconsolatazi4-Bold.otf,Scale=0.97]
+\ifChinese
+  \usepackage{xeCJK}
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf,BoldItalicFont=FandolHei-Bold.otf,Script=Default,Scale=0.96]
+  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf,Script=Default,Scale=0.96]
+  \setCJKmonofont{FandolFang-Regular.otf}[Script=Default,Scale=0.96]
+  \xeCJKsetup{PunctStyle=kaiming,CheckSingle=true}
+\fi
+\usepackage{amsmath,mathtools}
+\usepackage[warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math}
+\setmathfont{STIXTwoMath-Regular.otf}
+\usepackage{etoolbox,booktabs,tabularx,array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{teal}{HTML}{006963}
+\definecolor{muted}{HTML}{42596A}
+\definecolor{rulecolor}{HTML}{A5BBC0}
+\usepackage{titlesec,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{bookmark}
+\newcommand{\PaperTitle}{\bi{Froissart growth with exact elastic unitarity}{精确弹性酉性与 Froissart 增长界的可达性}}
+\newcommand{\PaperSubtitle}{\bi{A crossing-symmetric four-point construction in four dimensions}{四维时空中的交叉对称四点振幅构造}}
+\newcommand{\DocTitle}{\ifNote\bi{Significance of}{重要性说明}\space\fi\PaperTitle}
+\hypersetup{pdftitle={\DocTitle},pdfauthor={},pdfsubject={\PaperSubtitle},pdfkeywords={},pdfcreator={XeLaTeX},pdfdisplaydoctitle=true}
+\ifChinese
+  \hypersetup{pdflang=zh-CN}
+  \renewcommand{\refname}{参考文献}
+  \renewcommand{\contentsname}{目录}
+  \renewcommand{\tablename}{表}
+  \renewcommand{\figurename}{图}
+\else
+  \hypersetup{pdflang=en}
+\fi
+
+% The portable branch preserves the same section-based counter.
+\IfFileExists{yurie-thm.sty}{\usepackage{yurie-thm}}{%
+  \usepackage{amsthm}
+  \newtheorem{definition}{Definition}[section]
+  \newtheorem{theorem}[definition]{Theorem}
+  \newtheorem{lemma}[definition]{Lemma}
+  \newtheorem{statement}[definition]{Statement}
+  \theoremstyle{remark}
+  \newtheorem*{remark}{Remark}
+  \newtheorem*{fact}{Fact}
+}
+\ifChinese
+  \patchcmd{\theorem}{{Theorem}}{{定理}}{}{\PackageError{article}{Cannot localize theorem}{}}
+  \patchcmd{\lemma}{{Lemma}}{{引理}}{}{\PackageError{article}{Cannot localize lemma}{}}
+  \patchcmd{\definition}{{Definition}}{{定义}}{}{\PackageError{article}{Cannot localize definition}{}}
+  \patchcmd{\remark}{{Remark}}{{注}}{}{\PackageError{article}{Cannot localize remark}{}}
+  \patchcmd{\fact}{{Fact}}{{事实}}{}{\PackageError{article}{Cannot localize fact}{}}
+  \patchcmd{\statement}{{Statement}}{{命题}}{}{\PackageError{article}{Cannot localize statement}{}}
+  \renewcommand{\proofname}{证明}
+\fi
+\makeatletter
+\renewcommand{\proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep=4pt plus 2pt\relax
+  \trivlist\item[\hskip\labelsep{\bfseries\color{ink}#1\bi{\@addpunct{.}}{。}}]\ignorespaces}
+\makeatother
+\AddToHook{env/definition/before}{\par\addvspace{5pt}}
+\AddToHook{env/lemma/before}{\par\addvspace{5pt}}
+\AddToHook{env/theorem/before}{\par\addvspace{6pt}}
+\setlength{\parindent}{\bi{1.25em}{2em}}
+\setlength{\parskip}{1.5pt plus 0.7pt minus 0.5pt}
+\setlength{\emergencystretch}{1.45em}
+\linespread{\bi{1.085}{1.24}}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 1pt}%
+  \setlength{\jot}{4pt}%
+}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\textcolor{teal}{\thesection}}{0.6em}{}
+\titleformat{\subsection}{\color{ink}\large\bfseries}{\textcolor{teal}{\thesubsection}}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}\PaperTitle}
+\fancyhead[R]{\sffamily\small\color{teal}\ifNote\bi{Significance}{重要性说明}\else\bi{Four-point scattering}{四点散射}\fi}
+\fancyfoot[C]{\color{ink}\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\color{rulecolor}\hrule width \headwidth height \headrulewidth\vskip-\headrulewidth}
+\fancypagestyle{opening}{\fancyhf{}\fancyfoot[C]{\color{ink}\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\openingtitle}{%
+  \thispagestyle{opening}%
+  \phantomsection\pdfbookmark[0]{\DocTitle}{title}%
+  \begingroup
+  \centering
+  \ifNote{\sffamily\bfseries\small\color{teal}\bi{SIGNIFICANCE}{重要性说明}\par}\vspace{6pt}\fi
+  {\color{ink}\bfseries\fontsize{20.5}{25.5}\selectfont\PaperTitle\par}%
+  \ifNote\else\vspace{5pt}{\color{muted}\large\PaperSubtitle\par}\fi
+  \vspace{5pt}{\color{teal}\rule{28mm}{0.9pt}\par}%
+  \endgroup
+  \vspace{7pt}}
+\newenvironment{summarytext}{%
+  \begin{list}{}{\setlength{\leftmargin}{1.3em}\setlength{\rightmargin}{1.3em}\setlength{\parsep}{3pt}\setlength{\topsep}{0pt}}\item[]\small
+  \textbf{\color{teal}\bi{Abstract}{摘要}}\enspace\ignorespaces
+}{\end{list}\vspace{3pt}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}\nobreakspace #1}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\DeclareMathOperator{\Abs}{Abs}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\sinc}{sinc}
+\newcommand{\term}[1]{\par\noindent\textbf{\color{ink}#1}\enspace\ignorespaces}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}

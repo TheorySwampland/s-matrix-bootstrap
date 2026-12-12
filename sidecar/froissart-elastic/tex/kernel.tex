@@ -1,0 +1,200 @@
+\section{\bi{The Mandelstam kernel}{Mandelstam 核}}\label{sec:kernel}
+
+\bi{The Mandelstam kernel in the elastic equation \cite[\S\,4.2]{Kupsch} expresses the squared modulus of a partial wave as a moment of a density quadratic in the transfer discontinuity. We derive this identity before imposing unitarity. The same formula will then measure the defect above the elastic interval.}{弹性方程中的 Mandelstam 核 \cite[第 4.2 节]{Kupsch} 将偏波的模方表示为某个密度的矩，该密度是转移通道不连续性的二次型。下面的推导不预设酉性，因而同一公式也能用于计算弹性区间上方的酉性余量。}
+
+\subsection{\bi{A real product formula}{实变量乘积公式}}
+
+\begin{lemma}\label{lem:kernel-product}
+\bi{Let $X_1,X_2>1$, $b_j=\sqrt{X_j^2-1}$ and $Z_\pm=X_1X_2\pm b_1b_2$. For every integer $\ell\ge 0$,}{设 $X_1,X_2>1$，$b_j=\sqrt{X_j^2-1}$，$Z_\pm=X_1X_2\pm b_1b_2$。对每个整数 $\ell\ge 0$ 都有}
+\begin{equation}\label{eq:kernel-product}
+Q_\ell(X_1)Q_\ell(X_2)=\int_{Z_+}^{\infty}\frac{Q_\ell(Z)}{\sqrt{(Z-Z_+)(Z-Z_-)}}\,\dd Z .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\bi{Write $D_X(v)=X+\sqrt{X^2-1}\cosh v$ for $X>1$. By the Heine integral \eqref{eq:heine}, the integral of $D_{X_1}(v)^{-\ell-1}$ over the real line is $2Q_\ell(X_1)$. Set $Z=X_1X_2+b_1b_2\cosh u$ and consider}{对 $X>1$ 记 $D_X(v)=X+\sqrt{X^2-1}\cosh v$。由 Heine 积分 \eqref{eq:heine}，$D_{X_1}(v)^{-\ell-1}$ 在整条实轴上的积分等于 $2Q_\ell(X_1)$。令 $Z=X_1X_2+b_1b_2\cosh u$，考察}
+\begin{align*}
+\Phi(u,v)
+&= Z+(b_1X_2+X_1b_2\cosh u)\cosh v+b_2\sinh u\sinh v\\
+&= X_2D_{X_1}(v)+b_2\big[(b_1+X_1\cosh v)\cosh u+\sinh v\sinh u\big].
+\end{align*}
+\bi{For $A>|B|$, set $\tanh\theta=B/A$. Then $A\cosh v+B\sinh v=\sqrt{A^2-B^2}\cosh(v+\theta)$. The two differences of squares here are}{当 $A>|B|$ 时，取 $\tanh\theta=B/A$，便有 $A\cosh v+B\sinh v=\sqrt{A^2-B^2}\cosh(v+\theta)$。这里的两组系数满足}
+\begin{align*}
+(b_1X_2+X_1b_2\cosh u)^2-(b_2\sinh u)^2 &= Z^2-1,\\
+(b_1+X_1\cosh v)^2-\sinh^2 v &= D_{X_1}(v)^2 .
+\end{align*}
+\bi{Both leading coefficients are positive. At fixed $u$, $\Phi$ is therefore a translate of $D_Z$ in $v$. At fixed $v$, $\Phi$ is $D_{X_1}(v)$ times a translate of $D_{X_2}$ in $u$. Integrating the positive function $\Phi^{-\ell-1}$ on $\mathbb{R}^2$ in these two orders gives}{两组首项系数均为正。因此固定 $u$ 时，$\Phi$ 是 $D_Z$ 关于 $v$ 的平移。固定 $v$ 时，$\Phi$ 等于 $D_{X_1}(v)$ 乘以 $D_{X_2}$ 关于 $u$ 的平移。按两种次序在 $\mathbb{R}^2$ 上积分正函数 $\Phi^{-\ell-1}$，得到}
+\begin{equation*}
+4\int_0^\infty Q_\ell(X_1X_2+b_1b_2\cosh u)\,\dd u=4Q_\ell(X_1)Q_\ell(X_2)<\infty .
+\end{equation*}
+\bi{For $u>0$ the Jacobian is $b_1b_2\sinh u=\sqrt{(Z-Z_+)(Z-Z_-)}$, which proves \eqref{eq:kernel-product}. In particular only the branch $Z>Z_+$ occurs.}{当 $u>0$ 时，换元的雅可比为 $b_1b_2\sinh u=\sqrt{(Z-Z_+)(Z-Z_-)}$，即得 \eqref{eq:kernel-product}。特别地，积分只取 $Z>Z_+$ 这一支。}
+\end{proof}
+
+\subsection{\bi{Inversion on the upper bank}{上岸值的反演公式}}
+
+\bi{For $x>4$ put $a=x-4$ and}{对 $x>4$，记 $a=x-4$，并令}
+\begin{equation*}
+Z_x(y)=1+\frac{y}{m_x},\qquad c_x=\frac{2}{\pi\sqrt{xa}} .
+\end{equation*}
+\bi{For $y_1,y_2\ge 4$ let $\rho_j=\alpha_x(y_j)$ and define $y_\pm$ by $Z_x(y_\pm)=\cosh(\rho_1\pm\rho_2)$. Equivalently,}{对 $y_1,y_2\ge 4$，取 $\rho_j=\alpha_x(y_j)$，由 $Z_x(y_\pm)=\cosh(\rho_1\pm\rho_2)$ 定义 $y_\pm$。等价地，}
+\begin{equation*}
+y_\pm=y_1+y_2+\frac{2y_1y_2}{a}\pm\frac{2}{a}\sqrt{y_1y_2(y_1+a)(y_2+a)} .
+\end{equation*}
+\bi{The bilinear operator on transfer variables is}{定义作用于转移变量的双线性算子}
+\begin{equation}\label{eq:kernel-def}
+\mathcal{Q}_x[F,G](y)=c_x\iint_{\substack{y_1,y_2\ge 4\\y>y_+}}
+\frac{F(x,y_1)G(x,y_2)}{\sqrt{(y-y_+)(y-y_-)}}\,\dd y_1\,\dd y_2 .
+\end{equation}
+\bi{For locally bounded measurable inputs this is absolutely convergent at each finite $y$. Indeed, with $\rho=\alpha_x(y)$ the domain is the bounded triangle $\rho_j\ge\alpha_x(4)$, $\rho_1+\rho_2<\rho$, possibly empty. There $y_+-y_-=2m_x\sinh\rho_1\sinh\rho_2$ is bounded away from zero and the only singularity is of order $(\rho-\rho_1-\rho_2)^{-1/2}$. The minimum of $y_+$ is $m_x(\cosh(2\alpha_x(4))-1)=16x/a$. Set $\mathcal{Q}_4=0$.}{对局部有界的可测输入，此积分在每个有限的 $y$ 处绝对收敛。事实上，记 $\rho=\alpha_x(y)$，则积分域是有界三角形 $\rho_j\ge\alpha_x(4)$，$\rho_1+\rho_2<\rho$，也可能为空。在此域内 $y_+-y_-=2m_x\sinh\rho_1\sinh\rho_2$ 有严格正的下界，唯一的奇性为 $(\rho-\rho_1-\rho_2)^{-1/2}$ 阶。$y_+$ 的最小值为 $m_x(\cosh(2\alpha_x(4))-1)=16x/a$。规定 $\mathcal{Q}_4=0$。}
+
+\begin{lemma}\label{lem:kernel-inversion}
+\bi{Suppose $A$ satisfies the analytic, reality, crossing and boundary conditions of Section~\ref{sec:setting}, with growth exponent $n<2$. Set $F(x,y)=\Abs_y A(x+i0,y)$. For $x>4$ and even $\ell\ge 2$ the Froissart--Gribov formula and its modulus squared are}{设 $A$ 满足第~\ref{sec:setting} 节的解析性、实性、交叉对称性及边值条件，且增长指数 $n<2$。令 $F(x,y)=\Abs_y A(x+i0,y)$。对 $x>4$ 及偶数 $\ell\ge 2$，Froissart--Gribov 公式及其模方为}
+\begin{align}
+a_\ell[A](x)&=c_x\int_4^\infty F(x,y)Q_\ell(Z_x(y))\,\dd y,\label{eq:kernel-fg}\\
+|a_\ell[A](x)|^2&=c_x\int_4^\infty\mathcal{Q}_x[F,\overline{F}](y)Q_\ell(Z_x(y))\,\dd y .\label{eq:kernel-square}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+\bi{Write $t=m_x(z-1)$, $u=m_x(-z-1)$ and $f(z)=A(x+i0,t)$. This function is holomorphic in the plane slit along $[Z_x(4),\infty)$ and its negative. Indeed, on each compact subset the functions $A(x+i\eta,t)$ are holomorphic for all sufficiently small $\eta>0$ and locally uniformly bounded. Montel's theorem and uniqueness of the pointwise bank limit give holomorphy of $f$. Crossing gives $f(-z)=f(z)$, since exchanging $t$ with $u-i\eta$ before taking the limit gives the same bank.}{写成 $t=m_x(z-1)$，$u=m_x(-z-1)$，并令 $f(z)=A(x+i0,t)$。此函数在沿 $[Z_x(4),\infty)$ 及其相反射线割开的平面上全纯。事实上，对任一紧子集，$\eta>0$ 充分小时，$A(x+i\eta,t)$ 在该紧集的邻域内全纯且局部一致有界。由 Montel 定理和逐点边值的唯一性，$f$ 全纯。在取极限之前交换 $t$ 与 $u-i\eta$，仍得到同一侧的边值，故交叉对称性给出 $f(-z)=f(z)$。}
+
+\bi{At $Z_x(y)$ the jump of $f$ from the lower to the upper lip is $2iF(x,y)$. The iterated limits agree with the joint bank values. Indeed, along any sequence approaching either lip one can choose $\eta$ tending to zero so that the error in replacing $f$ by $A(x+i\eta,t)$ tends to zero, and the third channel is off its cut. At $-Z_x(y)$ the jump has the opposite sign by evenness. Hermitian analyticity gives $\Abs_y A(x-i0,y)=\overline{F(x,y)}$, since conjugation reverses both lips of the transfer cut.}{在 $Z_x(y)$ 处，$f$ 的上岸值减下岸值为 $2iF(x,y)$。这里的累次极限与联合边值相同。事实上，对趋向任一侧的任意序列，可逐点选取趋于零的 $\eta$，使得用 $A(x+i\eta,t)$ 代替 $f$ 的误差趋于零，而第三个通道始终远离割线。由偶性，$-Z_x(y)$ 处的跳跃反号。取共轭会交换转移割线的两侧，因而厄米解析性给出 $\Abs_y A(x-i0,y)=\overline{F(x,y)}$。}
+
+\bi{Apply Cauchy's formula with kernel $z^2/[\zeta^2(\zeta-z)]$. The circle at radius $r$ contributes $O_x(r^{n-2})$ for fixed $z$. At finite radius the growth bound controls the approach to the lips and makes small endpoint arcs negligible. The subtraction at zero leaves $f(0)$ because $f'(0)=0$. Combining the two cuts and using $\dd Z=\dd y/m_x$ gives}{在Cauchy 积分公式中取核 $z^2/[\zeta^2(\zeta-z)]$。固定 $z$ 时，半径为 $r$ 的圆周贡献 $O_x(r^{n-2})$。在有限半径内，增长界控制趋向割线两侧时的积分，并使端点小圆弧的贡献趋于零。因 $f'(0)=0$，原点的减除项只余 $f(0)$。合并两条割线并用 $\dd Z=\dd y/m_x$，得到}
+\begin{equation*}
+f(z)-f(0)=\frac{1}{\pi}\int_4^\infty F(x,y)
+\left(\frac{1}{y-t}+\frac{1}{y-u}-\frac{2}{y+m_x}\right)\,\dd y .
+\end{equation*}
+\bi{The bracket is $O_x(y^{-3})$ uniformly on $[-1,1]$, so projection commutes with integration. For the indicated spins its projection is $2Q_\ell(Z_x(y))/m_x$ by orthogonality and parity. Multiplying by $v(x)/2$ gives \eqref{eq:kernel-fg} since $v(x)/(\pi m_x)=c_x$.}{在 $[-1,1]$ 上括号内的式子一致为 $O_x(y^{-3})$，故投影与积分可以交换。由正交性与奇偶性，对所取的自旋，括号内的投影等于 $2Q_\ell(Z_x(y))/m_x$。再乘以 $v(x)/2$，由 $v(x)/(\pi m_x)=c_x$ 即得 \eqref{eq:kernel-fg}。}
+
+\bi{In \eqref{eq:kernel-product} take the two arguments to be $Z_x(y_1),Z_x(y_2)$. The factor $1/m_x$ in $\dd Z$ cancels the same factor in the square root. With $|F|$ in each slot, Tonelli's theorem now evaluates the absolute triple integral, including the two factors $c_x$, as}{在 \eqref{eq:kernel-product} 中取两个自变量为 $Z_x(y_1),Z_x(y_2)$。$\dd Z$ 中的 $1/m_x$ 恰与根号化简后的同一因子抵消。将两个输入都换成 $|F|$，由 Tonelli 定理，所得三重积分连同两个 $c_x$ 因子等于}
+\begin{equation*}
+\left(c_x\int_4^\infty |F(x,y)|Q_\ell(Z_x(y))\,\dd y\right)^2<\infty .
+\end{equation*}
+\bi{Finiteness follows already from the projected bracket bound and $Q_\ell>0$. Fubini's theorem for $F,\overline{F}$ proves \eqref{eq:kernel-square}.}{由括号投影的估计和 $Q_\ell>0$ 即知此量有限。再对 $F,\overline{F}$ 应用 Fubini 定理，便得 \eqref{eq:kernel-square}。}
+\end{proof}
+
+\bi{By symmetry in $y_1,y_2$, the integrand in $\mathcal{Q}_x[F,\overline{F}]$ can be replaced by its real part. In particular, if the values of $F(x,\cdot)$ lie in a sector of opening at most $\pi/2$ with vertex at zero, every measurable subregion gives a lower bound upon integrating the real part there.}{由 $y_1,y_2$ 的对称性，$\mathcal{Q}_x[F,\overline{F}]$ 的被积函数可换成其实部。特别地，若 $F(x,\cdot)$ 的值落在以原点为顶点、张角至多为 $\pi/2$ 的扇形内，则在任意可测子域上积分其实部都给出下界。}
+
+\subsection{\bi{A mixed estimate up to the moving threshold}{移动阈值处的混合估计}}
+
+\begin{lemma}\label{lem:kernel}
+\bi{The operator $\mathcal{Q}[F,G](x,y)=\mathcal{Q}_x[F,G](y)$ maps $\mathcal{B}\times\mathcal{B}$ boundedly into the complexification of $\mathcal{X}$, with}{算子 $\mathcal{Q}[F,G](x,y)=\mathcal{Q}_x[F,G](y)$ 从 $\mathcal{B}\times\mathcal{B}$ 有界地映入 $\mathcal{X}$ 的复化空间，且}
+\begin{equation*}
+\|\mathcal{Q}[F,G]\|_{\mathcal{B}}\le C_Q\|F\|_{\mathcal{B}}\|G\|_{\mathcal{B}} .
+\end{equation*}
+\bi{In particular $\mathcal{Q}[F,\overline{F}]\in\mathcal{X}$.}{特别地，$\mathcal{Q}[F,\overline{F}]\in\mathcal{X}$。}
+\end{lemma}
+
+\begin{proof}
+\bi{The support and reality assertions follow from \eqref{eq:kernel-def}. Normalize both input norms to be at most one. We first obtain a $1/2$-Hölder estimate in the output rapidity while keeping the support fixed. This leaves enough regularity to move the support and still control a rectangular difference in the original variables.}{支撑条件与实性已由 \eqref{eq:kernel-def} 得到。由双线性，只须考虑两个输入的范数都不超过一的情形。先固定支撑，对输出快度证明 $1/2$ 阶 Hölder 估计。这样在移动支撑后，仍有足够的正则性控制原变量下的矩形差。}
+
+\medskip
+\noindent\textit{\bi{Centering the rapidities.}{快度平移。}}
+\bi{For $4<x\le H$ put}{对 $4<x\le H$，令}
+\begin{equation*}
+\rho_*=\alpha_x(4),\qquad
+\omega_x=e^{-\rho_*}=\frac{a}{(\sqrt{x}+2)^2},\qquad
+t_x(r)=m_x\big(\cosh(\rho_*+r)-1\big),\qquad r\ge 0 .
+\end{equation*}
+\bi{In logarithmic transfer coordinates the change of variable and its inverse are}{用转移变量的对数表示，此换元及其逆映射为}
+\begin{equation*}
+\zeta_x(r)=\log\frac{t_x(r)}{4}
+=r+2\log\frac{1-\omega_x e^{-r}}{1-\omega_x},\qquad
+\psi_x=\zeta_x^{-1}.
+\end{equation*}
+\bi{Since $0\le\omega_x\le\omega_H<1$ and $\partial_r\zeta_x=(1+\omega_x e^{-r})/(1-\omega_x e^{-r})\ge 1$, the deviations of both maps from the identity and their first derivatives in both variables are uniformly bounded, including the limit at $x=4$. Introduce}{因 $0\le\omega_x\le\omega_H<1$，且 $\partial_r\zeta_x=(1+\omega_x e^{-r})/(1-\omega_x e^{-r})\ge 1$，两映射与恒等映射之差及两映射关于各变量的一阶导数均一致有界，这也包括 $x=4$ 处的极限。引入}
+\begin{align*}
+f_x(r)&=\frac{e^{-p(x)r}}{h(r)}F(x,t_x(r))\\
+&=4^{p(x)}e^{p(x)(\zeta_x(r)-r)}
+\frac{h(\zeta_x(r))}{h(r)}\widehat{F}(x,\zeta_x(r))
+\end{align*}
+\bi{and define $g_x$ in the same way from $G$. The multiplier of $\widehat{F}$ is uniformly bounded and Lipschitz in $x$. The separate input seminorms therefore give}{并用 $G$ 同样定义 $g_x$。$\widehat{F}$ 前的乘子一致有界，且关于 $x$ 一致 Lipschitz 连续。由输入的两个单变量半范数便得}
+\begin{equation*}
+\sup_{r\ge 0}\big(\|f_\cdot(r)\|_{C^\mu_x}+\|g_\cdot(r)\|_{C^\mu_x}\big)\lesssim 1 .
+\end{equation*}
+\bi{Only separate estimates are used in this change of variables.}{此处只使用换元后的单变量估计。}
+
+\bi{Write $y=4e^z$, $R_x(z)=\psi_x(z)-\rho_*$ and $\rho_j=\rho_*+r_j$ for $j=1,2$. Then $\rho=2\rho_*+R_x(z)$ and the signed rapidity displacement from the support boundary is $\theta=\rho-\rho_1-\rho_2=R_x(z)-r_1-r_2$. For $\theta>0$ set $b_j=\omega_x^2 e^{-2r_j}$ and}{写成 $y=4e^z$，$R_x(z)=\psi_x(z)-\rho_*$，并对 $j=1,2$ 写成 $\rho_j=\rho_*+r_j$。此时 $\rho=2\rho_*+R_x(z)$，在快度坐标中相对支撑边界的有向位移为 $\theta=\rho-\rho_1-\rho_2=R_x(z)-r_1-r_2$。对 $\theta>0$，记 $b_j=\omega_x^2 e^{-2r_j}$，并令}
+\begin{align*}
+\Xi_x(r_1,r_2,\theta)&=
+\frac{(1-b_1)(1-b_2)}{\sqrt{(1-b_1b_2e^{-\theta})(1-b_1e^{-\theta})(1-b_2e^{-\theta})}},\\
+\mathcal{K}_x(r_1,r_2,\theta)&=
+\frac{e^{-(1+p(x))\theta}}{\sqrt{1-e^{-\theta}}}\,\Xi_x(r_1,r_2,\theta).
+\end{align*}
+\bi{Extend $\mathcal{K}_x$ by zero for $\theta\le 0$. Indeed, $\dd y_j=m_x\sinh\rho_j\,\dd r_j$ and factorization of the hyperbolic differences gives}{在 $\theta\le 0$ 上将 $\mathcal{K}_x$ 延拓为零。事实上，$\dd y_j=m_x\sinh\rho_j\,\dd r_j$，分解双曲余弦之差可得}
+\begin{equation*}
+\frac{\sinh\rho_1\sinh\rho_2}
+{\sqrt{(\cosh\rho-\cosh(\rho_1+\rho_2))(\cosh\rho-\cosh(\rho_1-\rho_2))}}
+=\frac{e^{-\theta}\Xi_x}{2\sqrt{1-e^{-\theta}}} .
+\end{equation*}
+\bi{Since $c_xm_x=\sqrt{a/x}/\pi$, substitution in \eqref{eq:kernel-def} gives the exact factorization}{因 $c_xm_x=\sqrt{a/x}/\pi$，代入 \eqref{eq:kernel-def} 得到精确分解}
+\begin{equation}\label{eq:kernel-split}
+\widehat{\mathcal{Q}[F,G]}(x,z)=\mathfrak{b}_x(z)J_x(R_x(z)),
+\end{equation}
+\bi{where the two factors are}{其中两个因子为}
+\begin{align*}
+\mathfrak{b}_x(z)&=\frac{1}{2\pi}\sqrt{\frac{a}{x}}\left(\frac{\omega_x}{4}\right)^{p(x)}
+e^{p(x)(\psi_x(z)-z)}\frac{(1+z)^2}{1+R_x(z)^2},\\
+J_x(R)&=(1+R^2)\int_0^\infty\!\!\int_0^\infty
+\mathcal{K}_x(r_1,r_2,R-r_1-r_2)\\
+&\hspace{36mm}{}\times h(r_1)h(r_2)f_x(r_1)g_x(r_2)\,\dd r_1\,\dd r_2 .
+\end{align*}
+\bi{In particular $J_x(R)=0$ on $R\le 0$. The factor $\omega_x^{p(x)}$ comes from $r_1+r_2=\psi_x(z)-\rho_*-\theta$.}{特别地，$R\le 0$ 时 $J_x(R)=0$。因子 $\omega_x^{p(x)}$ 来自等式 $r_1+r_2=\psi_x(z)-\rho_*-\theta$。}
+
+\medskip
+\noindent\textit{\bi{Translation with fixed support.}{固定支撑下的平移估计。}}
+\bi{For a kernel $K$ write}{对核 $K$ 记}
+\begin{equation*}
+\mathcal{N}(K)=\int_{\mathbb{R}}(1+|\theta|)^2
+\sup_{r_1,r_2\ge 0}|K(r_1,r_2,\theta)|\,\dd\theta,\qquad
+\Delta_b K(\theta)=K(\theta+b)-K(\theta).
+\end{equation*}
+\bi{For $K=\mathcal{K}_x$ or $\partial_x\mathcal{K}_x$, uniformly in $x$,}{对 $K=\mathcal{K}_x$ 或 $\partial_x\mathcal{K}_x$，关于 $x$ 一致地有}
+\begin{equation}\label{eq:kernel-translation}
+\mathcal{N}(K)\lesssim 1,\qquad \mathcal{N}(\Delta_b K)\lesssim |b|^{1/2}\qquad (|b|\le 1).
+\end{equation}
+\bi{Indeed, $\Xi_x$, its first derivatives in $x,\theta$ and their mixed derivative are bounded since $b_j\le\omega_H^2<1$. Differentiating the exponential in $x$ costs at most one power of $\theta$. Since $\min p>-1$, for some $\gamma>0$ and $\theta>0$ both kernels satisfy}{事实上，$b_j\le\omega_H^2<1$，故 $\Xi_x$、它关于 $x,\theta$ 的一阶导数及两者的混合导数均有界。对指数因子求 $x$ 导数至多增加一个 $\theta$ 因子。由 $\min p>-1$，可取 $\gamma>0$，使得对 $\theta>0$ 两个核都满足}
+\begin{equation*}
+|K|\lesssim \theta^{-1/2}e^{-\gamma\theta},\qquad
+|\partial_\theta K|\lesssim (\theta^{-3/2}+\theta^{-1/2})e^{-\gamma\theta}.
+\end{equation*}
+\bi{In the translation difference, $|\theta|\le 2|b|$ costs $O(\sqrt{|b|})$ by the first bound, and $\theta>2|b|$ costs the same by integrating the derivative bound times $|b|$ with a smaller exponential rate. The rest is zero. The supremum is inside $\mathcal{N}$ so this estimate applies even though the kernel depends on both integration variables.}{平移差在 $|\theta|\le 2|b|$ 上由第一式控制，贡献为 $O(\sqrt{|b|})$。在 $\theta>2|b|$ 上稍减指数衰减率，将导数界乘以 $|b|$ 再积分，贡献同阶。其余部分为零。$\mathcal{N}$ 中先取上确界再积分，因此此估计适用于依赖两个积分变量的核。}
+
+\bi{To apply \eqref{eq:kernel-translation}, collect $r_1+r_2=s$. Splitting at $s/2$ gives $(h*h)(s)\le 8h(s)$ on the half-line. Thus for bounded factors in place of $f_x,g_x$, of norms at most one, the integral defining $J_x$ with kernel $K$ is bounded in modulus by}{应用 \eqref{eq:kernel-translation} 时，按 $r_1+r_2=s$ 合并积分。在 $s/2$ 处分段即得半轴卷积 $(h*h)(s)\le 8h(s)$。因此，若将 $f_x,g_x$ 换成模至多为一的有界因子，$J_x$ 的定义式使用核 $K$ 时，其模至多为}
+\begin{equation*}
+8(1+R^2)\int_0^\infty h(s)\sup_{r_1,r_2\ge 0}|K(r_1,r_2,R-s)|\,\dd s
+\le 8\mathcal{N}(K) .
+\end{equation*}
+\bi{Here $(1+R^2)h(s)\le (1+|R-s|)^2$. A shift $R\mapsto R+b$ uses the same bound for $\Delta_b K$ and a relative change $O(|b|)$ of $1+R^2$. For a change in $x$, the two input factors vary in supremum norm by $O(|x-x'|^\mu)$ and the kernel difference is the integral of $\partial_x\mathcal{K}_x$. Applying both bounds in \eqref{eq:kernel-translation} to each term yields}{这里用了 $(1+R^2)h(s)\le (1+|R-s|)^2$。平移 $R\mapsto R+b$ 时，对 $\Delta_b K$ 使用同一估计，而 $1+R^2$ 的相对变化为 $O(|b|)$。改变 $x$ 时，两个输入因子在上确界范数下的变化均为 $O(|x-x'|^\mu)$，核之差则为 $\partial_x\mathcal{K}_x$ 的积分。逐项应用 \eqref{eq:kernel-translation} 中的两个估计便得}
+\begin{equation}\label{eq:kernel-row}
+\|J_x\|_{C^{1/2}(\mathbb{R})}\lesssim 1,\qquad
+\|J_x-J_{x'}\|_{C^{1/2}(\mathbb{R})}\lesssim |x-x'|^\mu .
+\end{equation}
+
+\medskip
+\noindent\textit{\bi{Return to the physical coordinate.}{回到物理坐标。}}
+\bi{Write $(\mathcal{S}_xJ)(z)=\mathfrak{b}_x(z)J(R_x(z))$ and let $\nu=p(4)+1/2$, $\Theta(a)=a^\nu(1+|\log a|)^2$. Since $\rho_*'=-2/(\sqrt{x}\,a)$, $\rho_*=O(1+|\log a|)$ and $1+z\lesssim (1+\rho_*)(1+|R_x(z)|)$, we have}{记 $(\mathcal{S}_xJ)(z)=\mathfrak{b}_x(z)J(R_x(z))$，并令 $\nu=p(4)+1/2$，$\Theta(a)=a^\nu(1+|\log a|)^2$。由 $\rho_*'=-2/(\sqrt{x}\,a)$，$\rho_*=O(1+|\log a|)$ 以及 $1+z\lesssim (1+\rho_*)(1+|R_x(z)|)$，有}
+\begin{align*}
+0<\mathfrak{b}_x(z)&\lesssim\Theta(a),\\
+|\partial_z\log \mathfrak{b}_x|+|\partial_zR_x|&\lesssim 1,\qquad
+|\partial_x\log \mathfrak{b}_x|+|\partial_xR_x|\lesssim a^{-1}.
+\end{align*}
+\bi{For the first bound use $p(x)\ge p(4)$ and $\omega_x\asymp a$. In the last bound the exponent derivative contributes $p'(x)\log(\omega_x/4)=O(1+|\log a|)$ and $2R/(1+R^2)$ stays bounded. It follows that}{第一式用到了 $p(x)\ge p(4)$ 和 $\omega_x\asymp a$。在最后一式中，指数求导产生 $p'(x)\log(\omega_x/4)=O(1+|\log a|)$，而 $2R/(1+R^2)$ 始终有界。故}
+\begin{equation*}
+\|\mathcal{S}_xJ\|_{C^{1/2}_z}\lesssim\Theta(a)\|J\|_{C^{1/2}(\mathbb{R})} .
+\end{equation*}
+
+\bi{Take $4<x<x'\le H$ and $\delta=x'-x\le a/2$. On $[x,x']$ the threshold distances are comparable to $a$. The change in $R_x$ is $O(\delta/a)$ and that in $\mathfrak{b}_x$ is $O(\Theta(a)\delta/a)$. Holding $J$ fixed gives}{取 $4<x<x'\le H$，且 $\delta=x'-x\le a/2$。在 $[x,x']$ 上，到阈值的距离与 $a$ 同阶。$R_x$ 的变化为 $O(\delta/a)$，$\mathfrak{b}_x$ 的变化为 $O(\Theta(a)\delta/a)$。固定 $J$，得到}
+\begin{equation*}
+\|(\mathcal{S}_{x'}-\mathcal{S}_x)J\|_\infty\lesssim\Theta(a)(\delta/a)^{1/2}\|J\|_{C^{1/2}(\mathbb{R})} .
+\end{equation*}
+\bi{Interpolate this bound with the separate $C^{1/2}_z$ bounds. Indeed, bounding an increment of $V$ by the smaller of $2\|V\|_\infty$ and $\|V\|_{C^{1/2}}|\Delta z|^{1/2}$ gives $\|V\|_{C^\mu}\lesssim\|V\|_\infty^{1-2\mu}\|V\|_{C^{1/2}}^{2\mu}$. Using \eqref{eq:kernel-row} for the remaining difference gives}{将此界与两项各自的 $C^{1/2}_z$ 界插值。具体地，用 $2\|V\|_\infty$ 和 $\|V\|_{C^{1/2}}|\Delta z|^{1/2}$ 中的较小者估计 $V$ 的增量，即有 $\|V\|_{C^\mu}\lesssim\|V\|_\infty^{1-2\mu}\|V\|_{C^{1/2}}^{2\mu}$。对剩下的差应用 \eqref{eq:kernel-row}，得到}
+\begin{align*}
+\|\mathcal{S}_{x'}J_{x'}-\mathcal{S}_xJ_x\|_{C^\mu_z}
+&\le\|(\mathcal{S}_{x'}-\mathcal{S}_x)J_x\|_{C^\mu_z}+\|\mathcal{S}_{x'}(J_{x'}-J_x)\|_{C^\mu_z}\\
+&\lesssim\Theta(a)\big[(\delta/a)^{1/2-\mu}+\delta^\mu\big]
+\lesssim\delta^\mu .
+\end{align*}
+\bi{The last step uses $1/2-\mu\ge\mu$ and $\nu>\mu$. If $\delta>a/2$, both threshold distances are at most $3\delta$, so the separate row bounds give the same conclusion, also at $x=4$ with the zero row. In view of \eqref{eq:kernel-split} this proves the required $C^\mu_x(C^\mu_z)$ estimate. Its rectangular difference is exactly the one in $C^\mu_z(C^\mu_x)$, and the separate seminorms and supremum are already controlled.}{最后一步用到 $1/2-\mu\ge\mu$ 及 $\nu>\mu$。若 $\delta>a/2$，则两点到阈值的距离均至多为 $3\delta$，分别使用两行的估计即得同一结论。这也包括 $x=4$ 处的零行。结合 \eqref{eq:kernel-split} 便得所需的 $C^\mu_x(C^\mu_z)$ 估计。它的矩形差恰与 $C^\mu_z(C^\mu_x)$ 中的相同，而两个单变量半范数和上确界也已得到控制。}
+\end{proof}

@@ -1,0 +1,118 @@
+\section{\bi{Absorption at every spin}{所有自旋的吸收下界}}\label{sec:margin}
+
+\bi{It remains to compare a squared upper bound with a lower bound on the imaginary part of the very same wave. We use only two short intervals of the light spectral variable, one close to $4$ at high energy and the other close to $16$ on a fixed compact interval. Both lower bounds are forced by the elastic equation.}{还需把偏波上界的平方与同一个偏波的虚部下界作比较。只需用到轻谱变量的两个短区间，高能时取靠近 $4$ 的区间，在固定的能量紧区间上则取靠近 $16$ 的区间。两处下界都由弹性方程强制给出。}
+
+\subsection{\bi{A moment bound for the conformal factor}{共形因子的矩估计}}
+
+\begin{lemma}\label{lem:resolvent}
+\bi{Assume $4\le x\le b<R_1$, $b'>b$ and $s>4$. For an integer $j\ge0$ choose $J\ge0$ such that $J^2\ge4jm_s\phi'(0)$. With $t=m_s(z-1)$, for every $\ell\ge0$ one has}{设 $4\le x\le b<R_1$、$b'>b$、$s>4$，$j\ge0$ 为整数。选 $J\ge0$ 满足 $J^2\ge4jm_s\phi'(0)$。令 $t=m_s(z-1)$，则对每个 $\ell\ge0$ 有}
+\begin{equation}\label{eq:res-lower}
+ \Pi_\ell K_j(x,t)
+ \ge\frac{\arcosh\sqrt{b'/b}}{2m_s}
+ \left(\frac{r_0}{r(b)}\right)^j
+ e^{-(\ell+J+1)\alpha_s(b')}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\bi{Expand $r(t)^j=\sum_{k\ge0}w_k P_k(z)$. The coefficients $w_k$ are nonnegative by Section~\ref{sec:filter}. For each fixed pair $s,j$ this function is analytic on a neighborhood of the segment, so by \eqref{eq:cheb} the expansion and its derivative converge uniformly there. At $z=1$ the value and derivative, using $P_k'(1)=k(k+1)/2$, give}{作展开 $r(t)^j=\sum_{k\ge0}w_k P_k(z)$。由第~\ref{sec:filter} 节，$w_k$ 均非负。对每个固定的 $s,j$，该函数在线段的某邻域上解析，故由 \eqref{eq:cheb}，展开式及其导数在线段上一致收敛。在 $z=1$ 处取值并求导，利用 $P_k'(1)=k(k+1)/2$ 得}
+\begin{equation}\label{eq:moment}
+ \sum_{k\ge0}w_k=r_0^j,\qquad
+ \sum_{k\ge0}k(k+1)w_k=2jm_s\phi'(0)\,r_0^j .
+\end{equation}
+\bi{Consequently at least $r_0^j/2$ of the weight lies at $k\le J$, also when $j=0$. No radius of analyticity uniform in energy was used in this step.}{于是 $k\le J$ 的权重至少有 $r_0^j/2$，这也包括 $j=0$。这一步无需解析半径关于能量一致。}
+
+\bi{For $X>1$, polynomial division gives the exact identity}{对 $X>1$，用多项式除法得到精确恒等式}
+\begin{equation}\label{eq:pair}
+ \frac{1}{2}\int_{-1}^1\frac{P_k(z)P_\ell(z)}{X-z}\,\dd z
+ =P_{\min(k,\ell)}(X)Q_{\max(k,\ell)}(X).
+\end{equation}
+\bi{Indeed replacing the polynomial of lower degree by its value at $X$ leaves, after division, a polynomial of degree strictly less than the other one, whose projection vanishes. For $X=\cosh\alpha_s(b)$ the first factor on the right is at least one. In the Heine formula for the second, keep $0\le r\le\arcosh\sqrt{b'/b}$. On this interval}{事实上，将低次多项式换成它在 $X$ 处的值，差项除以分母后为次数严格低于另一个多项式的多项式，投影为零。取 $X=\cosh\alpha_s(b)$，右端第一因子至少为一。在第二因子的 Heine 公式中只保留 $0\le r\le\arcosh\sqrt{b'/b}$，则在此区间上}
+\begin{equation*}
+ \cosh\alpha_s(b)+\sinh\alpha_s(b)\cosh r\le e^{\alpha_s(b')},
+\end{equation*}
+\bi{since $\sinh^2\alpha_s(b)=2b/m_s+b^2/m_s^2$. Thus \eqref{eq:pair} is positive for every $k$ and for $k\le J$ the integral with its factor $1/2$ is at least $\arcosh\sqrt{b'/b}\,e^{-(\ell+J+1)\alpha_s(b')}$. Applying \eqref{eq:filter-order}, using $b-t=m_s(X-z)$ and summing the retained weights proves \eqref{eq:res-lower}.}{因为 $\sinh^2\alpha_s(b)=2b/m_s+b^2/m_s^2$。因此 \eqref{eq:pair} 对每个 $k$ 均为正，当 $k\le J$ 时，含因子 $1/2$ 的积分至少为 $\arcosh\sqrt{b'/b}\,e^{-(\ell+J+1)\alpha_s(b')}$。应用 \eqref{eq:filter-order}，利用 $b-t=m_s(X-z)$ 并对保留的权重求和，即证 \eqref{eq:res-lower}。}
+\end{proof}
+
+\subsection{\bi{A uniform high-energy threshold}{统一的高能起点}}
+
+\bi{Take $I=[81/20,41/10]$, $b=41/10$, $b'=83/20$ and keep $\tau=21/20$. By \eqref{eq:seed-limit} and \eqref{eq:high-floor}, for $x\in I$ and $y\ge V_0$ with $V_0$ fixed sufficiently large, $\Re F(x,y)\ge c_1\varepsilon y$. Its imaginary part is nonnegative. Use the fixed point equation at $(x,s)$ and keep only the square}{取 $I=[81/20,41/10]$、$b=41/10$、$b'=83/20$，仍取 $\tau=21/20$。由 \eqref{eq:seed-limit} 及 \eqref{eq:high-floor}，当 $x\in I$、$y\ge V_0$ 且固定的 $V_0$ 充分大时，有 $\Re F(x,y)\ge c_1\varepsilon y$，虚部也非负。在 $(x,s)$ 处使用不动点方程，只保留正方形}
+\begin{equation*}
+ \frac{\sqrt{s}}{40}\le y_1,y_2\le\frac{\sqrt{s}}{20}.
+\end{equation*}
+\bi{For $s\ge1600 V_0^2$ both variables are at least $V_0$. Put $G_x=y_1+y_2+2y_1y_2/(x-4)$. Since $y_-\ge0$, on this square $y_+\le2G_x\le(\sqrt{s}+s)/5<s$. The reciprocal square root in \eqref{eq:kernel-def} is at least $1/s$. The square has area $s/1600$, the real part of the product is at least $c_1^2\varepsilon^2s/1600$, and by \eqref{eq:phase} the discarded part is nonnegative. Since $I$ is inside the core, we obtain uniformly}{当 $s\ge1600 V_0^2$ 时，两个变量都至少为 $V_0$。记 $G_x=y_1+y_2+2y_1y_2/(x-4)$。由于 $y_-\ge0$，在该正方形上有 $y_+\le2G_x\le(\sqrt{s}+s)/5<s$。\eqref{eq:kernel-def} 中平方根的倒数至少为 $1/s$。正方形面积为 $s/1600$，乘积的实部至少为 $c_1^2\varepsilon^2s/1600$，而由 \eqref{eq:phase}，舍去部分的贡献非负。由于 $I$ 位于核心区间内，一致得到}
+\begin{equation}\label{eq:forced}
+ \sigma_s(x)=q_\varepsilon(x,s)\ge c_2\varepsilon^2s
+ \qquad(x\in I,\ s\ge1600V_0^2).
+\end{equation}
+
+\bi{For sufficiently large $s$, every active degree $j$ in \eqref{eq:filter-row} satisfies $j\le\kappa\log s+7\le\log s$. In Lemma~\ref{lem:resolvent} we may take $J=2\sqrt{s\log s}$. Also $(r_0/r(b))^j\ge e^{-7\phi(b)}s^{-\kappa\phi(b)}$. All other light contributions have nonnegative projections. For even $\ell$ the two reflected terms contribute equally, and the lift has no absorption. Hence \eqref{eq:forced} gives}{当 $s$ 充分大时，\eqref{eq:filter-row} 中每个有效次数 $j$ 均满足 $j\le\kappa\log s+7\le\log s$。在引理~\ref{lem:resolvent} 中可取 $J=2\sqrt{s\log s}$。又有 $(r_0/r(b))^j\ge e^{-7\phi(b)}s^{-\kappa\phi(b)}$。其余轻谱贡献的投影均非负。对偶数 $\ell$，两个反射项贡献相等，而单谱提升项无吸收部。于是由 \eqref{eq:forced} 得}
+\begin{equation}\label{eq:abs-lower}
+ \Im a_\ell[C](s)=v(s)\Pi_\ell E_s(t)
+ \ge c_3\varepsilon^2s^{-\kappa\phi(b)}
+ e^{-(\ell+2\sqrt{s\log s}+1)\alpha_s(b')}.
+\end{equation}
+\bi{The factor $1/m_s$ in \eqref{eq:res-lower} has canceled the power $s$ in \eqref{eq:forced}. This is why the transfer Jacobian in \eqref{eq:contour-projection} matters in the upper estimate.}{\eqref{eq:res-lower} 中的 $1/m_s$ 抵消了 \eqref{eq:forced} 中的 $s$ 次幂。这也解释了为什么上界估计必须保留 \eqref{eq:contour-projection} 中的转移变量雅可比。}
+
+\bi{Two strict inequalities now suffice. Since $4\tau=4.2>b'$, \eqref{eq:double-alpha} gives $2\alpha_s(\tau)>\alpha_s(b')$ for every $s>4$. On $[0,\tau]$ one has $\phi'<1/18$ and on $[0,b]$ one has $\phi'<1/15$. Consequently}{现在只需两个严格不等式。由于 $4\tau=4.2>b'$，由 \eqref{eq:double-alpha} 对每个 $s>4$ 都有 $2\alpha_s(\tau)>\alpha_s(b')$。在 $[0,\tau]$ 上有 $\phi'<1/18$，在 $[0,b]$ 上有 $\phi'<1/15$。因此}
+\begin{equation}\label{eq:gap}
+ 2(p(\tau)-1)+\kappa\phi(b)
+ <-\frac{1}{25}+\frac{1}{10}
+ \left(\frac{2\tau}{18}+\frac{b}{15}\right)=-\frac{1}{1000}.
+\end{equation}
+\bi{Combine \eqref{eq:contour-wave} with \eqref{eq:abs-lower}. The spin exponent has the favorable sign even for unbounded $\ell$. Since $\alpha_s(b')=O(s^{-1/2})$,}{结合 \eqref{eq:contour-wave} 和 \eqref{eq:abs-lower}，自旋指数项的符号允许舍去该项，对无上界的 $\ell$ 也成立。由 $\alpha_s(b')=O(s^{-1/2})$ 得}
+\begin{equation}\label{eq:ratio}
+ \frac{|a_\ell[C](s)|^2}{\Im a_\ell[C](s)}
+ \lesssim\bar{\varepsilon}^2(\log s)^2s^{-1/1000}
+ \exp\!\left(C_4\sqrt{\log s}\right)\longrightarrow0 .
+\end{equation}
+\bi{The limit is uniform for all even $\ell$ and $0<\varepsilon\le\bar{\varepsilon}$. Fix $S_1\ge2Y$ so that the ratio is at most $1/4$ for every $s\ge S_1$. For $a=\varepsilon b_\ell(s)$ and $d_\ell=a_\ell[C](s)$, \eqref{eq:seed-quarter} then gives}{极限对所有偶数 $\ell$ 和 $0<\varepsilon\le\bar{\varepsilon}$ 一致。固定 $S_1\ge2Y$，使此比值在每个 $s\ge S_1$ 处至多为 $1/4$。记 $a=\varepsilon b_\ell(s)$、$d_\ell=a_\ell[C](s)$，再用 \eqref{eq:seed-quarter} 得到}
+\begin{equation}\label{eq:two-quarter}
+ |a+d_\ell|^2\le2|a|^2+2|d_\ell|^2
+ \le\frac{1}{2}\Im(a+d_\ell)<\Im(a+d_\ell).
+\end{equation}
+\bi{The last inequality uses $\Im b_\ell(s)>0$. In particular $S_1$ is fixed before the compact interval is treated.}{末步使用了 $\Im b_\ell(s)>0$。特别地，在处理紧区间之前，$S_1$ 已经选定。}
+
+\subsection{\bi{The remaining compact interval}{余下的能量紧区间}}
+
+\bi{Fix any $S\ge22$, in particular $S=S_1$. We give the estimate with explicit dependence on the powers of $\varepsilon$. On the compact physical region $4\le y\le T$ we have $B\ge b_*>0$ and $C=O(\varepsilon^2)$. After reducing the coupling bound if necessary, $\Re a_0[A](y)\ge\varepsilon b_*v(y)/4$ there. By exact S-wave elasticity and \eqref{eq:low-continuation},}{固定任意 $S\ge22$，特别可取 $S=S_1$。下面明确保留估计中的 $\varepsilon$ 幂次。在 $4\le y\le T$ 的紧物理区域上有 $B\ge b_*>0$ 及 $C=O(\varepsilon^2)$。必要时缩小耦合上限，即得该区域内 $\Re a_0[A](y)\ge\varepsilon b_*v(y)/4$。由 S 波的精确弹性等式和 \eqref{eq:low-continuation} 得到}
+\begin{equation}\label{eq:threshold-force}
+ F(x,y)\ge\frac{2}{v(y)}|a_0[A](y)|^2
+ \ge c_5\varepsilon^2\sqrt{y-4}
+ \qquad(4\le x\le T,\ 4<y\le T).
+\end{equation}
+
+\bi{Now take $15\le x\le31/2$ and $22\le s\le S$. Put $\delta_0=1/100$ and in \eqref{eq:kernel-def} restrict both $y_i$ to $[4+\delta_0,4+2\delta_0]$. This square lies strictly inside the support since}{现取 $15\le x\le31/2$、$22\le s\le S$。令 $\delta_0=1/100$，在 \eqref{eq:kernel-def} 中将两个 $y_i$ 都限制在 $[4+\delta_0,4+2\delta_0]$。由于}
+\begin{equation*}
+ y_+\le 2G_x\le4\cdot\frac{201}{50}
+ +\frac{4}{11}\left(\frac{201}{50}\right)^2<22 ,
+\end{equation*}
+\bi{and the reciprocal square root is at least $1/S$. The inputs on this square are real. Equations \eqref{eq:phase} and \eqref{eq:threshold-force} imply}{该正方形严格位于支撑内部，平方根的倒数至少为 $1/S$。正方形上的输入为实数。由 \eqref{eq:phase} 和 \eqref{eq:threshold-force} 可知}
+\begin{equation}\label{eq:compact-force}
+ \sigma_s(x)=q_\varepsilon(x,s)\ge c_6(S)\varepsilon^4
+ \qquad(15\le x\le31/2,\ 22\le s\le S).
+\end{equation}
+
+\bi{The active degrees in \eqref{eq:filter-row} are now bounded in terms of $S$, so $J$ in Lemma~\ref{lem:resolvent} can be fixed in terms of $S$ as well. Use $b=31/2$ and $b'=63/4$ in that lemma and retain the interval in \eqref{eq:compact-force}. All factors except for the spin exponential are bounded below by positive constants depending on $S$, after extracting $\varepsilon^4$. For the upper bound use \eqref{eq:cheb} on the ellipse with transfer vertex $h_2=399/100<4$. Uniformly in even spin,}{现在 \eqref{eq:filter-row} 的有效次数有依赖于 $S$ 的上界，故引理~\ref{lem:resolvent} 中的 $J$ 也可依 $S$ 固定。在该引理中取 $b=31/2$、$b'=63/4$，保留 \eqref{eq:compact-force} 中的区间。提出 $\varepsilon^4$ 后，除自旋指数因子外的所有因子都有依赖于 $S$ 的正下界。上界则用转移顶点为 $h_2=399/100<4$ 的椭圆和 \eqref{eq:cheb}。对所有偶自旋一致地有}
+\begin{align}
+ \Im d_\ell&\ge c_7(S)\varepsilon^4 e^{-\ell\alpha_s(63/4)},\nonumber\\
+ |d_\ell|^2&\le C_8(S)\varepsilon^4 e^{-2\ell\alpha_s(h_2)}.\label{eq:bridge-second}
+\end{align}
+\bi{Because $4h_2=15.96>63/4$, \eqref{eq:double-alpha} gives a strictly positive minimum gap on this compact interval. The two powers of the coupling in \eqref{eq:bridge-second} coincide. Thus for some $\ell_0(S)$ independent of $\varepsilon$ we have $4|d_\ell|^2\le\Im d_\ell$ throughout $[22,S]$ for even $\ell\ge\ell_0(S)$. Equation~\eqref{eq:two-quarter} applies.}{因 $4h_2=15.96>63/4$，由 \eqref{eq:double-alpha} 知该紧区间上的指数差有严格正的最小值。\eqref{eq:bridge-second} 中两式的耦合幂次相同。故存在与 $\varepsilon$ 无关的 $\ell_0(S)$，对整个 $[22,S]$ 及偶数 $\ell\ge\ell_0(S)$ 有 $4|d_\ell|^2\le\Im d_\ell$，从而可用 \eqref{eq:two-quarter}。}
+
+\bi{For the finitely many even degrees left, \eqref{eq:seed-floor} gives a common positive lower bound $c_9(S)$ on $\Im b_\ell$. Also $\Im d_\ell\ge0$ and $|a_\ell[A]|\le C_{10}(S)\varepsilon$. Requiring $C_{10}(S)^2\varepsilon<c_9(S)$ proves strict positivity of their margins. We apply this last restriction only with $S=S_1$.}{对剩下的有限多个偶数阶，\eqref{eq:seed-floor} 给出 $\Im b_\ell$ 的共同正下界 $c_9(S)$。又有 $\Im d_\ell\ge0$ 且 $|a_\ell[A]|\le C_{10}(S)\varepsilon$。要求 $C_{10}(S)^2\varepsilon<c_9(S)$，即可保证它们的余量严格为正。最后这个限制只在 $S=S_1$ 时施加。}
+
+\subsection{\bi{Conclusion of the construction}{构造的结论}}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{thm:main}}{定理~\ref{thm:main} 的证明}]
+\bi{Fix $T$, the seed including $K_B$, the spectral intervals, cutoffs and weights, then the constants of the extension and the ball radius. Section~\ref{sec:completion} gives a single family of solutions for $0<\varepsilon\le\bar{\varepsilon}$. The high-energy argument fixes $S_1$ on this whole range. The preceding compact argument then leaves some $\varepsilon_*>0$ such that all the conclusions hold for every $0<\varepsilon<\varepsilon_*$. For each such choice the same function \eqref{eq:scheme} works at every energy.}{先固定 $T$、含 $K_B$ 在内的种子、谱区间、截断函数与权重，再固定延拓常数和球的半径。第~\ref{sec:completion} 节对 $0<\varepsilon\le\bar{\varepsilon}$ 给出同一族解。高能论证在整个范围内选定 $S_1$。随后上述紧区间论证留下某个 $\varepsilon_*>0$，使所有结论对每个 $0<\varepsilon<\varepsilon_*$ 成立。每次这样选取后，同一函数 \eqref{eq:scheme} 在所有能量上均满足要求。}
+
+\bi{In detail, Lemmas~\ref{lem:seed-bank} and~\ref{lem:filter} and the lift \eqref{eq:lift} give the analytic requirements, including a common Hölder exponent for simultaneous limits on the specified banks. The reflection $t\leftrightarrow u$ removes the odd waves. Equations \eqref{eq:scalar-margin} and \eqref{eq:exact-margin} handle the even waves through $H$. Lemma~\ref{lem:bridge-first} covers the entire signed spectral interval, and the two estimates above cover $s\ge22$. Continuity at $4$ and $16$ follows from \eqref{eq:pi}. This proves \eqref{eq:unitary}, including the upper cap.}{具体而言，引理~\ref{lem:seed-bank} 和~\ref{lem:filter} 以及提升项 \eqref{eq:lift} 给出解析性要求，包括在指定岸上同时取极限时的共同 Hölder 指数。反射 $t\leftrightarrow u$ 使奇偏波消失。\eqref{eq:scalar-margin} 和 \eqref{eq:exact-margin} 处理截至 $H$ 的偶偏波。引理~\ref{lem:bridge-first} 覆盖整个带符号谱区间，上述两个估计覆盖 $s\ge22$。在 $4$ 和 $16$ 处的连续性由 \eqref{eq:pi} 得出。至此 \eqref{eq:unitary} 连同虚部上界均已证明。}
+
+\bi{Finally, from \eqref{eq:contour-forward} and \eqref{eq:optical},}{最后，由 \eqref{eq:contour-forward} 及 \eqref{eq:optical} 得}
+\begin{equation}\label{eq:optical-limit}
+ \sigma_A(s)=\varepsilon\sigma_B(s)+O(\varepsilon^2s^{q_0-1}),\qquad
+ \lim_{s\to\infty}\frac{\sigma_A(s)}{(\log s)^2}=\varepsilon c_B
+\end{equation}
+\bi{by \eqref{eq:seed-limit}. Take $c_*(T)=\varepsilon_*c_B$ for the fixed auxiliary choices, and $\varepsilon=c_A/c_B$. For example there is a finite $s_*>16$ for which $c_A/2\le\sigma_A(s)/(\log s)^2\le3c_A/2$ for every $s\ge s_*$.}{其中极限使用了 \eqref{eq:seed-limit}。对已固定的辅助选择，取 $c_*(T)=\varepsilon_*c_B$，再令 $\varepsilon=c_A/c_B$。例如，存在有限的 $s_*>16$，使得对一切 $s\ge s_*$ 都有 $c_A/2\le\sigma_A(s)/(\log s)^2\le3c_A/2$。}
+\end{proof}

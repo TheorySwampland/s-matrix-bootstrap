@@ -1,0 +1,118 @@
+\section{\bi{High-energy projection with a fixed ellipse vertex}{固定椭圆顶点的高能投影}}\label{sec:contour}
+
+\bi{The correction $C=C_2+U$ is concentrated near the two ends of the angular interval. In the transfer variable the projection carries a factor of order $s^{-1}$, while the ellipse has length of order $s$. To retain the full factor $s^{-1}$ we estimate the integral of $|C|$ along the ellipse. The same choice of right vertex will serve for every spin.}{修正项 $C=C_2+U$ 集中在角变量区间的两端附近。用转移动量作积分变量时，投影公式带有 $s^{-1}$ 阶的因子，而椭圆的周长为 $s$ 阶。为完整保留 $s^{-1}$ 因子，下面估计 $|C|$ 沿椭圆的积分。所有自旋都可取同一个右顶点。}
+
+\subsection{\bi{Projection kernel}{投影核}}
+
+\bi{Fix $\tau=21/20$ and write $\alpha=\alpha_s(\tau)$. For $s>4$ let $\Gamma_s$ be the positively oriented ellipse}{固定 $\tau=21/20$，记 $\alpha=\alpha_s(\tau)$。对 $s>4$，记 $\Gamma_s$ 为沿逆时针方向定向的椭圆}
+\begin{equation*}
+    z=\cosh(\alpha+i\theta),\qquad t=m_s(z-1),\qquad u=-m_s(z+1),\qquad 0\le\theta\le 2\pi.
+\end{equation*}
+\bi{Both $\Re t$ and $\Re u$ are at most $\tau$ on and inside the ellipse. Thus the upper boundary value $C(s+i0,t)$ is holomorphic in $t$ on a neighborhood of this set. Indeed the joint boundary limits give locally uniform convergence there as the first argument tends to $s$ from above. Apply Cauchy's formula in $t$ and interchange the contour integral with the projection on $[-1,1]$. The contour is disjoint from the projected segment. The definition of $Q_\ell$ and the identity $v(s)/(2m_s)=1/\sqrt{s(s-4)}$ give}{在椭圆及其内部，$\Re t$ 和 $\Re u$ 均不超过 $\tau$。因此上岸值 $C(s+i0,t)$ 关于 $t$ 在这个闭区域的某个邻域内全纯。事实上，当第一变量从上方趋于 $s$ 时，联合边值极限保证了该邻域内的局部一致收敛。对 $t$ 应用Cauchy积分公式，再将围道积分与 $[-1,1]$ 上的投影交换次序。围道与投影线段不相交。由 $Q_\ell$ 的定义和恒等式 $v(s)/(2m_s)=1/\sqrt{s(s-4)}$ 得到}
+\begin{equation}\label{eq:contour-projection}
+    a_\ell[C](s)=\frac{1}{2\pi i\sqrt{s(s-4)}}
+    \oint_{\Gamma_s} C(s+i0,t)\,Q_\ell\!\left(1+\frac{t}{m_s}\right)\,\dd t.
+\end{equation}
+
+\bi{For $\eta=\alpha+i\theta$, use the following factorization in \eqref{eq:heine}.}{取 $\eta=\alpha+i\theta$，在 \eqref{eq:heine} 中采用如下分解。}
+\begin{equation*}
+    \cosh\eta+\sinh\eta\cosh v
+    =e^{\eta}\left(1+(1-e^{-2\eta})\sinh^2(v/2)\right).
+\end{equation*}
+\bi{The real part of the parenthesis is at least $1+(1-e^{-2\alpha})\sinh^2(v/2)\ge 1$. Keeping one inverse power of this lower bound in the integral gives, even for $\ell=0$,}{括号内的实部至少为 $1+(1-e^{-2\alpha})\sinh^2(v/2)\ge 1$。在积分中只保留该下界的一次倒数，即得对 $\ell=0$ 也成立的估计}
+\begin{equation}\label{eq:contour-kernel}
+    |Q_\ell(\cosh\eta)|
+    \le e^{-\ell\alpha} Q_0(\cosh\alpha)
+    =\frac{1}{2}e^{-\ell\alpha}\log\!\left(1+\frac{s-4}{\tau}\right).
+\end{equation}
+
+\subsection{\bi{Cancellation of the linear subtraction}{线性减除项的抵消}}
+
+\bi{Put $\omega_j(w)=(1+|w|)^{-j}$. It is useful to estimate the physical segment and the ellipse together.}{记 $\omega_j(w)=(1+|w|)^{-j}$。物理线段与椭圆上的估计可以一并处理。}
+
+\begin{lemma}\label{lem:contour-bank}
+\bi{Let $s\ge 2Y$, $a\in\{0,\tau\}$ and $p_a=p(a)$. If $t+u=4-s$, $\Re t,\Re u\le a$ and $|t|,|u|\le s$, then}{设 $s\ge 2Y$，$a\in\{0,\tau\}$，$p_a=p(a)$。若 $t+u=4-s$，$\Re t,\Re u\le a$ 且 $|t|,|u|\le s$，则}
+\begin{equation}\label{eq:contour-bank}
+    |C(s+i0,t)|\lesssim \varepsilon^2
+    \left[s^{p_a}\bigl(\omega_5(t)+\omega_5(u)\bigr)
+    +\omega_1(t)+\omega_1(u)+s^{-1}\right].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\bi{In \eqref{eq:filter-cross} group the six terms into three pairs according to the argument of $E_y$. For the pair with $E_y(t)$ use $D_1(y;w)=(y-w)^{-1}-y^{-1}$ and the identity}{将 \eqref{eq:filter-cross} 的六项按 $E_y$ 的自变量分成三对。对含 $E_y(t)$ 的一对，记 $D_1(y;w)=(y-w)^{-1}-y^{-1}$，并用恒等式}
+\begin{equation*}
+    D_2(y;s)+D_2(y;u)=D_1(y;s)+D_1(y;u)-\frac{4-t}{y^2}.
+\end{equation*}
+\bi{This holds before taking boundary values, with $u=4-s-t$ also varying. Here $0<p_a<1$, so \eqref{eq:filter-off} ensures that each term on the right multiplied by $E_y(t)$ is integrable at infinity. The split is used only in this region. In particular the residual subtraction contributes}{此式在取边值之前已成立，其中 $u=4-s-t$ 也随之变化。此处 $0<p_a<1$，故由 \eqref{eq:filter-off}，右端各项乘以 $E_y(t)$ 后在无穷远处分别可积。只在这个区域内作此拆分。特别地，剩余减除项的贡献为}
+\begin{equation*}
+    O\!\left(\varepsilon^2\omega_5(t)\int_Y^\infty y^{p_a-2}\,\dd y\right)
+    =O\!\left(\varepsilon^2\omega_5(t)\right).
+\end{equation*}
+
+\bi{For $w=t,u$ and $y\ge Y$, the inequalities $y-\Re w\ge y/2$ and $|w|\le y+|y-w|$ give $|y-w|\gtrsim y+|w|$. Hence $|D_1(y;u)|\lesssim s/[y(y+s)]$. Its contribution is bounded by a constant times}{对 $w=t,u$ 和 $y\ge Y$，由 $y-\Re w\ge y/2$ 及 $|w|\le y+|y-w|$ 得 $|y-w|\gtrsim y+|w|$。于是 $|D_1(y;u)|\lesssim s/[y(y+s)]$，相应贡献至多为下式的常数倍}
+\begin{equation*}
+    \varepsilon^2\omega_6(t)\int_Y^\infty \frac{s\,y^{p_a-1}}{y+s}\,\dd y
+    \lesssim \varepsilon^2\omega_6(t)s^{p_a}.
+\end{equation*}
+\bi{The same kernel bound applies to $D_1(y;s)$ for $y\le s/2$ or $y\ge 2s$. On the intervening interval, subtraction at the pole gives the exact upper boundary value}{当 $y\le s/2$ 或 $y\ge 2s$ 时，同一核估计也适用于 $D_1(y;s)$。在中间区间内，减去极点处的函数值，得到精确的上岸值}
+\begin{align*}
+    \int_{s/2}^{2s} E_y(t)D_1(y;s+i0)\,\dd y
+    &=(\log 2+i\pi)E_s(t)-\int_{s/2}^{2s}\frac{E_y(t)}{y}\,\dd y\\
+    &\quad+\int_{s/2}^{2s}\frac{E_y(t)-E_s(t)}{y-s}\,\dd y.
+\end{align*}
+\bi{By the logarithmic increment bound in \eqref{eq:filter-off}, the last integral is bounded in absolute value by}{由 \eqref{eq:filter-off} 中关于对数能量的增量估计，最后一个积分的绝对值满足上界}
+\begin{equation*}
+    O\!\left(\varepsilon^2\omega_6(t)s^{p_a-\mu}
+    \int_{s/2}^{2s}|y-s|^{\mu-1}\,\dd y\right)
+    =O\!\left(\varepsilon^2\omega_6(t)s^{p_a}\right).
+\end{equation*}
+\bi{The first two terms have the same bound by size alone. Interchanging $t$ and $u$ proves the corresponding estimate for the pair with $E_y(u)$. Joint continuity up to the bank for each term of \eqref{eq:filter-cross} permits its row argument to be held fixed when taking the Cauchy limit.}{前两项直接由大小估计得到同一上界。交换 $t$ 与 $u$ 即得含 $E_y(u)$ 的一对的相应估计。由于 \eqref{eq:filter-cross} 的每一项都联合连续到割线的相应一侧，对该项取Cauchy积分极限时可固定谱行的自变量。}
+
+\bi{For the pair with $E_y(s)$ keep both subtractions. Since $s\ge 2Y>2c$ the row is analytic at $s$, and the right half-plane estimate of \eqref{eq:filter-off} gives}{对含 $E_y(s)$ 的一对保留两次减除。因 $s\ge 2Y>2c$，谱行在 $s$ 处解析。由 \eqref{eq:filter-off} 的右半平面估计可得}
+\begin{gather*}
+    |E_y(s)|\lesssim\varepsilon^2 s^{-6} y^{p_a},\qquad
+    |D_2(y;t)|+|D_2(y;u)|\lesssim \frac{s}{y^2},\\
+    \int_Y^\infty |E_y(s)|\,|D_2(y;t)+D_2(y;u)|\,\dd y
+    \lesssim \varepsilon^2 s^{-5}\int_Y^\infty y^{p_a-2}\,\dd y
+    \lesssim \varepsilon^2 s^{-5}.
+\end{gather*}
+\bi{Finally the unsubtracted lift $U$ has density of $L^1$ norm $O(\varepsilon^2)$ supported in $[4,L]$. For $x$ in this interval, $|x-s|\ge s/2$ and $|x-w|\gtrsim 1+|w|$ for $w=t,u$. Its three terms therefore give the last three summands in \eqref{eq:contour-bank}.}{最后，无减除的提升项 $U$ 的谱密度支撑在 $[4,L]$ 上，$L^1$ 范数为 $O(\varepsilon^2)$。取该区间内的 $x$，则 $|x-s|\ge s/2$，且对 $w=t,u$ 有 $|x-w|\gtrsim 1+|w|$。因此它的三项给出 \eqref{eq:contour-bank} 中最后三个加项。}
+\end{proof}
+
+\subsection{\bi{Integration in the transfer variable}{转移动量积分}}
+
+\begin{lemma}\label{lem:contour}
+\bi{For $s\ge 2Y$ and every integer $\ell\ge 0$, the completed correction satisfies}{对 $s\ge 2Y$ 和所有整数 $\ell\ge 0$，补全后的修正项满足}
+\begin{align}
+    |a_\ell[C](s)|&\lesssim\varepsilon^2 s^{p(\tau)-1}\log s\,e^{-\ell\alpha_s(\tau)},\label{eq:contour-wave}\\
+    |C(s+i0,0)|+s\,|a_\ell[C](s)|&\lesssim\varepsilon^2 s^{q_0}.\label{eq:contour-forward}
+\end{align}
+\bi{The implicit constants are independent of $\ell$, $s$ and the coupling in the fixed point range.}{隐含常数与 $\ell$、$s$ 以及不动点构造允许范围内的耦合参数无关。}
+\end{lemma}
+
+\begin{proof}
+\bi{Along $\Gamma_s$ the half-angle identities and differentiation give}{在 $\Gamma_s$ 上，利用半角公式并对参数求导可得}
+\begin{equation*}
+    |t|=\tau+(s-4)\sin^2(\theta/2),\qquad
+    |u|=\tau+(s-4)\cos^2(\theta/2),\qquad
+    |t'|^2=|t|\,|u|.
+\end{equation*}
+\bi{Thus \eqref{eq:contour-bank} applies with $a=\tau$. On $0\le\theta\le\pi$ use $x=\sqrt{s-4}\,\theta/\pi$. The chord bound $\sin(\theta/2)\ge\theta/\pi$ gives $|t|\ge x^2$, and $|t'|\le\sqrt{s|t|}$. By reflection across the real axis,}{因此可在 \eqref{eq:contour-bank} 中取 $a=\tau$。在 $0\le\theta\le\pi$ 上令 $x=\sqrt{s-4}\,\theta/\pi$。弦线估计 $\sin(\theta/2)\ge\theta/\pi$ 给出 $|t|\ge x^2$，且 $|t'|\le\sqrt{s|t|}$。利用关于实轴的对称性，得到}
+\begin{equation*}
+    \oint_{\Gamma_s}\omega_j(t)\,|\dd t|
+    \lesssim\int_0^{\sqrt{s-4}}(1+x^2)^{1/2-j}\,\dd x
+    \lesssim
+    \begin{cases}
+        \log s,& j=1,\\
+        1,& j=5.
+    \end{cases}
+\end{equation*}
+\bi{The shift $\theta\mapsto\theta+\pi$ gives the same integrals for $\omega_j(u)$. Since $|t'|\le s$, the $s^{-1}$ term also has bounded integral. Consequently}{作变换 $\theta\mapsto\theta+\pi$ 后即得 $\omega_j(u)$ 的相同积分。又因 $|t'|\le s$，$s^{-1}$ 项的积分也有界。由此得到}
+\begin{equation*}
+    \oint_{\Gamma_s}|C(s+i0,t)|\,|\dd t|
+    \lesssim \varepsilon^2\bigl(s^{p(\tau)}+\log s+1\bigr)
+    \lesssim \varepsilon^2 s^{p(\tau)}.
+\end{equation*}
+\bi{Equations \eqref{eq:contour-projection} and \eqref{eq:contour-kernel} now give \eqref{eq:contour-wave}. On $4-s\le t\le 0$ take $a=0$ in \eqref{eq:contour-bank}. Evaluation at $t=0$ and direct integration over this segment, using $p(0)=q_0$ and $|P_\ell|\le 1$, give \eqref{eq:contour-forward}.}{将此式代入 \eqref{eq:contour-projection} 并用 \eqref{eq:contour-kernel} 即得 \eqref{eq:contour-wave}。在 $4-s\le t\le 0$ 上可在 \eqref{eq:contour-bank} 中取 $a=0$。分别在 $t=0$ 处取值和沿该线段直接积分，利用 $p(0)=q_0$ 及 $|P_\ell|\le 1$ 即得 \eqref{eq:contour-forward}。}
+\end{proof}
