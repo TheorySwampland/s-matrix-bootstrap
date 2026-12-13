@@ -39,7 +39,7 @@ The [packaging script](pack.py) uses only the manifest and its listed files, a c
 
 ## Typesetting
 
-The [typesetting script](typeset.sh) builds one document at a time using XeLaTeX and latexmk. Choose one name, such as `sh typeset.sh paper-zh`, or omit the name to compile all three in sequence. Output goes to `tex/.aux/`. The reference PDFs are preserved. On a shared macOS system, set `TEX_LOCK` to the absolute filename of the shared lock. The script then takes and releases the lock separately for each document at nice level 12. Use this setting without a second enclosing lock.
+The [typesetting script](typeset.sh) builds one document at a time using XeLaTeX and latexmk. Choose one name, such as `sh typeset.sh paper-zh`, or omit the name to compile all three in sequence. Output goes to `tex/.aux/`. The reference PDFs are preserved. The script then takes and releases the lock separately for each document at nice level 12. Use this setting without a second enclosing lock.
 
 ```sh
 sh typeset.sh

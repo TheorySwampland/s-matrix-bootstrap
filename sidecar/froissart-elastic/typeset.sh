@@ -12,11 +12,6 @@ for document do
         paper-en|paper-zh|significance-zh) ;;
         *) printf 'Unknown document %s\n' "$document" >&2; exit 2 ;;
     esac
-    if [ -n "${TEX_LOCK:-}" ]; then
-        /usr/bin/lockf -k "$TEX_LOCK" /usr/bin/nice -n 12 latexmk -xelatex -outdir=.aux \
-            -interaction=nonstopmode -file-line-error -halt-on-error "$document.tex"
-    else
-        latexmk -xelatex -outdir=.aux -interaction=nonstopmode \
-            -file-line-error -halt-on-error "$document.tex"
-    fi
+    latexmk -xelatex -outdir=.aux -interaction=nonstopmode \
+        -file-line-error -halt-on-error "$document.tex"
 done
