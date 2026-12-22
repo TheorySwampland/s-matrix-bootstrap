@@ -2,7 +2,7 @@
 
 | 输入 | 来源 | 权威性 |
 | --- | --- | --- |
-| [Physics Atlas #61](61-froissart-growth-elastic-unitarity.md) | [theoretical-physics-research-atlas](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/61-froissart-growth-elastic-unitarity.md)，提交 `c239c9d` | 本次研究目标的依据 |
+| [Physics Atlas #61](61-froissart-growth-elastic-unitarity.md) | [theoretical-physics--problem-atlas--chimingchang](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/61-froissart-growth-elastic-unitarity.md)，提交 `c239c9d` | 本次研究目标的依据 |
 | [*Towards the saturation of the Froissart bound*](arxiv-0801.4871v3/README.md) | [arXiv:0801.4871v3](https://arxiv.org/abs/0801.4871v3) | 参考；题面所引文献 |
 | [*Scattering amplitudes from dispersive iterations of unitarity*](arxiv-2303.08839v1/README.md) | [arXiv:2303.08839v1](https://arxiv.org/abs/2303.08839v1) | 参考；题面所引文献 |
 | [*Cross-Section Bootstrap: Unveiling the Froissart Amplitude*](arxiv-2506.04313v1/README.md) | [arXiv:2506.04313v1](https://arxiv.org/abs/2506.04313v1) | 参考；题面所引文献 |
